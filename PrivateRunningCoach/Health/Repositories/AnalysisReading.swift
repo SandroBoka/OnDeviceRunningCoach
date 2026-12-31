@@ -52,6 +52,7 @@ struct AnalysisQuery: Sendable {
         selection =
             switch request.intent {
             case .lastRun: .latest
+            case .activity where request.selection == .latestActivity: .latest
             case .compareRun: .comparison
             default: .all
             }

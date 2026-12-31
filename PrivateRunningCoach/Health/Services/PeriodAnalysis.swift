@@ -91,12 +91,21 @@ extension AnalysisCalculation {
         }
         result.groups = [total]
 
+        if request.selection == .count { return }
+
         guard let latest = workouts.last else {
             result.unavailable("No workouts recorded for this selection.")
             return
         }
 
-        result.groups.append(event(latest, .latest, metrics: result.metrics))
+        let event = event(latest, .latest, metrics: result.metrics)
+
+        if request.selection == .latestActivity {
+            result.groups = [event]
+            return
+        }
+
+        result.groups.append(event)
         let sports = Dictionary(grouping: workouts, by: \.sport)
         for sport in sports.keys.sorted() {
             try Task.checkCancellation()
@@ -107,7 +116,7 @@ extension AnalysisCalculation {
         }
     }
 
-    private func activityTotal(_ rows: [HealthWorkout], metric: AnalysisMetric) -> AnalysisFact {
+    func activityTotal(_ rows: [HealthWorkout], metric: AnalysisMetric) -> AnalysisFact {
         let values = rows.compactMap { $0.overlap ? nil : $0.observed(metric) }
         return AnalysisFact(
             metric, values.count == rows.count ? .total : .subtotal, sum(values), observed: values.count)

@@ -66,6 +66,22 @@ struct AnalysisDates: Sendable {
             else { throw AnalysisError.invalidDates }
 
             range = history == .thisWeek || history == .thisMonth ? start..<end : prior..<start
+        case .relativeDay(let now, let offset):
+
+            guard (-1...0).contains(offset),
+                let day = calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now)),
+                let stop = calendar.date(byAdding: .day, value: 1, to: day)
+            else { throw AnalysisError.invalidDates }
+
+            range = day..<stop
+        case .literal(let a, let b):
+
+            guard a.isValidDate(in: calendar), b.isValidDate(in: calendar),
+                let start = calendar.date(from: a), let last = calendar.date(from: b), start <= last,
+                let stop = calendar.date(byAdding: .day, value: 1, to: last)
+            else { throw AnalysisError.invalidDates }
+
+            range = start..<stop
         case .custom(let a, let b):
             let start = calendar.startOfDay(for: a)
             let last = calendar.startOfDay(for: b)

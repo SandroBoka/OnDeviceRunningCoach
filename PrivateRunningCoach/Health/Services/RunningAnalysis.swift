@@ -92,6 +92,8 @@ extension AnalysisCalculation {
             excluded: runs.count - eligible.count)
         for metric in metrics {
             switch metric {
+            case .active:
+                group.facts.append(activityTotal(runs, metric: metric))
             case .distance:
                 let values = eligible.compactMap(\.knownKM)
                 let operation: FactOperation = values.count == runs.count ? .total : .subtotal
@@ -192,13 +194,21 @@ extension AnalysisCalculation {
                 excluded: runs.count - trials.count)
         ]
 
-        guard let fastest = trials.min(by: { $0.timedPace! < $1.timedPace! }) else {
+        if request.selection == .count { return }
+
+        let shortest = request.selection == .shortestFiveK
+
+        guard
+            let fastest = trials.min(by: {
+                shortest ? $0.activeSeconds! < $1.activeSeconds! : $0.timedPace! < $1.timedPace!
+            })
+        else {
             result.unavailable("No qualifying whole runs.")
             return
         }
 
         let metrics: [AnalysisMetric] = [.distance, .active, .pace]
-        result.groups.append(event(fastest, .fastest, metrics: metrics))
+        result.groups.append(event(fastest, shortest ? .shortest : .fastest, metrics: metrics))
         result.evidence = trials.suffix(4).reversed().map { event($0, .recent, metrics: metrics) }
         result.omittedEvidence = trials.count - result.evidence.count
     }

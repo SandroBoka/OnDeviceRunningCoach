@@ -20,7 +20,8 @@ enum AnalysisIntent: String, Sendable, Codable, CaseIterable {
         switch self {
         case .lastRun:
             [.distance, .active, .elapsed, .pace, .meanHR, .maxHR, .power, .priorSleep, .indoor, .flags]
-        case .compareRun, .runStats, .runTrend: [.distance, .pace, .meanHR, .power]
+        case .compareRun, .runTrend: [.distance, .pace, .meanHR, .power]
+        case .runStats: [.distance, .pace, .meanHR, .power, .active]
         case .sleepVsRun: [.priorSleep, .pace, .meanHR, .power]
         case .daily: AnalysisMetric.allCases.filter { $0.daily != nil || $0 == .workoutCount }
         case .activity: [.active, .distance]
@@ -75,6 +76,8 @@ enum AnalysisPeriod: Equatable, Sendable {
     case rolling(Int, Unit)
     case thisWeek, previousWeek, thisMonth, previousMonth
     case custom(Date, Date)
+    case literal(DateComponents, DateComponents)
+    case relativeDay(Date, offset: Int)
 }
 
 enum AnalysisAggregation: String, Codable, Sendable, CaseIterable {
@@ -83,16 +86,20 @@ enum AnalysisAggregation: String, Codable, Sendable, CaseIterable {
 
 struct AnalysisRequest: Sendable {
 
+    enum Selection: Sendable { case standard, count, date, latestActivity, shortestFiveK }
+
     let intent: AnalysisIntent
     let history: AnalysisPeriod
     let metrics: Set<AnalysisMetric>
     let sport: String?
     let aggregation: AnalysisAggregation?
     let planDays: Int?
+    let selection: Selection
 
     init(
         _ intent: AnalysisIntent, history: AnalysisPeriod = .whole, metrics: Set<AnalysisMetric>? = nil,
-        sport: String? = nil, aggregation: AnalysisAggregation? = nil, planDays: Int? = nil
+        sport: String? = nil, aggregation: AnalysisAggregation? = nil, planDays: Int? = nil,
+        selection: Selection = .standard
     ) {
         self.intent = intent
         self.history = history
@@ -100,6 +107,7 @@ struct AnalysisRequest: Sendable {
         self.sport = sport
         self.aggregation = aggregation ?? (intent == .runTrend ? .rollingWeeks : nil)
         self.planDays = planDays
+        self.selection = selection
     }
 
     var rejection: String? {
@@ -108,11 +116,40 @@ struct AnalysisRequest: Sendable {
             return "This request does not use health data."
         }
 
-        guard metrics.isSubset(of: intent.metrics), intent.requiredMetrics.isSubset(of: metrics) else {
+        let sleepOutcome =
+            intent == .sleepVsRun && metrics.contains(.priorSleep)
+            && !metrics.isDisjoint(with: [.meanHR, .power])
+
+        guard metrics.isSubset(of: intent.metrics),
+            intent.requiredMetrics.isSubset(of: metrics) || sleepOutcome
+        else {
             return "These metrics are not supported for this analysis."
         }
 
-        guard intent.metrics.isEmpty || !metrics.isEmpty else { return "Choose at least one metric." }
+        switch selection {
+        case .standard:
+
+            guard intent.metrics.isEmpty || !metrics.isEmpty else { return "Choose at least one metric." }
+
+        case .count:
+
+            guard [.activity, .runStats, .fiveK].contains(intent), metrics.isEmpty else {
+                return "Invalid count."
+            }
+
+        case .date:
+
+            guard intent == .lastRun, metrics.isEmpty else { return "Invalid event date." }
+
+        case .latestActivity:
+
+            guard intent == .activity else { return "Invalid latest workout." }
+
+        case .shortestFiveK:
+
+            guard intent == .fiveK else { return "Only approximately 5 km runs support this selection." }
+
+        }
 
         if intent == .compareRun, metrics == [.distance] {
             return "Choose pace, heart rate or power to compare runs."

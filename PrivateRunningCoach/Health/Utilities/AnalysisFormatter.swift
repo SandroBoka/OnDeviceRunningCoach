@@ -178,6 +178,7 @@ extension AnalysisGroup {
             case .sport, .otherSport: "Sport"
             case .qualifying: "Approximately 5 km"
             case .fastest: "Fastest qualifying run"
+            case .shortest: "Shortest qualifying active time"
             case .recent: "Qualifying run"
             case .last7: "Final 7 days"
             case .last28: "Final 28 days"

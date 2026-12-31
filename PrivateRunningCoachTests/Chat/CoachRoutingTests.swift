@@ -132,4 +132,51 @@ final class CoachRoutingTests: XCTestCase {
         }
     }
 
+    func testOperatorsHistoryAndTwoBoundPeriods() async throws {
+        let example = SyntheticAnalysis.example
+        let now = HealthTime.advance(example.snapshot.lastDay, days: 15)
+
+        func requests(_ text: String) throws -> [AnalysisRequest] {
+            try CoachScope.resolve(text, previous: nil).map { try $0.request(now: now) }
+        }
+
+        let plan = try XCTUnwrap(
+            requests("Use my last 45 days of training to design a two-week running schedule.").first)
+        XCTAssertEqual(plan.planDays, 14)
+        XCTAssertEqual(plan.history, .rolling(45, .days))
+        let two = try requests("How far did I run last week and this week?")
+        XCTAssertEqual(two.map(\.history), [.previousWeek, .thisWeek])
+        XCTAssertEqual(two.map(\.metrics), [[.distance], [.distance]])
+        let daily = try requests("Give me my resting pulse yesterday and my step total this week.")
+        XCTAssertEqual(daily.map(\.metrics), [[.restingHR], [.steps]])
+        XCTAssertEqual(daily.map(\.history), [.relativeDay(now, offset: -1), .thisWeek])
+        XCTAssertThrowsError(try requests("What was my peak running power on my last run?"))
+        XCTAssertThrowsError(try requests("How has my HRV changed over the last 14 days?"))
+        XCTAssertEqual(try requests("What was my max pulse during my last jog?").first?.metrics, [.maxHR])
+        XCTAssertEqual(try requests("How many runs did I record last month?").first?.selection, .count)
+        let service = AnalysisService(reader: example)
+        let stale = try await service.analyze(
+            requests("How far did I run yesterday?"), snapshot: example.snapshot)
+        XCTAssertEqual(stale.first?.status, .unavailable)
+        XCTAssertNil(stale.first?.coverage?.actual)
+        let exact = try await service.analyze(
+            requests("How far did I run on 2026-03-02?"), snapshot: example.snapshot)
+        XCTAssertEqual(exact.first?.groups.first?.fact(.distance)?.value, 4.5)
+    }
+
+    func testShortestTimeAndFastestPaceCanDiffer() async throws {
+        let example = SyntheticAnalysis.example
+        var rows = Array(example.workouts.prefix(2))
+        rows[0].active = 1800
+        rows[0].distance = 4.9
+        rows[1].active = 1810
+        rows[1].distance = 5.1
+        let reader = SyntheticAnalysis(snapshot: example.snapshot, workouts: rows, days: [])
+        let results = try await AnalysisService(reader: reader)
+            .analyze(
+                [.init(.fiveK, selection: .shortestFiveK), .init(.fiveK)], snapshot: reader.snapshot)
+        XCTAssertEqual(results[0].groups.last?.date, "2026-03-01")
+        XCTAssertEqual(results[1].groups.last?.date, "2026-03-02")
+    }
+
 }

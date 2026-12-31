@@ -8,6 +8,7 @@
 /* Begin PBXBuildFile section */
 		E5C7D3FEE31B44B782A73E53 /* CoachInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */; };
 		380ED810A5CC49F084FEEAED /* CoachRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01D21485C7B4B909C289E52 /* CoachRouter.swift */; };
+		FED19A332892454F8F5F6602 /* CoachRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5881A9113E4D2380D65203 /* CoachRequest.swift */; };
 		45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */;
@@ -253,6 +254,7 @@
 		};
 		2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachInference.swift; sourceTree = "<group>"; };
 		B01D21485C7B4B909C289E52 /* CoachRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRouter.swift; sourceTree = "<group>"; };
+		AB5881A9113E4D2380D65203 /* CoachRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRequest.swift; sourceTree = "<group>"; };
 		B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -544,6 +546,7 @@
 				BE561E9CDA308E941F15C8F2 /* Inference */,
 				2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */,
 				B01D21485C7B4B909C289E52 /* CoachRouter.swift */,
+				AB5881A9113E4D2380D65203 /* CoachRequest.swift */,
 				B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */,
 				34AC19DCD4B15CB28A6EACD9 /* SessionFactsProvider.swift */,
 			);
@@ -995,6 +998,7 @@
 				6F182AF8623C5DF99E8B447C /* ErrorBanner.swift in Sources */,
 				E5C7D3FEE31B44B782A73E53 /* CoachInference.swift in Sources */,
 				380ED810A5CC49F084FEEAED /* CoachRouter.swift in Sources */,
+				FED19A332892454F8F5F6602 /* CoachRequest.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
 				44664B83333242019EA38605 /* CoachRoute.swift in Sources */,
 				8CAFF67FF28F4E9E845BC5A5 /* CoachScope.swift in Sources */,

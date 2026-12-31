@@ -47,7 +47,7 @@ struct AnalysisGroup: Codable, Sendable {
     enum Role: String, Codable, Sendable {
         case latest, target, reference, peer, difference, running, bucket, firstWindow, finalWindow
         case cohort, below, atOrAbove, comparableRun, daily, activity, sport, qualifying, fastest, recent
-        case last7, last28, otherSport, recentSleep
+        case last7, last28, otherSport, recentSleep, shortest
     }
 
     enum Indoor: String, Codable, Sendable { case indoor, outdoor, unknown }
