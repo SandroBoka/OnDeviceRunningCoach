@@ -2,6 +2,9 @@ import Foundation
 
 struct WorkoutDraft {
 
+    var summary: HealthWorkout
+    let source: Int?
+
     private var distanceType: String {
         let suffix =
             switch summary.sport {
@@ -14,9 +17,6 @@ struct WorkoutDraft {
             }
         return "HKQuantityTypeIdentifierDistance" + suffix
     }
-
-    var summary: HealthWorkout
-    let source: Int?
 
     mutating func addStatistics(_ attributes: [String: String], quality: inout HealthQuality) {
         let unit = attributes["unit"]

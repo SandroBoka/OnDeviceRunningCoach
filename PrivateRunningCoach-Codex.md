@@ -10,7 +10,9 @@ Communicate with me in Croatian. Use English for the app UI, code identifiers, c
 
 In every Swift file, leave exactly one blank line immediately after the opening `{` of each `struct`, `class`, `actor` or `extension` and exactly one blank line immediately before its closing `}`. Apply this rule to both app and test code.
 
-Start each struct with all property wrappers such as `@State`, `@Binding`, `@Bindable`, `@FocusState` and `@Environment`. Next declare unwrapped private properties, followed by the remaining properties. Apply this to stored and computed properties and separate the groups with one blank line.
+Start each struct with property wrappers such as `@State`, `@Binding`, `@Bindable`, `@FocusState` and `@Environment`. Next declare private stored properties, followed by the remaining stored properties. Separate the groups with one blank line.
+
+In SwiftUI, declare `body` first among computed properties. Place all other computed properties, including private ones, after `body` and before helper methods. In structs without a `body`, declare computed properties after the stored properties.
 
 Separate adjacent functions and sibling SwiftUI components with one blank line, including sections in lists and children of stacks. Start each SwiftUI view modifier on its own line below the view or the previous modifier.
 

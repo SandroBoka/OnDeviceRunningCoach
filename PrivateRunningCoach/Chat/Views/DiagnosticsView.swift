@@ -2,8 +2,6 @@ import SwiftUI
 
 struct DiagnosticsView: View {
 
-    private var metrics: ResponseMetrics { chat.metrics }
-
     let chat: ChatViewModel
 
     var body: some View {
@@ -23,8 +21,7 @@ struct DiagnosticsView: View {
             Section {
                 LabeledContent("Input tokens", value: number(metrics.usage?.input))
 
-                LabeledContent(
-                    "Generated tokens", value: metrics.finish == nil ? "—" : String(metrics.generated))
+                LabeledContent("Generated tokens", value: metrics.finish == nil ? "—" : String(metrics.generated))
 
                 LabeledContent("Omitted turns", value: number(metrics.usage?.omitted))
 
@@ -46,6 +43,8 @@ struct DiagnosticsView: View {
         .monospacedDigit()
         .navigationTitle("Diagnostics")
     }
+
+    private var metrics: ResponseMetrics { chat.metrics }
 
     private func number(_ value: Int?) -> String {
         value.map(String.init) ?? "—"

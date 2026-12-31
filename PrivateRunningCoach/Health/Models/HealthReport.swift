@@ -18,6 +18,7 @@ struct HealthReport: Codable, Sendable, Equatable {
     let runningDistance: Double?
     let runningPace: Double?
     let quality: HealthQuality
+
     var runs: Int { sports["Running", default: 0] }
 
 }

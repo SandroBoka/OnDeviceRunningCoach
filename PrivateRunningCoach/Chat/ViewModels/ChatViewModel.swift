@@ -19,12 +19,13 @@ final class ChatViewModel {
         case deleting = "Deleting"
     }
 
+    @ObservationIgnored private(set) var operation: Task<Void, Never>?
+    @ObservationIgnored private var releaseAfterOperation = false
+
     private let engine: any InferenceEngine
     private let store: ModelStore
     private let defaults: UserDefaults
     private let factsProvider: (any SessionFactsProvider)?
-    @ObservationIgnored private(set) var operation: Task<Void, Never>?
-    @ObservationIgnored private var releaseAfterOperation = false
 
     private(set) var activity: Activity?
     private(set) var models: [ModelFile] = []

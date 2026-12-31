@@ -2,8 +2,6 @@ import SwiftUI
 
 struct HealthQualityView: View {
 
-    private var quality: HealthQuality { report.quality }
-
     let report: HealthReport
 
     var body: some View {
@@ -64,6 +62,8 @@ struct HealthQualityView: View {
         .navigationTitle("Import Quality")
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    private var quality: HealthQuality { report.quality }
 
     private func row(_ title: String, _ count: Int) -> some View {
         LabeledContent(title, value: count.formatted())
