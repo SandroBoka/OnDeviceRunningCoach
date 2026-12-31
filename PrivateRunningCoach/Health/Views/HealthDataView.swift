@@ -5,6 +5,9 @@ struct HealthDataView: View {
 
     @Bindable var health: HealthViewModel
     @Environment(\.dismiss) private var dismiss
+    #if DEBUG
+    @Environment(ChatViewModel.self) private var chat
+    #endif
 
     var body: some View {
         NavigationStack {
@@ -30,21 +33,25 @@ struct HealthDataView: View {
 
                     #if DEBUG
                     Section("Development") {
+                        CoachChecksView(chat: chat)
+
                         NavigationLink {
                             AnalysisPlaygroundView(model: health.playground)
                         } label: {
                             Label("Analytics Playground", systemImage: "chart.xyaxis.line")
                         }
+                        .disabled(checking)
                     }
                     #endif
 
-                    if !health.restoreFailed { importControls }
+                    if !health.restoreFailed { importControls.disabled(checking) }
 
                     if health.report != nil || health.restoreFailed {
                         Section {
                             Button("Delete Health Data", systemImage: "trash", role: .destructive) {
                                 health.confirmation = .delete
                             }
+                            .disabled(checking)
                         } footer: {
                             Text("Only the imported summaries in this app will be deleted.")
                         }
@@ -55,7 +62,7 @@ struct HealthDataView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
-                        .disabled(health.busy)
+                        .disabled(health.busy || checking)
                 }
             }
             .fileImporter(isPresented: $health.pickingFile, allowedContentTypes: [.zip, .xml]) {
@@ -87,7 +94,15 @@ struct HealthDataView: View {
         }
         .environment(\.timeZone, HealthTime.zone)
         .environment(\.calendar, HealthTime.calendar)
-        .interactiveDismissDisabled(health.busy)
+        .interactiveDismissDisabled(health.busy || checking)
+    }
+
+    private var checking: Bool {
+        #if DEBUG
+        chat.checkStatus != nil
+        #else
+        false
+        #endif
     }
 
 }

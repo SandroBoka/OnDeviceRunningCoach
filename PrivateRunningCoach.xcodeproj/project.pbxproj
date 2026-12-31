@@ -11,6 +11,7 @@
 		FED19A332892454F8F5F6602 /* CoachRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5881A9113E4D2380D65203 /* CoachRequest.swift */; };
 		BAE3FAC1DC4940EF9EA2CA22 /* CoachAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF80F0C74724AF1AAE9D484 /* CoachAnswer.swift */; };
 		5F73BDA738934E56B20A2159 /* CoachPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61AF9DA5E0A9481C80B38235 /* CoachPipeline.swift */; };
+		DBC9CF3B808C4B31A2E09E7E /* CoachChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C1BB4A770E41588CE6567D /* CoachChecks.swift */; };
 		45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */;
@@ -66,6 +67,7 @@
 			isa = PBXBuildFile;
 			fileRef = 33E938146C4261450FF170E3 /* ModelsView.swift */;
 		};
+		D435E0CFB6604B659A9F8E34 /* CoachChecksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2AD0C529C04AB898A8F60D /* CoachChecksView.swift */; };
 		39C1F2CD9E6FDB49247E13AE /* SettingsView.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = EEDE96C56CBAC202420A47BC /* SettingsView.swift */;
@@ -261,6 +263,7 @@
 		AB5881A9113E4D2380D65203 /* CoachRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRequest.swift; sourceTree = "<group>"; };
 		4EF80F0C74724AF1AAE9D484 /* CoachAnswer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachAnswer.swift; sourceTree = "<group>"; };
 		61AF9DA5E0A9481C80B38235 /* CoachPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachPipeline.swift; sourceTree = "<group>"; };
+		F7C1BB4A770E41588CE6567D /* CoachChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachChecks.swift; sourceTree = "<group>"; };
 		B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -342,6 +345,7 @@
 			path = "ModelsView.swift";
 			sourceTree = "<group>";
 		};
+		EE2AD0C529C04AB898A8F60D /* CoachChecksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachChecksView.swift; sourceTree = "<group>"; };
 		EEDE96C56CBAC202420A47BC /* SettingsView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -557,6 +561,7 @@
 				AB5881A9113E4D2380D65203 /* CoachRequest.swift */,
 				4EF80F0C74724AF1AAE9D484 /* CoachAnswer.swift */,
 				61AF9DA5E0A9481C80B38235 /* CoachPipeline.swift */,
+				F7C1BB4A770E41588CE6567D /* CoachChecks.swift */,
 				B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */,
 				34AC19DCD4B15CB28A6EACD9 /* SessionFactsProvider.swift */,
 			);
@@ -600,6 +605,7 @@
 				1DF6C62AEDD71DB776AC847D /* ChatView.swift */,
 				62B091331F3B4AE472E87F75 /* DiagnosticsView.swift */,
 				33E938146C4261450FF170E3 /* ModelsView.swift */,
+				EE2AD0C529C04AB898A8F60D /* CoachChecksView.swift */,
 				EEDE96C56CBAC202420A47BC /* SettingsView.swift */,
 				1072E73CE638520AA13BDA16 /* WelcomeView.swift */,
 			);
@@ -1014,6 +1020,7 @@
 				FED19A332892454F8F5F6602 /* CoachRequest.swift in Sources */,
 				BAE3FAC1DC4940EF9EA2CA22 /* CoachAnswer.swift in Sources */,
 				5F73BDA738934E56B20A2159 /* CoachPipeline.swift in Sources */,
+				DBC9CF3B808C4B31A2E09E7E /* CoachChecks.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
 				44664B83333242019EA38605 /* CoachRoute.swift in Sources */,
 				8CAFF67FF28F4E9E845BC5A5 /* CoachScope.swift in Sources */,
@@ -1030,6 +1037,7 @@
 				B6A6A78727D63B18740ADD44 /* ChatView.swift in Sources */,
 				04B57EEF08CE0AB903E5D8DA /* DiagnosticsView.swift in Sources */,
 				C75AFA33D5A38D19F7C0E1D5 /* ModelsView.swift in Sources */,
+				D435E0CFB6604B659A9F8E34 /* CoachChecksView.swift in Sources */,
 				39C1F2CD9E6FDB49247E13AE /* SettingsView.swift in Sources */,
 				CFB6AF43AA95B967D12023B1 /* Transcript.swift in Sources */,
 				B9DAC808C3922303517B7ABC /* WelcomeView.swift in Sources */,

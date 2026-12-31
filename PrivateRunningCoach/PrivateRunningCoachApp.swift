@@ -20,6 +20,9 @@ struct PrivateRunningCoachApp: App {
             ChatView(chat: chat) { showingHealth = true }
                 .sheet(isPresented: $showingHealth) {
                     HealthDataView(health: health)
+                        #if DEBUG
+                    .environment(chat)
+                        #endif
                 }
                 .task {
                     #if DEBUG

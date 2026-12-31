@@ -33,6 +33,10 @@ final class ChatViewModel {
     private(set) var healthEnabled = false
     private(set) var snapshotAvailable = false
     private(set) var coachStage: CoachStage?
+    #if DEBUG
+    private(set) var checkStatus: String?
+    private(set) var checkReport: CoachChecks.Report?
+    #endif
 
     private(set) var activity: Activity?
     private(set) var models: [ModelFile] = []
@@ -376,6 +380,26 @@ final class ChatViewModel {
             }
         }
     }
+
+    #if DEBUG
+    func runChecks(_ kind: CoachChecks.Kind) {
+
+        guard !busy, loaded != nil else { return }
+
+        let checks = CoachChecks(engine: engine)
+        let settings = self.settings
+        checkReport = nil
+        checkStatus = "Starting checks"
+        perform(.generating) {
+            defer { self.checkStatus = nil }
+            let report = try await self.withUpdates(receive: { self.checkStatus = $0 }) { progress in
+                try await checks.run(kind, settings: settings, progress: progress)
+            }
+            try Task.checkCancellation()
+            self.checkReport = report
+        }
+    }
+    #endif
 
     func stop() {
 

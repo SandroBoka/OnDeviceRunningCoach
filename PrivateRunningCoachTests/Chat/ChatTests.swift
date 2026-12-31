@@ -181,6 +181,33 @@ final class ChatTests: XCTestCase {
         }
     }
 
+    @MainActor func testChecksIgnoreActiveSessionAndReader() async throws {
+        let spy = CoachSpy()
+        let chat = try await makeChat(CoachTestEngine(), reader: spy)
+        chat.systemPrompt = "PRIVATE-CUSTOM"
+        chat.facts = "PRIVATE-FACTS"
+        chat.setHealthEnabled(true)
+        chat.draft = "PRIVATE-DRAFT"
+        chat.runChecks(.smoke)
+        await chat.operation?.value
+        let smoke = try XCTUnwrap(chat.checkReport)
+        XCTAssertEqual(smoke.results.count, 3)
+        XCTAssertTrue(smoke.results.allSatisfy { $0.exact && $0.syntheticFacts != nil && $0.answer != nil })
+        XCTAssertTrue(smoke.results[1].syntheticFacts?.contains("19 s/km faster") == true)
+        XCTAssertFalse(try CoachResources.encoded(smoke).contains("PRIVATE-"))
+        chat.runChecks(.routing)
+        await chat.operation?.value
+        let routes = try XCTUnwrap(chat.checkReport)
+        XCTAssertEqual(routes.results.count, 104)
+        XCTAssertTrue(routes.results.allSatisfy { $0.syntheticFacts == nil && $0.answer == nil })
+        XCTAssertTrue(routes.results.contains { $0.trace.routingTokens?.input == 40 })
+        XCTAssertFalse(try CoachResources.encoded(routes).contains("PRIVATE-"))
+        let reads = await spy.snapshots
+        XCTAssertEqual(reads, 0)
+        XCTAssertEqual(chat.draft, "PRIVATE-DRAFT")
+        XCTAssertTrue(chat.turns.isEmpty)
+    }
+
     @MainActor func testCancelThenSendExcludesInterruptedPair() async throws {
         let engine = TestEngine(pauseFirst: true)
         let chat = try await makeChat(engine)
