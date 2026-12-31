@@ -21,6 +21,14 @@ struct PrivateRunningCoachApp: App {
                     HealthDataView(health: health)
                 }
                 .task {
+                    #if DEBUG
+                    // Hosted tests supply isolated repositories and discover any seeded model explicitly.
+
+                    guard NSClassFromString("XCTestCase") == nil,
+                        ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
+                    else { return }
+
+                    #endif
                     chat.discover()
                     health.restore()
                 }

@@ -74,6 +74,8 @@ struct AnalysisGroup: Codable, Sendable {
 /// remains available for drill-down even when only a bounded sample fits in the preview.
 struct AnalysisResult: Codable, Sendable {
 
+    static let evidenceLimit = 8
+
     let schemaVersion: Int
     let intent: AnalysisIntent
     let metrics: [AnalysisMetric]
@@ -97,7 +99,7 @@ struct AnalysisResult: Codable, Sendable {
         intent = request.intent
         metrics = request.intent.metrics.filter(request.metrics.contains)
         aggregation = request.aggregation
-        sport = status == .rejected ? nil : request.sport
+        sport = coverage == nil ? nil : request.sport
         planDays = request.planDays
         self.coverage = coverage
         self.status = status
@@ -115,7 +117,7 @@ struct AnalysisResult: Codable, Sendable {
 
     func factsJSON() throws -> Data {
         var preview = self
-        let limit = 8
+        let limit = Self.evidenceLimit
         if evidence.count > limit {
             preview.evidence = Array(evidence.prefix(1)) + evidence.suffix(limit - 1)
             preview.omittedEvidence = evidence.count - limit

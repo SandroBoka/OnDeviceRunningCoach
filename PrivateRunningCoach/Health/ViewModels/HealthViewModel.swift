@@ -10,7 +10,16 @@ final class HealthViewModel {
     private let repository: any HealthRepositoryProtocol
     private let model: (any ModelLifecycle)?
     @ObservationIgnored private(set) var task: Task<Void, Never>?
-    private(set) var report: HealthReport?
+    #if DEBUG
+    let playground: AnalysisPlaygroundModel
+    #endif
+    private(set) var report: HealthReport? {
+        didSet {
+            #if DEBUG
+            playground.updateSnapshot(report)
+            #endif
+        }
+    }
     private(set) var activity: Operation?
     private(set) var progress = HealthProgress()
     private(set) var stopping = false
@@ -23,6 +32,9 @@ final class HealthViewModel {
     init(repository: any HealthRepositoryProtocol, model: (any ModelLifecycle)? = nil) {
         self.repository = repository
         self.model = model
+        #if DEBUG
+        playground = AnalysisPlaygroundModel(imported: AnalysisService(reader: repository))
+        #endif
     }
 
     var busy: Bool { activity != nil }
@@ -108,18 +120,17 @@ final class HealthViewModel {
             let listener = Task {
                 for await update in events { self.progress = update }
             }
-            let result: Result<HealthReport, Error>
             do {
-                let report = try await self.repository.replace(from: file, period: selected) {
+                self.report = try await self.repository.replace(from: file, period: selected) {
                     sink.yield($0)
                 }
-                result = .success(report)
             } catch {
-                result = .failure(error)
+                sink.finish()
+                await listener.value
+                throw error
             }
             sink.finish()
             await listener.value
-            self.report = try result.get()
             self.failure = nil
         }
     }

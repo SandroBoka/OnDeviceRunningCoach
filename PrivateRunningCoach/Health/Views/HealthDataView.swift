@@ -28,6 +28,16 @@ struct HealthDataView: View {
                         welcome
                     }
 
+                    #if DEBUG
+                    Section("Development") {
+                        NavigationLink {
+                            AnalysisPlaygroundView(model: health.playground)
+                        } label: {
+                            Label("Analytics Playground", systemImage: "chart.xyaxis.line")
+                        }
+                    }
+                    #endif
+
                     if !health.restoreFailed { importControls }
 
                     if health.report != nil || health.restoreFailed {
