@@ -3,7 +3,7 @@ import SwiftUI
 struct ChatView: View {
 
     @Bindable var chat: ChatViewModel
-    @Bindable var health: HealthViewModel
+    let openHealth: () -> Void
     @FocusState private var composing: Bool
 
     var body: some View {
@@ -34,9 +34,6 @@ struct ChatView: View {
             .navigationTitle("Private Running Coach")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
-            .sheet(isPresented: $health.presented) {
-                HealthDataView(health: health)
-            }
             .confirmationDialog("New Chat", isPresented: $chat.confirmingReset) {
                 Button("New Chat", role: .destructive, action: chat.newChat)
             } message: {
@@ -71,10 +68,8 @@ struct ChatView: View {
                 chat.confirmingReset = true
             }
             .disabled(chat.busy)
-            Button("Health Data", systemImage: "heart.text.square") {
-                health.presented = true
-            }
-            .disabled(chat.busy)
+            Button("Health Data", systemImage: "heart.text.square", action: openHealth)
+                .disabled(chat.busy)
         }
         ToolbarItem(placement: .principal) {
             Button {
@@ -149,34 +144,6 @@ struct ChatView: View {
             .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 26))
         }
         .padding(.horizontal).padding(.vertical, 10)
-    }
-
-}
-
-private struct ComposerButtonStyle: ButtonStyle {
-
-    @Environment(\.isEnabled) private var enabled
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.title).frame(width: 44, height: 44)
-            .foregroundStyle(enabled ? Color.accentColor : Color.secondary.opacity(0.35))
-            .opacity(configuration.isPressed ? 0.6 : 1)
-    }
-
-}
-
-struct ErrorBanner: View {
-
-    let chat: ChatViewModel
-    var body: some View {
-        if let message = chat.errorMessage {
-            HStack(alignment: .top) {
-                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                Text(message).font(.callout).frame(maxWidth: .infinity, alignment: .leading)
-                Button("Dismiss", systemImage: "xmark.circle.fill") { chat.errorMessage = nil }
-                    .labelStyle(.iconOnly)
-            }
-            .padding()
-        }
     }
 
 }

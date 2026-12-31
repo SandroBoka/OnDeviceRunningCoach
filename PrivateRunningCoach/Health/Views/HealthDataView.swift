@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct HealthDataView: View {
 
     @Bindable var health: HealthViewModel
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -39,7 +40,7 @@ struct HealthDataView: View {
             .navigationTitle("Health Data")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { health.presented = false }.disabled(health.busy)
+                    Button("Done") { dismiss() }.disabled(health.busy)
                 }
             }
             .fileImporter(isPresented: $health.pickingFile, allowedContentTypes: [.zip, .xml]) {

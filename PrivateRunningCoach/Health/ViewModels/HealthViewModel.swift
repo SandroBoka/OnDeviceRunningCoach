@@ -17,7 +17,6 @@ final class HealthViewModel {
     private(set) var failure: HealthFailure?
     private(set) var restoreFailed = false
     var period: HealthPeriod = .six
-    var presented = false
     var pickingFile = false
     var confirmation: Confirmation?
 

@@ -1,12 +1,5 @@
 import Foundation
 
-struct PreparedPrompt {
-
-    let tokens: [Int32]
-    let usage: TokenUsage
-
-}
-
 /// Text-only branch of the pinned GGUF template with enable_thinking=false.
 /// Only template fragments can introduce special tokens. Qwen does not need a BOS.
 struct ChatPromptBuilder {

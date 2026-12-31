@@ -5,6 +5,7 @@ struct PrivateRunningCoachApp: App {
 
     @State private var chat: ChatViewModel
     @State private var health: HealthViewModel
+    @State private var showingHealth = false
     @Environment(\.scenePhase) private var phase
 
     init() {
@@ -15,7 +16,10 @@ struct PrivateRunningCoachApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ChatView(chat: chat, health: health)
+            ChatView(chat: chat) { showingHealth = true }
+                .sheet(isPresented: $showingHealth) {
+                    HealthDataView(health: health)
+                }
                 .task {
                     chat.discover()
                     health.restore()
@@ -34,19 +38,6 @@ struct PrivateRunningCoachApp: App {
                     chat.suspend(memoryWarning: true)
                 }
         }
-    }
-
-}
-
-// The app connects the two features through model availability alone.
-extension ChatViewModel: ModelLifecycle {
-
-    var isLoaded: Bool { loaded != nil }
-
-    func unloadIfNeeded() async {
-        guard isLoaded else { return }
-        unload()
-        await operation?.value
     }
 
 }
