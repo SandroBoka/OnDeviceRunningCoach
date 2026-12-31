@@ -10,15 +10,18 @@ actor CoachTestEngine: InferenceEngine {
     private let answer: String
     private let finish: FinishReason
     private let pause: Bool
+    private let duringGeneration: @Sendable () async -> Void
 
     init(
         proposal: String = #"{"routes":[{"intent":"last_run","period":"latest","metrics":["distance"]}]}"#,
-        answer: String = "The run covered 5.00 km.", finish: FinishReason = .end, pause: Bool = false
+        answer: String = "The run covered 5.00 km.", finish: FinishReason = .end, pause: Bool = false,
+        duringGeneration: @escaping @Sendable () async -> Void = {}
     ) {
         self.proposal = proposal
         self.answer = answer
         self.finish = finish
         self.pause = pause
+        self.duringGeneration = duringGeneration
     }
 
     func load(_ file: ModelFile, window: Int) -> LoadedModel { resize(window: window) }
@@ -34,6 +37,7 @@ actor CoachTestEngine: InferenceEngine {
     func generate(_ request: ChatRequest, emit: @Sendable (GenerationEvent) -> Void) async throws {
         requests.append(request)
         started.continuation.yield()
+        await duringGeneration()
         if pause { try? await Task.sleep(for: .seconds(30)) }
         emit(.prompt(TokenUsage(input: 40, omitted: 0)))
         emit(.text(request.routeGrammar == nil ? answer : proposal))

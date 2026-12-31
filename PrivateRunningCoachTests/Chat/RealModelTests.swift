@@ -55,6 +55,24 @@ final class RealModelTests: XCTestCase {
         await engine.unload()
     }
 
+    func testRealSyntheticCoach() async throws {
+        let file = try await Self.seededFile()
+        let engine = LlamaEngine()
+        _ = try await engine.load(file, window: 2048)
+        var settings = GenerationSettings()
+        settings.maximum = 256
+        let coach = CoachPipeline(engine: engine, reader: SyntheticAnalysis.example)
+        let reply = try await coach.run("How did my last run compare with similar runs?", settings: settings)
+        await engine.unload()
+        XCTAssertEqual(reply.trace.path, .rule)
+        XCTAssertGreaterThan(reply.trace.answerTokens?.input ?? 0, 0)
+        XCTAssertGreaterThan(reply.trace.answerTokens?.output ?? 0, 0)
+        XCTAssertTrue(reply.answer.contains("6:19/km"))
+        XCTAssertTrue(reply.answer.contains("19 s/km"))
+        XCTAssertTrue(reply.answer.contains("faster"))
+        print("Synthetic answer verification", reply.trace.fallback == nil ? "accepted" : "Swift fallback")
+    }
+
     @MainActor func testRealOfflineConversationAndIsolation() async throws {
         let file = try await Self.seededFile()
         let suite = UUID().uuidString
