@@ -60,3 +60,17 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Local development, downloaded dependencies, and model data
+DerivedData/
+*.xcuserstate
+*.xcframework/
+*.framework/
+*.gguf
+*.[gG][gG][uU][fF]
+*.partial
+*.part
+*.xcresult/
+Local.xcconfig
+.env
+.DS_Store
