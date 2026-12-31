@@ -26,6 +26,13 @@ final class ChatViewModel {
     private let store: ModelStore
     private let defaults: UserDefaults
     private let factsProvider: (any SessionFactsProvider)?
+    private let reader: (any AnalysisReading)?
+    private var ordinaryTurns: [Turn] = []
+    private var ordinaryDraft = ""
+    private var coachContext: CoachContext?
+    private(set) var healthEnabled = false
+    private(set) var snapshotAvailable = false
+    private(set) var coachStage: CoachStage?
 
     private(set) var activity: Activity?
     private(set) var models: [ModelFile] = []
@@ -55,19 +62,24 @@ final class ChatViewModel {
 
     init(
         engine: any InferenceEngine = LlamaEngine(), store: ModelStore = ModelStore(),
-        defaults: UserDefaults = .standard, factsProvider: (any SessionFactsProvider)? = nil
+        defaults: UserDefaults = .standard, factsProvider: (any SessionFactsProvider)? = nil,
+        reader: (any AnalysisReading)? = nil
     ) {
         self.engine = engine
         self.store = store
         self.defaults = defaults
         self.factsProvider = factsProvider
+        self.reader = reader
         settings = GenerationSettings(defaults: defaults)
     }
 
     var busy: Bool { activity != nil }
+    var canReset: Bool { !busy || coachStage != nil }
     var status: String {
 
         if stopping { return "Stopping" }
+
+        if let coachStage { return coachStage.rawValue }
 
         if let activity { return activity.rawValue }
 
@@ -167,8 +179,9 @@ final class ChatViewModel {
 
     func changeMode(_ newMode: ChatMode) {
 
-        guard !busy, mode != newMode else { return }
+        guard canReset, mode != newMode else { return }
 
+        setHealthEnabled(false)
         swap(&turns, &otherTurns)
         swap(&draft, &otherDraft)
         mode = newMode
@@ -178,8 +191,9 @@ final class ChatViewModel {
 
     func newChat() {
 
-        guard !busy else { return }
+        guard canReset else { return }
 
+        setHealthEnabled(false)
         // Every native context is discarded after its turn, including failed turns.
         turns = []
         otherTurns = []
@@ -224,6 +238,11 @@ final class ChatViewModel {
 
         guard canSend else { return }
 
+        if healthEnabled {
+            sendCoachQuestion()
+            return
+        }
+
         let request = ChatRequest(
             mode: mode, question: draft, settings: settings,
             system: systemPrompt, facts: backgroundFacts, history: turns)
@@ -267,7 +286,95 @@ final class ChatViewModel {
     }
 
     func copy(_ text: String) {
+
+        guard !healthEnabled else { return }
+
         UIPasteboard.general.setItems([["public.utf8-plain-text": text]], options: [.localOnly: true])
+    }
+
+    func setHealthEnabled(_ enabled: Bool) {
+
+        guard canReset, mode == .normal, enabled != healthEnabled, reader != nil else { return }
+
+        if enabled {
+            ordinaryTurns = turns
+            ordinaryDraft = draft
+            turns = []
+            draft = ""
+        } else {
+            clearCoachSession()
+            turns = ordinaryTurns
+            draft = ordinaryDraft
+            ordinaryTurns = []
+            ordinaryDraft = ""
+        }
+        healthEnabled = enabled
+        errorMessage = nil
+        metrics = ResponseMetrics()
+    }
+
+    func snapshotChanged(available: Bool) {
+        snapshotAvailable = available
+        if healthEnabled { clearCoachSession() }
+    }
+
+    private func clearCoachSession() {
+        if coachStage != nil { stop() }
+        coachStage = nil
+        coachContext = nil
+        turns = []
+        draft = ""
+    }
+
+    private func sendCoachQuestion() {
+
+        guard let reader, mode == .normal else { return }
+
+        let pipeline = CoachPipeline(engine: engine, reader: reader)
+        let turn = Turn(question: draft)
+        let prior = coachContext
+        let settings = self.settings
+        coachContext = nil
+        turns.append(turn)
+        draft = ""
+        coachStage = .routing
+        perform(.generating) {
+            defer { self.coachStage = nil }
+            do {
+                let reply = try await self.withUpdates(receive: { stage in
+                    if self.turns.last?.id == turn.id { self.coachStage = stage }
+                }) { report in
+                    try await pipeline.run(
+                        turn.question, previous: prior, settings: settings, progress: report)
+                }
+                if let revision = reply.revision, !(await reader.isCurrent(revision)) {
+                    throw AnalysisError.staleSnapshot
+                }
+                try Task.checkCancellation()
+
+                guard self.healthEnabled, self.turns.last?.id == turn.id else { return }
+
+                self.coachContext = reply.context
+                self.turns[self.turns.count - 1].answer = reply.answer
+                self.turns[self.turns.count - 1].dataUsed = reply.dataUsed
+                self.turns[self.turns.count - 1].finish = .end
+            } catch {
+
+                guard self.healthEnabled, self.turns.last?.id == turn.id else { return }
+
+                if Task.isCancelled || error is CancellationError {
+                    self.turns.removeLast()
+                    return
+                }
+
+                if case AnalysisError.staleSnapshot = error {
+                    self.clearCoachSession()
+                } else {
+                    self.turns[self.turns.count - 1].finish = .failed
+                }
+                self.errorMessage = "The local analysis could not finish. Check your snapshot and try again."
+            }
+        }
     }
 
     func stop() {

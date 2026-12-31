@@ -5,9 +5,11 @@ protocol ModelLifecycle: AnyObject {
     var isLoaded: Bool { get }
 
     func unloadIfNeeded() async
+
+    func snapshotChanged(available: Bool)
 }
 
-// The app connects the two features through model availability alone.
+// The import flow can invalidate a conversation without seeing its contents.
 extension ChatViewModel: ModelLifecycle {
 
     var isLoaded: Bool { loaded != nil }

@@ -88,7 +88,7 @@ struct SettingsView: View {
                 Text("Session context")
             } footer: {
                 Text(
-                    "Optional background facts, quoted as user data on the next normal turn. New Chat clears these facts. Benchmark ignores both editors."
+                    "Optional background for ordinary chat. New Chat clears these facts. Benchmark ignores both editors. Use Health Data also ignores both editors and uses fixed instructions with selected summaries on this device."
                 )
             }
         }

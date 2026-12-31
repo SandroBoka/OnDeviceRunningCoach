@@ -78,7 +78,7 @@ struct HealthDataView: View {
             } message: { choice in
                 if choice == .delete {
                     Text(
-                        "Permanently remove all imported health summaries? Your original file, model, chat and settings will stay intact."
+                        "Remove all imported summaries and clear the health conversation? Your original file, model, ordinary chat and settings will stay intact."
                     )
                 } else {
                     Text(confirmationMessage(choice))
@@ -109,9 +109,12 @@ private extension HealthDataView {
                     "Export your data from Apple Health and choose the ZIP or XML in Files. Import a new export to see later workouts."
                 )
 
-                Label("Stored on this device. Never shared with Qwen.", systemImage: "lock.fill")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                Label(
+                    "Only selected summaries go to local Qwen when Use Health Data is on.",
+                    systemImage: "lock.fill"
+                )
+                .font(.footnote)
+                .foregroundStyle(.secondary)
             }
             .padding(.vertical, 8)
         }
@@ -173,13 +176,13 @@ private extension HealthDataView {
 
         if choice == .replace {
             lines.append(
-                "A successful import will replace all current health summaries. Cancelling or a failed import keeps them."
+                "A successful import will replace all current health summaries and clear the health conversation. Cancelling or a failed import keeps them."
             )
         }
 
         if health.modelLoaded {
             lines.append(
-                "After you pick a file, Qwen will unload to free memory. Your conversation will stay available."
+                "After you pick a file, Qwen will unload to free memory. Ordinary chat will stay available."
             )
         }
         return lines.joined(separator: "\n\n")
@@ -206,7 +209,9 @@ private extension HealthDataView {
         } header: {
             Label("Local snapshot", systemImage: "lock.fill")
         } footer: {
-            Text("A day without records does not imply inactivity. This snapshot is never sent to Qwen.")
+            Text(
+                "A day without records does not imply inactivity. Use Health Data lets Qwen process selected summaries on this device."
+            )
         }
 
         Section("Explore") {

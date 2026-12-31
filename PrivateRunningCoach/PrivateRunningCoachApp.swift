@@ -9,9 +9,10 @@ struct PrivateRunningCoachApp: App {
     @Environment(\.scenePhase) private var phase
 
     init() {
-        let chat = ChatViewModel()
+        let repository = HealthRepository()
+        let chat = ChatViewModel(reader: repository)
         _chat = State(initialValue: chat)
-        _health = State(initialValue: HealthViewModel(repository: HealthRepository(), model: chat))
+        _health = State(initialValue: HealthViewModel(repository: repository, model: chat))
     }
 
     var body: some Scene {

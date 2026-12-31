@@ -19,12 +19,28 @@ struct Transcript: View {
                             if !turn.answer.isEmpty {
                                 bubble(turn.answer, user: false)
                             } else if turn.finish == nil {
-                                ProgressView(chat.metrics.usage == nil ? "Preparing…" : "Processing prompt…")
-                                    .font(.footnote)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                ProgressView(
+                                    chat.healthEnabled
+                                        ? chat.status
+                                        : chat.metrics.usage == nil ? "Preparing…" : "Processing prompt…"
+                                )
+                                .font(.footnote)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
 
-                            if let reason = turn.finish {
+                            if let data = turn.dataUsed {
+                                DisclosureGroup("Data used") {
+                                    Text(verbatim: data)
+                                        .font(.footnote)
+                                        .foregroundStyle(.secondary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.top, 4)
+                                }
+                                .font(.subheadline)
+                                .padding(.horizontal, 12)
+                            }
+
+                            if let reason = turn.finish, !chat.healthEnabled || !turn.complete {
                                 HStack {
                                     Text(turn.complete ? reason.rawValue : "\(reason.rawValue) · Incomplete")
                                         .foregroundStyle(.secondary)
@@ -78,18 +94,25 @@ struct Transcript: View {
     private func bubble(_ text: String, user: Bool) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 8) {
-                Text(user ? "You" : "Qwen")
+                Text(user ? "You" : chat.healthEnabled ? "Coach" : "Qwen")
                     .font(.caption.bold())
 
-                Button("Copy", systemImage: "doc.on.doc") { chat.copy(text) }
-                    .labelStyle(.iconOnly)
-                    .font(.footnote)
-                    .accessibilityLabel(user ? "Copy question" : "Copy reply")
+                if !chat.healthEnabled {
+                    Button("Copy", systemImage: "doc.on.doc") { chat.copy(text) }
+                        .labelStyle(.iconOnly)
+                        .font(.footnote)
+                        .accessibilityLabel(user ? "Copy question" : "Copy reply")
+                }
             }
 
-            Text(verbatim: text)
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
+            if chat.healthEnabled {
+                Text(verbatim: text)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(verbatim: text)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(14)
         .background(

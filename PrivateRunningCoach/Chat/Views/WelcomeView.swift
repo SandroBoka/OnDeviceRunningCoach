@@ -38,7 +38,7 @@ struct WelcomeView: View {
                         Button("Import Model", systemImage: "folder.badge.plus") { chat.present(.models) }
                             .buttonStyle(.borderedProminent)
                             .controlSize(.large)
-                    } else if chat.mode == .normal {
+                    } else if chat.mode == .normal && !chat.healthEnabled {
                         Button("Add session context", systemImage: "note.text") { chat.present(.settings) }
                             .buttonStyle(.bordered)
                     }
@@ -58,12 +58,19 @@ struct WelcomeView: View {
 
     private var title: String {
 
+        if chat.healthEnabled && chat.loaded != nil { return "Ask about your training" }
+
         if chat.loaded != nil { return chat.mode == .normal ? "Start a conversation" : "Run a benchmark" }
 
         return chat.selected == nil ? "Private Running Coach" : "Qwen3.5 4B"
     }
 
     private var detail: String {
+
+        if chat.healthEnabled && chat.loaded != nil {
+            return
+                "Try “How did my last run compare with similar runs?” Only selected summaries go to the local model. Turning this off clears this conversation and restores ordinary chat."
+        }
 
         if chat.loaded != nil {
             return chat.mode == .normal

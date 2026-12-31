@@ -73,7 +73,9 @@ final class ChatTests: XCTestCase {
         XCTAssertEqual(Set(saved.keys), ["selectedModel", "maximum", "window", "temperature"])
     }
 
-    @MainActor private func makeChat(_ engine: TestEngine) async throws -> ChatViewModel {
+    @MainActor private func makeChat(_ engine: any InferenceEngine, reader: (any AnalysisReading)? = nil)
+        async throws -> ChatViewModel
+    {
         let folder = URL.temporaryDirectory.appending(component: UUID().uuidString)
         let suite = UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -83,13 +85,100 @@ final class ChatTests: XCTestCase {
             try FileManager.default.removeItem(at: folder)
             UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite)
         }
-        let chat = ChatViewModel(engine: engine, store: ModelStore(folder: folder), defaults: defaults)
+        let chat = ChatViewModel(
+            engine: engine, store: ModelStore(folder: folder), defaults: defaults, reader: reader)
         chat.discover()
         await chat.operation?.value
         XCTAssertNil(chat.loaded)
         chat.load(try XCTUnwrap(chat.selected))
         await chat.operation?.value
         return chat
+    }
+
+    @MainActor func testHealthOptInIsolationAndSessionReset() async throws {
+        let engine = CoachTestEngine()
+        let spy = CoachSpy()
+        let chat = try await makeChat(engine, reader: spy)
+        chat.snapshotChanged(available: true)
+        XCTAssertFalse(chat.healthEnabled)
+        chat.facts = "Manual only"
+        chat.systemPrompt = "Custom only"
+        chat.draft = "Normal turn"
+        chat.send()
+        await chat.operation?.value
+        let before = await spy.snapshots
+        XCTAssertEqual(before, 0)
+        chat.draft = "Ordinary draft"
+        chat.setHealthEnabled(true)
+        XCTAssertTrue(chat.turns.isEmpty && chat.draft.isEmpty)
+        chat.draft = "Analyze my last run."
+        chat.send()
+        await chat.operation?.value
+        XCTAssertTrue(chat.turns.first?.dataUsed?.contains("160 bpm") == true)
+        chat.draft = "How did it compare?"
+        chat.send()
+        await chat.operation?.value
+        XCTAssertTrue(chat.turns.last?.answer.contains("19 s/km faster") == true)
+        chat.snapshotChanged(available: true)
+        XCTAssertTrue(chat.turns.isEmpty)
+        chat.draft = "How did it compare?"
+        chat.send()
+        await chat.operation?.value
+        XCTAssertNil(chat.turns.first?.dataUsed)
+        chat.draft = "Health draft"
+        chat.changeMode(.benchmark)
+        XCTAssertFalse(chat.healthEnabled)
+        chat.setHealthEnabled(true)
+        XCTAssertFalse(chat.healthEnabled)
+        chat.draft = "Alone"
+        chat.send()
+        await chat.operation?.value
+        chat.changeMode(.normal)
+        XCTAssertEqual(chat.draft, "Ordinary draft")
+        XCTAssertEqual(chat.turns.map(\.question), ["Normal turn"])
+        chat.send()
+        await chat.operation?.value
+        let calls = await engine.requests
+        XCTAssertEqual(calls.count, 5)
+        for request in calls[1...2] {
+            XCTAssertTrue(request.history.isEmpty && request.facts.isEmpty)
+            XCTAssertFalse(request.system.contains("Custom"))
+            XCTAssertFalse(request.question.contains("Manual"))
+        }
+        XCTAssertTrue(calls[3].system.isEmpty && calls[3].history.isEmpty && calls[3].facts.isEmpty)
+        XCTAssertEqual(calls[3].question, "Alone")
+        XCTAssertEqual(calls[4].history.map(\.question), ["Normal turn"])
+        XCTAssertEqual(calls[4].facts, "Manual only")
+        XCTAssertEqual(calls[4].system, "Custom only")
+        let after = await spy.snapshots
+        XCTAssertEqual(after, 2)
+        chat.setHealthEnabled(true)
+        chat.newChat()
+        XCTAssertFalse(chat.healthEnabled)
+        XCTAssertTrue(chat.turns.isEmpty)
+    }
+
+    @MainActor func testPendingHealthReplyCannotSurviveInvalidation() async throws {
+        for action in 0...4 {
+            let engine = CoachTestEngine(pause: true)
+            let chat = try await makeChat(engine, reader: CoachSpy())
+            chat.snapshotChanged(available: true)
+            chat.setHealthEnabled(true)
+            chat.draft = "Analyze my last run."
+            chat.send()
+            for await _ in engine.started.stream { break }
+            switch action {
+            case 0: chat.snapshotChanged(available: false)
+            case 1: chat.setHealthEnabled(false)
+            case 2: chat.newChat()
+            case 3: chat.changeMode(.benchmark)
+            default: chat.suspend(memoryWarning: false)
+            }
+            await chat.operation?.value
+            XCTAssertTrue(chat.turns.isEmpty && chat.draft.isEmpty)
+            XCTAssertFalse(chat.busy)
+            XCTAssertNil(chat.coachStage)
+        }
     }
 
     @MainActor func testCancelThenSendExcludesInterruptedPair() async throws {

@@ -15,6 +15,7 @@ final class HealthViewModel {
     #endif
     private(set) var report: HealthReport? {
         didSet {
+            model?.snapshotChanged(available: report != nil)
             #if DEBUG
             playground.updateSnapshot(report)
             #endif

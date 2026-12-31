@@ -13,6 +13,7 @@ struct Turn: Identifiable, Sendable {
     let question: String
     var answer = ""
     var finish: FinishReason?
+    var dataUsed: String?
 
     var complete: Bool {
         finish == .end && !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty

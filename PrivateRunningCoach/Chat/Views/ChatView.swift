@@ -17,7 +17,7 @@ struct ChatView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                .disabled(chat.busy)
+                .disabled(!chat.canReset)
                 .padding()
 
                 if chat.mode == .benchmark {
@@ -26,6 +26,21 @@ struct ChatView: View {
                         .foregroundStyle(.secondary)
                         .padding(.horizontal)
                         .padding(.bottom, 8)
+                } else {
+                    Toggle(
+                        "Use Health Data",
+                        isOn: Binding(get: { chat.healthEnabled }, set: { chat.setHealthEnabled($0) })
+                    )
+                    .disabled(!chat.canReset)
+                    .padding(.horizontal)
+                    .padding(.bottom, 8)
+
+                    if chat.healthEnabled && !chat.snapshotAvailable {
+                        Button("Import Health Data", systemImage: "heart.text.square", action: openHealth)
+                            .font(.subheadline)
+                            .padding(.bottom, 8)
+                            .disabled(chat.busy)
+                    }
                 }
 
                 if chat.turns.isEmpty {
@@ -45,7 +60,7 @@ struct ChatView: View {
                 Button("New Chat", role: .destructive, action: chat.newChat)
             } message: {
                 Text(
-                    "Clear both conversations, drafts and session facts? Your local model, system prompt and generation settings stay."
+                    "Clear all conversations, drafts and session facts and turn off health data? Your import, model, system prompt and settings stay."
                 )
             }
             .sheet(item: $chat.sheet) { sheet in
@@ -78,7 +93,7 @@ private extension ChatView {
             Button("New Chat", systemImage: "square.and.pencil") {
                 chat.confirmingReset = true
             }
-            .disabled(chat.busy)
+            .disabled(!chat.canReset)
 
             Button("Health Data", systemImage: "heart.text.square", action: openHealth)
                 .disabled(chat.busy)
@@ -144,7 +159,9 @@ private extension ChatView {
 
             HStack(alignment: .bottom, spacing: 8) {
                 TextField(
-                    chat.mode == .normal ? "Message Qwen" : "Paste a benchmark prompt",
+                    chat.healthEnabled
+                        ? "Ask about your records"
+                        : chat.mode == .normal ? "Message Qwen" : "Paste a benchmark prompt",
                     text: $chat.draft, axis: .vertical
                 )
                 .focused($composing)
