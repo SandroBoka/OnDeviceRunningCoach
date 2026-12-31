@@ -94,6 +94,7 @@
 			isa = PBXBuildFile;
 			fileRef = 28AAD1477D5182D66D4B03B3 /* Assets.xcassets */;
 		};
+		50D87AB24DE54BCB84D016CD /* ZIPFoundation-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = C893E09F46E9464AB66466F0 /* ZIPFoundation-LICENSE.txt */; };
 		07CF70BFE685817771C4CB29 /* PrivacyInfo.xcprivacy in Resources */ = {
 			isa = PBXBuildFile;
 			fileRef = 26B2A637F7DC4079D5AB78A5 /* PrivacyInfo.xcprivacy */;
@@ -106,6 +107,14 @@
 			isa = PBXBuildFile;
 			fileRef = 6655EBB961BFC45FF23EBADC /* llama.xcframework */;
 		};
+		90409310405F937AB96536EC /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 2813C5FE7D7CD5012D308F53 /* ZIPFoundation */; };
+		16093AAB90222369A6A44446 /* HealthSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B124F1D61E514C6E2BE4D63 /* HealthSummary.swift */; };
+		1F33CC1374089AE82DB26335 /* HealthTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6663BE105DCAF8617B05791 /* HealthTime.swift */; };
+		59B06E0FB14170A4E4DEC15B /* HealthUnits.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DB8A8FF6B3FAC89248AEB1 /* HealthUnits.swift */; };
+		BBB3FB71432C6B3B7B646F8B /* HealthArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522D1AF081000DFD9E9CD913 /* HealthArchive.swift */; };
+		365CAB04F866BC5A62C868BD /* HealthParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40162EB6590ECB6106883B14 /* HealthParser.swift */; };
+		12D55FC2915D0D10788BAA67 /* SampleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */; };
+		2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -151,6 +160,7 @@
 			path = "Assets.xcassets";
 			sourceTree = "<group>";
 		};
+		C893E09F46E9464AB66466F0 /* ZIPFoundation-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ZIPFoundation-LICENSE.txt"; sourceTree = "<group>"; };
 		26B2A637F7DC4079D5AB78A5 /* PrivacyInfo.xcprivacy */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.xml;
@@ -289,6 +299,13 @@
 			path = "PrivateRunningCoachTests.xctest";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		0B124F1D61E514C6E2BE4D63 /* HealthSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSummary.swift; sourceTree = "<group>"; };
+		A6663BE105DCAF8617B05791 /* HealthTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthTime.swift; sourceTree = "<group>"; };
+		E8DB8A8FF6B3FAC89248AEB1 /* HealthUnits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthUnits.swift; sourceTree = "<group>"; };
+		522D1AF081000DFD9E9CD913 /* HealthArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthArchive.swift; sourceTree = "<group>"; };
+		40162EB6590ECB6106883B14 /* HealthParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthParser.swift; sourceTree = "<group>"; };
+		E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleStore.swift; sourceTree = "<group>"; };
+		2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAggregation.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -296,6 +313,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				90409310405F937AB96536EC /* ZIPFoundation in Frameworks */,
 				6185129D93E6D7C2624FE6C2 /* llama.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -357,12 +375,14 @@
 		FB9F450199FF9BFA46C76FE5 /* PrivateRunningCoach */ = {
 			isa = PBXGroup;
 			children = (
+				3703CD216881D3303A10A898 /* Health */,
 				2CED57F125910A9E8AB95DEE /* Chat */,
 				BE561E9CDA308E941F15C8F2 /* Inference */,
 				F3798F81C7B6FECAD2CBFEC7 /* Models */,
 				F4CE6AFDE4CC6AD713DF249D /* PrivateRunningCoachApp.swift */,
 				24BE61285E096FA817D4CDB0 /* Views */,
 				28AAD1477D5182D66D4B03B3 /* Assets.xcassets */,
+				C893E09F46E9464AB66466F0 /* ZIPFoundation-LICENSE.txt */,
 				26B2A637F7DC4079D5AB78A5 /* PrivacyInfo.xcprivacy */,
 			);
 			path = "PrivateRunningCoach";
@@ -408,6 +428,15 @@
 			name = "Project";
 			sourceTree = "<group>";
 		};
+		3703CD216881D3303A10A898 /* Health */ = {isa = PBXGroup; children = (
+				0B124F1D61E514C6E2BE4D63 /* HealthSummary.swift */,
+				A6663BE105DCAF8617B05791 /* HealthTime.swift */,
+				E8DB8A8FF6B3FAC89248AEB1 /* HealthUnits.swift */,
+				522D1AF081000DFD9E9CD913 /* HealthArchive.swift */,
+				40162EB6590ECB6106883B14 /* HealthParser.swift */,
+				E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */,
+				2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */,
+			); path = Health; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -424,6 +453,7 @@
 			dependencies = (
 			);
 			name = PrivateRunningCoach;
+			packageProductDependencies = (2813C5FE7D7CD5012D308F53 /* ZIPFoundation */, );
 			productName = PrivateRunningCoach;
 			productReference = 860FE333742B3C8A152A056F /* PrivateRunningCoach.app */;
 			productType = "com.apple.product-type.application";
@@ -457,6 +487,7 @@
 			knownRegions = (en, Base, );
 			mainGroup = F6F4DA8D93E88A08220E03B7 /* Project */;
 			productRefGroup = FE0A091FDBFB3E9C31B7A1BD /* Products */;
+			packageReferences = (5317BE9D7502EB29FF866174 /* XCRemoteSwiftPackageReference ZIPFoundation */, );
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -472,6 +503,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1202C7A8238826DC782F5A0 /* Assets.xcassets in Resources */,
+				50D87AB24DE54BCB84D016CD /* ZIPFoundation-LICENSE.txt in Resources */,
 				07CF70BFE685817771C4CB29 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -483,6 +515,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				16093AAB90222369A6A44446 /* HealthSummary.swift in Sources */,
+				1F33CC1374089AE82DB26335 /* HealthTime.swift in Sources */,
+				59B06E0FB14170A4E4DEC15B /* HealthUnits.swift in Sources */,
+				BBB3FB71432C6B3B7B646F8B /* HealthArchive.swift in Sources */,
+				365CAB04F866BC5A62C868BD /* HealthParser.swift in Sources */,
+				12D55FC2915D0D10788BAA67 /* SampleStore.swift in Sources */,
+				2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
 				DFC031A25DD14E73A9F04A90 /* ChatTypes.swift in Sources */,
 				0D99410695B71EABAB221FDD /* ChatViewModel.swift in Sources */,
@@ -654,6 +693,22 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5317BE9D7502EB29FF866174 /* XCRemoteSwiftPackageReference ZIPFoundation */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/weichsel/ZIPFoundation.git";
+			requirement = { kind = exactVersion; version = 0.9.21; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2813C5FE7D7CD5012D308F53 /* ZIPFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5317BE9D7502EB29FF866174 /* XCRemoteSwiftPackageReference ZIPFoundation */;
+			productName = ZIPFoundation;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A2C37EF125A7E9061C28E18E /* Project object */;
 }
