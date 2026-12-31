@@ -7,11 +7,14 @@
 
 /* Begin PBXBuildFile section */
 		E5C7D3FEE31B44B782A73E53 /* CoachInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */; };
+		380ED810A5CC49F084FEEAED /* CoachRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01D21485C7B4B909C289E52 /* CoachRouter.swift */; };
 		45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */;
 		};
 		44664B83333242019EA38605 /* CoachRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365A6E4B47B74EFC8C65B6E5 /* CoachRoute.swift */; };
+		8CAFF67FF28F4E9E845BC5A5 /* CoachScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = C227AAC3A1A04C299E840424 /* CoachScope.swift */; };
+		B4708EFC6C7F4EE7B366A4F2 /* CoachCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0911FDB0A6D349D9B64A63C6 /* CoachCase.swift */; };
 		DFC031A25DD14E73A9F04A90 /* ChatMode.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 614A4FFB550BE29B337360BB /* ChatMode.swift */;
@@ -73,6 +76,7 @@
 			fileRef = 1072E73CE638520AA13BDA16 /* WelcomeView.swift */;
 		};
 		FBCD5C565BFA441F8F0A18D7 /* CoachGrammarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EDB42D236704CA9936FB716 /* CoachGrammarTests.swift */; };
+		29BCFE24F1774829B3BC1DA1 /* CoachRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF9F1FA7CD8D4F00826EF2C9 /* CoachRoutingTests.swift */; };
 		55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = AF375F978971D898023F45FE /* ChatTests.swift */;
@@ -185,6 +189,7 @@
 		0EBAC8B383DD53358E0617E8 /* Turn.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0CC428CD1E5EE5A33B9B80 /* Turn.swift */; };
 		832D059B3C5F5CD196BF18AF /* TokenDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17C5E132E1525A0CA70954C1 /* TokenDecoder.swift */; };
 		31BA6749C133594E9A67A7D8 /* SessionFactsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34AC19DCD4B15CB28A6EACD9 /* SessionFactsProvider.swift */; };
+		4162F98271FB4E1F90BF5024 /* CoachEnglish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C6975688ED24C24BAC0ABF5 /* CoachEnglish.swift */; };
 		6A81C8DE2EA555688F37EECB /* VisibleText.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB7CF467A9755988591EF01 /* VisibleText.swift */; };
 		B52E37FA50C45498BDC4ADD2 /* ModelLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D92A7E33355FE893F09B27 /* ModelLifecycle.swift */; };
 		CACB0A2AC0035ADA9A4DFD92 /* ComposerButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75927E02A3E35F928F0D9BE1 /* ComposerButtonStyle.swift */; };
@@ -247,6 +252,7 @@
 			sourceTree = "<group>";
 		};
 		2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachInference.swift; sourceTree = "<group>"; };
+		B01D21485C7B4B909C289E52 /* CoachRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRouter.swift; sourceTree = "<group>"; };
 		B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -254,6 +260,8 @@
 			sourceTree = "<group>";
 		};
 		365A6E4B47B74EFC8C65B6E5 /* CoachRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRoute.swift; sourceTree = "<group>"; };
+		C227AAC3A1A04C299E840424 /* CoachScope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachScope.swift; sourceTree = "<group>"; };
+		0911FDB0A6D349D9B64A63C6 /* CoachCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachCase.swift; sourceTree = "<group>"; };
 		614A4FFB550BE29B337360BB /* ChatMode.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -345,6 +353,7 @@
 			sourceTree = "<group>";
 		};
 		5EDB42D236704CA9936FB716 /* CoachGrammarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachGrammarTests.swift; sourceTree = "<group>"; };
+		EF9F1FA7CD8D4F00826EF2C9 /* CoachRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRoutingTests.swift; sourceTree = "<group>"; };
 		AF375F978971D898023F45FE /* ChatTests.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -455,6 +464,7 @@
 		FB0CC428CD1E5EE5A33B9B80 /* Turn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Turn.swift; sourceTree = "<group>"; };
 		17C5E132E1525A0CA70954C1 /* TokenDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenDecoder.swift; sourceTree = "<group>"; };
 		34AC19DCD4B15CB28A6EACD9 /* SessionFactsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFactsProvider.swift; sourceTree = "<group>"; };
+		2C6975688ED24C24BAC0ABF5 /* CoachEnglish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachEnglish.swift; sourceTree = "<group>"; };
 		DBB7CF467A9755988591EF01 /* VisibleText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisibleText.swift; sourceTree = "<group>"; };
 		99D92A7E33355FE893F09B27 /* ModelLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLifecycle.swift; sourceTree = "<group>"; };
 		75927E02A3E35F928F0D9BE1 /* ComposerButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerButtonStyle.swift; sourceTree = "<group>"; };
@@ -491,6 +501,8 @@
 			isa = PBXGroup;
 			children = (
 				365A6E4B47B74EFC8C65B6E5 /* CoachRoute.swift */,
+				C227AAC3A1A04C299E840424 /* CoachScope.swift */,
+				0911FDB0A6D349D9B64A63C6 /* CoachCase.swift */,
 				614A4FFB550BE29B337360BB /* ChatMode.swift */,
 				E19FFE20830C5D04A3242130 /* ChatRequest.swift */,
 				C0E84B640538521C85BF5E80 /* CoachError.swift */,
@@ -531,6 +543,7 @@
 			children = (
 				BE561E9CDA308E941F15C8F2 /* Inference */,
 				2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */,
+				B01D21485C7B4B909C289E52 /* CoachRouter.swift */,
 				B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */,
 				34AC19DCD4B15CB28A6EACD9 /* SessionFactsProvider.swift */,
 			);
@@ -541,6 +554,7 @@
 			isa = PBXGroup;
 			children = (
 				B61084A59E89E47C4C1D9780 /* UTF8Stream.swift */,
+				2C6975688ED24C24BAC0ABF5 /* CoachEnglish.swift */,
 				DBB7CF467A9755988591EF01 /* VisibleText.swift */,
 			);
 			path = Utilities;
@@ -609,6 +623,7 @@
 			isa = PBXGroup;
 			children = (
 				5EDB42D236704CA9936FB716 /* CoachGrammarTests.swift */,
+				EF9F1FA7CD8D4F00826EF2C9 /* CoachRoutingTests.swift */,
 				AF375F978971D898023F45FE /* ChatTests.swift */,
 				6665ADA6F43FCE7B02FDCBA7 /* ModelStoreTests.swift */,
 				C3FF61D8E3AF33584911209E /* PromptTests.swift */,
@@ -973,13 +988,17 @@
 				0EBAC8B383DD53358E0617E8 /* Turn.swift in Sources */,
 				832D059B3C5F5CD196BF18AF /* TokenDecoder.swift in Sources */,
 				31BA6749C133594E9A67A7D8 /* SessionFactsProvider.swift in Sources */,
+				4162F98271FB4E1F90BF5024 /* CoachEnglish.swift in Sources */,
 				6A81C8DE2EA555688F37EECB /* VisibleText.swift in Sources */,
 				B52E37FA50C45498BDC4ADD2 /* ModelLifecycle.swift in Sources */,
 				CACB0A2AC0035ADA9A4DFD92 /* ComposerButtonStyle.swift in Sources */,
 				6F182AF8623C5DF99E8B447C /* ErrorBanner.swift in Sources */,
 				E5C7D3FEE31B44B782A73E53 /* CoachInference.swift in Sources */,
+				380ED810A5CC49F084FEEAED /* CoachRouter.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
 				44664B83333242019EA38605 /* CoachRoute.swift in Sources */,
+				8CAFF67FF28F4E9E845BC5A5 /* CoachScope.swift in Sources */,
+				B4708EFC6C7F4EE7B366A4F2 /* CoachCase.swift in Sources */,
 				DFC031A25DD14E73A9F04A90 /* ChatMode.swift in Sources */,
 				0D99410695B71EABAB221FDD /* ChatViewModel.swift in Sources */,
 				1E10B91260E8F43B80888C02 /* InferenceEngine.swift in Sources */,
@@ -1010,6 +1029,7 @@
 				964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */,
 				1B742BE2D3C15F18960A2527 /* HealthHistoryViewModelTests.swift in Sources */,
 				FBCD5C565BFA441F8F0A18D7 /* CoachGrammarTests.swift in Sources */,
+				29BCFE24F1774829B3BC1DA1 /* CoachRoutingTests.swift in Sources */,
 				55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */,
 				8BC81FD8AF04916A5AC0D18E /* ModelStoreTests.swift in Sources */,
 				14383F772EF39B91F60366E3 /* PromptTests.swift in Sources */,
