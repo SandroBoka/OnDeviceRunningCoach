@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import PrivateRunningCoach
 
 private actor TestEngine: InferenceEngine {
@@ -35,6 +36,39 @@ private actor TestEngine: InferenceEngine {
 }
 
 final class ChatTests: XCTestCase {
+    @MainActor func testRelaunchRestoresOnlySafePreferences() async throws {
+        let suite = UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let folder = URL.temporaryDirectory.appending(component: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try Data().write(to: folder.appending(component: "test.gguf"))
+        let store = ModelStore(folder: folder)
+        let chat = ChatViewModel(engine: TestEngine(pauseFirst: false), store: store, defaults: defaults)
+        chat.discover()
+        await chat.operation?.value
+        chat.load(try XCTUnwrap(chat.selected))
+        await chat.operation?.value
+        chat.systemPrompt = "Custom system prompt"
+        chat.facts = "Private background"
+        chat.draft = "Private question"
+        chat.settings.maximum = 256
+        chat.settings.temperature = 0.5
+        chat.send()
+        await chat.operation?.value
+        let restored = ChatViewModel(store: store, defaults: defaults)
+        restored.discover()
+        await restored.operation?.value
+        XCTAssertEqual(restored.settings, chat.settings)
+        XCTAssertEqual(restored.selected, chat.selected)
+        XCTAssertNil(restored.loaded)
+        XCTAssertEqual(restored.systemPrompt, GenerationSettings.defaultPrompt)
+        XCTAssertTrue(restored.facts.isEmpty && restored.turns.isEmpty && restored.draft.isEmpty)
+        let saved = try XCTUnwrap(defaults.persistentDomain(forName: suite))
+        XCTAssertEqual(Set(saved.keys), ["selectedModel", "maximum", "window", "temperature"])
+    }
+
     @MainActor private func makeChat(_ engine: TestEngine) async throws -> ChatViewModel {
         let folder = URL.temporaryDirectory.appending(component: UUID().uuidString)
         let suite = UUID().uuidString

@@ -12,7 +12,10 @@ struct PrivateRunningCoachApp: App {
                 .onChange(of: phase) { _, value in
                     if value == .background { chat.suspend(memoryWarning: false) }
                 }
-                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+                .onReceive(
+                    NotificationCenter.default.publisher(
+                        for: UIApplication.didReceiveMemoryWarningNotification)
+                ) { _ in
                     chat.suspend(memoryWarning: true)
                 }
         }

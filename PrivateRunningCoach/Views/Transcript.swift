@@ -27,12 +27,14 @@ struct Transcript: View {
                                             .disabled(chat.busy || !chat.draft.isEmpty)
                                     }
                                     Spacer()
-                                }.font(.caption)
+                                }
+                                .font(.caption)
                             }
                         }
                     }
                     Color.clear.frame(height: 1).id(bottom)
-                }.padding(.horizontal).padding(.top, 8)
+                }
+                .padding(.horizontal).padding(.top, 8)
             }
             .scrollDismissesKeyboard(.interactively)
             .simultaneousGesture(DragGesture().onChanged { _ in following = false })
@@ -67,8 +69,10 @@ struct Transcript: View {
             Text(verbatim: text).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
-        .background(user ? Color.accentColor.opacity(0.13) : Color(.secondarySystemBackground),
-                    in: RoundedRectangle(cornerRadius: 19))
+        .background(
+            user ? Color.accentColor.opacity(0.13) : Color(.secondarySystemBackground),
+            in: RoundedRectangle(cornerRadius: 19)
+        )
         .padding(user ? .leading : .trailing, 28)
         .frame(maxWidth: .infinity, alignment: user ? .trailing : .leading)
     }

@@ -25,10 +25,10 @@ struct WelcomeView: View {
                         Button("Load Model", systemImage: "play.fill") { chat.load(file) }
                             .buttonStyle(.borderedProminent).controlSize(.large)
                     } else if chat.loaded == nil {
-                        Button("Import Model", systemImage: "folder.badge.plus") { chat.sheet = .models }
+                        Button("Import Model", systemImage: "folder.badge.plus") { chat.present(.models) }
                             .buttonStyle(.borderedProminent).controlSize(.large)
                     } else if chat.mode == .normal {
-                        Button("Add session context", systemImage: "note.text") { chat.sheet = .settings }
+                        Button("Add session context", systemImage: "note.text") { chat.present(.settings) }
                             .buttonStyle(.bordered)
                     }
                     Label("On device only", systemImage: "lock.fill")
@@ -38,7 +38,8 @@ struct WelcomeView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
                 .frame(maxWidth: .infinity, minHeight: area.size.height)
-            }.scrollBounceBehavior(.basedOnSize)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 

@@ -17,8 +17,9 @@ actor LlamaEngine: InferenceEngine {
         let session = try LlamaSession(file: file)
         let size = try session.makeContext(window: window)
         try Task.checkCancellation()
-        let info = LoadedModel(name: file.id, context: size, backend: session.usesGPU ? "Metal" : "CPU",
-                               loadTime: ProcessInfo.processInfo.systemUptime - start)
+        let info = LoadedModel(
+            name: file.id, context: size, backend: session.usesGPU ? "Metal" : "CPU",
+            loadTime: ProcessInfo.processInfo.systemUptime - start)
         self.session = session
         loaded = info
         return info
@@ -28,7 +29,8 @@ actor LlamaEngine: InferenceEngine {
         guard let session, let loaded else { throw CoachError.unloaded }
         do {
             let size = try session.makeContext(window: window)
-            let info = LoadedModel(name: loaded.name, context: size, backend: loaded.backend, loadTime: loaded.loadTime)
+            let info = LoadedModel(
+                name: loaded.name, context: size, backend: loaded.backend, loadTime: loaded.loadTime)
             self.loaded = info
             return info
         } catch {
@@ -64,13 +66,15 @@ actor LlamaEngine: InferenceEngine {
             }
             guard let context = session.context else { throw CoachError.memory }
             let builder = ChatPromptBuilder(tokenize: session.tokenizer.encode)
-            let prompt = try builder.prepare(request, context: min(Int(llama_n_ctx_seq(context)), loaded.context))
+            let prompt = try builder.prepare(
+                request, context: min(Int(llama_n_ctx_seq(context)), loaded.context))
             metrics.usage = prompt.usage
             emit(.prompt(prompt.usage))
-            let decoder = try Decoder(context: context)
+            let decoder = try TokenDecoder(context: context)
             try decoder.process(prompt.tokens)
-            try sample(request.settings, context: context, decoder: decoder, tokenizer: session.tokenizer,
-                       start: start, metrics: &metrics, emit: emit)
+            try sample(
+                request.settings, context: context, decoder: decoder, tokenizer: session.tokenizer,
+                start: start, metrics: &metrics, emit: emit)
         } catch is CancellationError {
             metrics.finish = .cancelled
         } catch {
@@ -79,9 +83,11 @@ actor LlamaEngine: InferenceEngine {
         }
     }
 
-    private func sample(_ settings: GenerationSettings, context: OpaquePointer, decoder: Decoder,
-                        tokenizer: QwenTokenizer, start: TimeInterval, metrics: inout ResponseMetrics,
-                        emit: @Sendable (GenerationEvent) -> Void) throws {
+    private func sample(
+        _ settings: GenerationSettings, context: OpaquePointer, decoder: TokenDecoder,
+        tokenizer: QwenTokenizer, start: TimeInterval, metrics: inout ResponseMetrics,
+        emit: @Sendable (GenerationEvent) -> Void
+    ) throws {
         guard let sampler = llama_sampler_chain_init(llama_sampler_chain_default_params()) else {
             throw CoachError.memory
         }
@@ -114,11 +120,11 @@ actor LlamaEngine: InferenceEngine {
             try Task.checkCancellation()
             let token = llama_sampler_sample(sampler, context, -1)
             try Task.checkCancellation()
+            guard token >= 0 else { throw CoachError.decode }
             if llama_vocab_is_eog(tokenizer.vocabulary, token) {
                 metrics.finish = .end
                 break
             }
-            guard token >= 0 else { throw CoachError.decode }
             let now = ProcessInfo.processInfo.systemUptime
             firstSample = firstSample ?? now
             lastSample = now

@@ -35,7 +35,9 @@ struct ChatView: View {
             .confirmationDialog("New Chat", isPresented: $chat.confirmingReset) {
                 Button("New Chat", role: .destructive, action: chat.newChat)
             } message: {
-                Text("Clear both conversations, drafts and session facts? Your local model, system prompt and generation settings stay.")
+                Text(
+                    "Clear both conversations, drafts and session facts? Your local model, system prompt and generation settings stay."
+                )
             }
             .sheet(item: $chat.sheet) { sheet in
                 NavigationStack {
@@ -62,10 +64,13 @@ struct ChatView: View {
         ToolbarItem(placement: .topBarLeading) {
             Button("New Chat", systemImage: "square.and.pencil") {
                 chat.confirmingReset = true
-            }.disabled(chat.busy)
+            }
+            .disabled(chat.busy)
         }
         ToolbarItem(placement: .principal) {
-            Button { chat.sheet = .models } label: {
+            Button {
+                chat.present(.models)
+            } label: {
                 VStack(spacing: 1) {
                     HStack(spacing: 4) {
                         Text("Private Coach").font(.headline)
@@ -77,15 +82,16 @@ struct ChatView: View {
                         Text(chat.status + (chat.loaded == nil ? "" : " · Qwen3.5 4B"))
                             .font(.caption).foregroundStyle(.secondary)
                     }
-                }.lineLimit(1).foregroundStyle(.primary)
+                }
+                .lineLimit(1).foregroundStyle(.primary)
             }
             .accessibilityLabel("Local models, \(chat.status)")
             .disabled(chat.busy)
         }
         ToolbarItemGroup(placement: .topBarTrailing) {
-            Button("Diagnostics", systemImage: "chart.bar.xaxis") { chat.sheet = .diagnostics }
+            Button("Diagnostics", systemImage: "chart.bar.xaxis") { chat.present(.diagnostics) }
                 .disabled(chat.busy)
-            Button("Settings", systemImage: "slider.horizontal.3") { chat.sheet = .settings }
+            Button("Settings", systemImage: "slider.horizontal.3") { chat.present(.settings) }
                 .disabled(chat.busy)
         }
     }
@@ -93,23 +99,28 @@ struct ChatView: View {
     private var composer: some View {
         VStack(spacing: 8) {
             if let usage = chat.metrics.usage {
-                Button { chat.sheet = .diagnostics } label: {
+                Button {
+                    chat.present(.diagnostics)
+                } label: {
                     Text("\(usage.input) input · \(usage.omitted) turns omitted")
                         .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                }.disabled(chat.busy)
+                }
+                .disabled(chat.busy)
             }
             if chat.loaded == nil, !chat.turns.isEmpty, let file = chat.selected {
                 Button(chat.busy ? chat.status : "Load \(file.id)") { chat.load(file) }
                     .font(.subheadline).disabled(chat.busy)
             }
             HStack(alignment: .bottom, spacing: 8) {
-                TextField(chat.mode == .normal ? "Message Qwen" : "Paste a benchmark prompt",
-                          text: $chat.draft, axis: .vertical)
-                    .focused($composing)
-                    .lineLimit(1...7)
-                    .autocorrectionDisabled()
-                    .padding(.leading, 14).padding(.vertical, 11)
-                    .disabled(chat.busy || chat.loaded == nil)
+                TextField(
+                    chat.mode == .normal ? "Message Qwen" : "Paste a benchmark prompt",
+                    text: $chat.draft, axis: .vertical
+                )
+                .focused($composing)
+                .lineLimit(1...7)
+                .autocorrectionDisabled()
+                .padding(.leading, 14).padding(.vertical, 11)
+                .disabled(chat.busy || chat.loaded == nil)
 
                 if chat.activity == .generating {
                     Button("Stop", systemImage: "stop.circle.fill", action: chat.stop)
@@ -118,7 +129,8 @@ struct ChatView: View {
                     Button("Send", systemImage: "arrow.up.circle.fill") {
                         composing = false
                         chat.send()
-                    }.disabled(!chat.canSend)
+                    }
+                    .disabled(!chat.canSend)
                 }
             }
             .labelStyle(.iconOnly)
@@ -149,7 +161,8 @@ struct ErrorBanner: View {
                 Text(message).font(.callout).frame(maxWidth: .infinity, alignment: .leading)
                 Button("Dismiss", systemImage: "xmark.circle.fill") { chat.errorMessage = nil }
                     .labelStyle(.iconOnly)
-            }.padding()
+            }
+            .padding()
         }
     }
 }

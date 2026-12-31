@@ -38,23 +38,28 @@ struct ModelIdentity: Sendable {
     }
 
     /// Hash as we copy. Reuse this check at load time for files seeded outside the app.
-    func verify(_ input: FileHandle, writingTo output: FileHandle? = nil,
-                progress: @Sendable (Double) -> Void = { _ in }) throws {
+    func verify(
+        _ input: FileHandle, writingTo output: FileHandle? = nil,
+        progress: @Sendable (Double) -> Void = { _ in }
+    ) throws {
         var hash = SHA256()
         var copied: Int64 = 0
         while copied < bytes {
             try Task.checkCancellation()
-            guard let data = try input.read(upToCount: 4 * 1024 * 1024), !data.isEmpty else {
-                throw CoachError("The file ended before the copy finished.")
+            try autoreleasepool {
+                guard let data = try input.read(upToCount: 4 * 1024 * 1024), !data.isEmpty else {
+                    throw CoachError("The file ended before the copy finished.")
+                }
+                hash.update(data: data)
+                try output?.write(contentsOf: data)
+                copied += Int64(data.count)
             }
-            hash.update(data: data)
-            try output?.write(contentsOf: data)
-            copied += Int64(data.count)
             progress(Double(copied) / Double(bytes))
         }
         let digest = hash.finalize().map { String(format: "%02x", $0) }.joined()
         guard copied == bytes, digest == sha256 else {
-            throw CoachError("Checksum mismatch. Only the verified Unsloth Qwen3.5 4B Q4_K_M file is supported.")
+            throw CoachError(
+                "Checksum mismatch. Only the verified Unsloth Qwen3.5 4B Q4_K_M file is supported.")
         }
     }
 }
@@ -65,16 +70,20 @@ actor ModelStore {
     private let capacity: @Sendable (URL) throws -> Int64
     private let files = FileManager.default
 
-    init(folder: URL = URL.applicationSupportDirectory.appending(path: "Models", directoryHint: .isDirectory),
-         identity: ModelIdentity = .qwen,
-         capacity: @escaping @Sendable (URL) throws -> Int64 = ModelStore.availableSpace) {
+    init(
+        folder: URL = URL.applicationSupportDirectory.appending(path: "Models", directoryHint: .isDirectory),
+        identity: ModelIdentity = .qwen,
+        capacity: @escaping @Sendable (URL) throws -> Int64 = ModelStore.availableSpace
+    ) {
         self.folder = folder
         self.identity = identity
         self.capacity = capacity
     }
 
     private static func availableSpace(at url: URL) throws -> Int64 {
-        let values = try url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey])
+        let values = try url.resourceValues(forKeys: [
+            .volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey,
+        ])
         if let available = values.volumeAvailableCapacityForImportantUsage { return available }
         if let available = values.volumeAvailableCapacity { return Int64(available) }
         throw CoachError("Free space could not be checked. Try again.")
@@ -92,18 +101,23 @@ actor ModelStore {
         try prepareFolder()
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey]
         let urls = try files.contentsOfDirectory(at: folder, includingPropertiesForKeys: Array(keys))
-        return try urls.compactMap { url -> ModelFile? in
-            let name = url.lastPathComponent
-            if name.hasPrefix(".coach-"), url.pathExtension == "partial",
-               UUID(uuidString: String(url.deletingPathExtension().lastPathComponent.dropFirst(7))) != nil {
-                try? files.removeItem(at: url)
-                return nil
+        return
+            try urls.compactMap { url -> ModelFile? in
+                let name = url.lastPathComponent
+                if name.hasPrefix(".coach-"), url.pathExtension == "partial",
+                    UUID(uuidString: String(url.deletingPathExtension().lastPathComponent.dropFirst(7)))
+                        != nil
+                {
+                    try? files.removeItem(at: url)
+                    return nil
+                }
+                guard url.pathExtension.lowercased() == "gguf" else { return nil }
+                let values = try url.resourceValues(forKeys: keys)
+                guard values.isRegularFile == true, values.isSymbolicLink != true, let size = values.fileSize
+                else { return nil }
+                return ModelFile(url: url, bytes: Int64(size))
             }
-            guard url.pathExtension.lowercased() == "gguf" else { return nil }
-            let values = try url.resourceValues(forKeys: keys)
-            guard values.isRegularFile == true, values.isSymbolicLink != true, let size = values.fileSize else { return nil }
-            return ModelFile(url: url, bytes: Int64(size))
-        }.sorted { $0.id.localizedStandardCompare($1.id) == .orderedAscending }
+            .sorted { $0.id.localizedStandardCompare($1.id) == .orderedAscending }
     }
 
     func install(from source: URL, progress: @Sendable (Double) -> Void) throws -> ModelFile {

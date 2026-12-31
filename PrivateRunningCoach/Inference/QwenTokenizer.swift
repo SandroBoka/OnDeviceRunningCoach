@@ -4,12 +4,14 @@ import llama
 /// The vocabulary pointer is borrowed from the engine's resident model.
 struct QwenTokenizer {
     let vocabulary: OpaquePointer
+    // The pinned GGUF's base vocabulary ends immediately before <|endoftext|>.
+    private let firstSpecialToken: Int32 = 248_044
 
     func encode(_ text: String, special: Bool) throws -> [Int32] {
         let tokens = try tokenize(text, special: special)
         // parse_special=false still recognizes user-defined tokens in b13368.
         // Split their opening bracket from the rest without changing the text.
-        guard !special, tokens.contains(where: { $0 >= 248_044 }) else { return tokens }
+        guard !special, tokens.contains(where: { $0 >= firstSpecialToken }) else { return tokens }
         var result: [Int32] = []
         var run = ""
         for character in text {
@@ -22,7 +24,7 @@ struct QwenTokenizer {
             }
         }
         result += try tokenize(run, special: false)
-        guard result.allSatisfy({ $0 < 248_044 }) else {
+        guard result.allSatisfy({ $0 < firstSpecialToken }) else {
             throw CoachError("This message contains an unsupported control token.")
         }
         return result

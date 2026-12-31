@@ -8,7 +8,8 @@ enum ChatMode: String, CaseIterable, Sendable {
 struct GenerationSettings: Sendable, Equatable {
     static let windows = [1024, 2048, 4096]
     static let outputLimits = [128, 256, 512, 1024]
-    static let defaultPrompt = "You are a helpful offline assistant. Respond in English. Use the context provided when relevant. If information is missing, say so. Do not invent personal facts."
+    static let defaultPrompt =
+        "You are a helpful offline assistant. Respond in English. Use the context provided when relevant. If information is missing, say so. Do not invent personal facts."
 
     var window = 2048
     var maximum = 512
@@ -58,8 +59,10 @@ struct ChatRequest: Sendable {
     let facts: String
     let history: [Turn]
 
-    init(mode: ChatMode, question: String, settings: GenerationSettings,
-         system: String = "", facts: String = "", history: [Turn] = []) {
+    init(
+        mode: ChatMode, question: String, settings: GenerationSettings,
+        system: String = "", facts: String = "", history: [Turn] = []
+    ) {
         self.mode = mode
         self.question = question
         self.settings = settings

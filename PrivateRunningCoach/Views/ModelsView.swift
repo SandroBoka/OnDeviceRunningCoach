@@ -24,7 +24,9 @@ struct ModelsView: View {
                     Button("Cancel", role: .cancel, action: chat.stop).disabled(chat.stopping)
                 }
             } footer: {
-                Text("Choose the fully downloaded Unsloth Qwen3.5-4B-Q4_K_M.gguf. The app verifies the file and keeps one local copy outside backups. Unload before importing or deleting.")
+                Text(
+                    "Choose the fully downloaded Unsloth Qwen3.5-4B-Q4_K_M.gguf. The app verifies the file and keeps one local copy outside backups. Unload before importing or deleting."
+                )
             }
 
             if chat.errorMessage != nil { ErrorBanner(chat: chat) }
@@ -45,9 +47,11 @@ struct ModelsView: View {
                                 .disabled(chat.loaded != nil)
                             Button("Delete Local Copy", systemImage: "trash", role: .destructive) {
                                 chat.pendingDeletion = file
-                            }.disabled(chat.loaded != nil)
+                            }
+                            .disabled(chat.loaded != nil)
                         }
-                    }.buttonStyle(.borderless).padding(.vertical, 6).disabled(chat.busy)
+                    }
+                    .buttonStyle(.borderless).padding(.vertical, 6).disabled(chat.busy)
                 }
             }
         }
@@ -55,11 +59,14 @@ struct ModelsView: View {
         .fileImporter(isPresented: $chat.choosingFile, allowedContentTypes: [.data]) { result in
             chat.importResult(result)
         }
-        .confirmationDialog("Delete Local Copy?", isPresented: Binding(
-            get: { chat.pendingDeletion != nil },
-            set: { if !$0 { chat.pendingDeletion = nil } }
-        ), presenting: chat.pendingDeletion) { _ in
-            Button("Delete Local Copy", role: .destructive, action: chat.deleteConfirmed)
+        .confirmationDialog(
+            "Delete Local Copy?",
+            isPresented: Binding(
+                get: { chat.pendingDeletion != nil },
+                set: { if !$0 { chat.pendingDeletion = nil } }
+            ), presenting: chat.pendingDeletion
+        ) { file in
+            Button("Delete Local Copy", role: .destructive) { chat.deleteConfirmed(file) }
         } message: { file in
             Text("Remove \(file.id) from this app? The original in Files will stay intact.")
         }

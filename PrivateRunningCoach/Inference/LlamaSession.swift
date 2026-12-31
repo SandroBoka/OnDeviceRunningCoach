@@ -11,6 +11,10 @@ final class LlamaSession {
     private(set) var context: OpaquePointer?
 
     private static let backend: Void = {
+        #if targetEnvironment(simulator)
+        // b13368 otherwise compiles Metal shaders even with zero GPU layers.
+        setenv("GGML_METAL_DEVICES", "0", 1)
+        #endif
         llama_log_set({ _, _, _ in }, nil)
         llama_backend_init()
     }()
@@ -29,7 +33,7 @@ final class LlamaSession {
         params.n_gpu_layers = gpu ? -1 : 0
         params.progress_callback = { _, _ in !Task.isCancelled }
 
-        // An empty device list also prevents opportunistic Metal allocations on Simulator.
+        // An empty device list disables opportunistic offload on a CPU-only run.
         var noDevice: OpaquePointer?
         let loaded = withUnsafeMutablePointer(to: &noDevice) { devices in
             if !gpu { params.devices = devices }
@@ -90,7 +94,7 @@ final class LlamaSession {
 }
 
 /// A batch belongs to exactly one context and is reused for every step in a turn.
-final class Decoder {
+final class TokenDecoder {
     private let context: OpaquePointer
     private let batch: OpaquePointer
     private var position: Int32 = 0
@@ -111,8 +115,8 @@ final class Decoder {
             for i in offset..<end {
                 let index = llama_batch_ext_add_token(batch, 0, tokens[i])
                 guard index >= 0,
-                      llama_batch_ext_set_pos(batch, index, &position),
-                      llama_batch_ext_set_output_logits(batch, index, i == tokens.count - 1)
+                    llama_batch_ext_set_pos(batch, index, &position),
+                    llama_batch_ext_set_output_logits(batch, index, i == tokens.count - 1)
                 else { throw CoachError.decode }
                 position += 1
             }

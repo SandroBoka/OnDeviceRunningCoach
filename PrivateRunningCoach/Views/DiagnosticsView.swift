@@ -15,7 +15,8 @@ struct DiagnosticsView: View {
             }
             Section {
                 LabeledContent("Input tokens", value: number(metrics.usage?.input))
-                LabeledContent("Generated tokens", value: metrics.finish == nil ? "—" : String(metrics.generated))
+                LabeledContent(
+                    "Generated tokens", value: metrics.finish == nil ? "—" : String(metrics.generated))
                 LabeledContent("Omitted turns", value: number(metrics.usage?.omitted))
                 LabeledContent("First visible text", value: seconds(metrics.firstText))
                 LabeledContent("Total response", value: seconds(metrics.total))
@@ -24,7 +25,9 @@ struct DiagnosticsView: View {
             } header: {
                 Text("Last response")
             } footer: {
-                Text("Response time includes prompt processing. Speed is measured from the first to last generated token. A dash means unavailable.")
+                Text(
+                    "Response time includes prompt processing. Speed is measured from the first to last generated token. A dash means unavailable."
+                )
             }
         }
         .monospacedDigit()

@@ -1,5 +1,6 @@
 import CryptoKit
 import XCTest
+
 @testable import PrivateRunningCoach
 
 final class ModelStoreTests: XCTestCase {

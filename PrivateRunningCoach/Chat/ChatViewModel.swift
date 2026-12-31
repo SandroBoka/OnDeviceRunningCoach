@@ -18,10 +18,10 @@ final class ChatViewModel {
         case deleting = "Deleting"
     }
 
-    @ObservationIgnored private let engine: any InferenceEngine
-    @ObservationIgnored private let store: ModelStore
-    @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let factsProvider: (any SessionFactsProvider)?
+    private let engine: any InferenceEngine
+    private let store: ModelStore
+    private let defaults: UserDefaults
+    private let factsProvider: (any SessionFactsProvider)?
     @ObservationIgnored private(set) var operation: Task<Void, Never>?
     @ObservationIgnored private var releaseAfterOperation = false
 
@@ -51,8 +51,10 @@ final class ChatViewModel {
         didSet { settings.save(to: defaults) }
     }
 
-    init(engine: any InferenceEngine = LlamaEngine(), store: ModelStore = ModelStore(),
-         defaults: UserDefaults = .standard, factsProvider: (any SessionFactsProvider)? = nil) {
+    init(
+        engine: any InferenceEngine = LlamaEngine(), store: ModelStore = ModelStore(),
+        defaults: UserDefaults = .standard, factsProvider: (any SessionFactsProvider)? = nil
+    ) {
         self.engine = engine
         self.store = store
         self.defaults = defaults
@@ -69,6 +71,11 @@ final class ChatViewModel {
     }
     var canSend: Bool {
         loaded != nil && !busy && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    func present(_ destination: Sheet) {
+        guard !busy else { return }
+        sheet = destination
     }
 
     func discover() {
@@ -96,20 +103,10 @@ final class ChatViewModel {
         case .success(let url):
             progress = 0
             perform(.importing) {
-                let (updates, sink) = AsyncStream<Double>.makeStream(bufferingPolicy: .bufferingNewest(1))
-                let listener = Task {
-                    for await value in updates { self.progress = value }
+                let file = try await self.withUpdates(receive: { self.progress = $0 }) { report in
+                    try await self.store.install(from: url, progress: report)
                 }
-                defer { sink.finish() }
-                do {
-                    let file = try await self.store.install(from: url) { sink.yield($0) }
-                    try await self.refresh(preferred: file.id)
-                } catch {
-                    listener.cancel()
-                    throw error
-                }
-                sink.finish()
-                await listener.value
+                try await self.refresh(preferred: file.id)
             }
         }
     }
@@ -137,8 +134,8 @@ final class ChatViewModel {
         perform(.unloading) { await self.releaseModel() }
     }
 
-    func deleteConfirmed() {
-        guard !busy, loaded == nil, let file = pendingDeletion else { return }
+    func deleteConfirmed(_ file: ModelFile) {
+        guard !busy, loaded == nil else { return }
         pendingDeletion = nil
         perform(.deleting) {
             try await self.store.delete(file)
@@ -175,32 +172,39 @@ final class ChatViewModel {
             let count = try await engine.count(input)
             guard !Task.isCancelled, facts == input, loaded != nil else { return }
             factTokens = count
-        } catch { /* The editor may have changed, closed or unloaded its model. */ }
+        } catch is CancellationError {
+            // The editor changed or closed during the debounce interval.
+        } catch {
+            if !Task.isCancelled, facts == input, loaded != nil {
+                errorMessage = error.localizedDescription
+            }
+        }
+    }
+
+    private var backgroundFacts: String {
+        guard mode == .normal else { return "" }
+        return [facts, factsProvider?.facts() ?? ""]
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
     }
 
     func send() {
         guard canSend else { return }
-        let background = mode == .normal ? [facts, factsProvider?.facts() ?? ""].filter { !$0.isEmpty }.joined(separator: "\n") : ""
-        let request = ChatRequest(mode: mode, question: draft, settings: settings,
-                                  system: systemPrompt, facts: background, history: turns)
+        let request = ChatRequest(
+            mode: mode, question: draft, settings: settings,
+            system: systemPrompt, facts: backgroundFacts, history: turns)
         let turn = Turn(question: draft)
         turns.append(turn)
         draft = ""
         metrics = ResponseMetrics()
         perform(.generating) {
-            let (events, sink) = AsyncStream<GenerationEvent>.makeStream()
-            let listener = Task {
-                for await event in events where self.turns.last?.id == turn.id {
-                    self.receive(event)
-                }
-            }
             do {
-                try await self.engine.generate(request) { sink.yield($0) }
-                sink.finish()
-                await listener.value
+                try await self.withUpdates(receive: { event in
+                    if self.turns.last?.id == turn.id { self.receive(event) }
+                }) { emit in
+                    try await self.engine.generate(request, emit: emit)
+                }
             } catch {
-                sink.finish()
-                await listener.value
                 let reason: FinishReason = error is CancellationError ? .cancelled : .failed
                 self.turns[self.turns.count - 1].finish = reason
                 self.metrics.finish = reason
@@ -250,6 +254,27 @@ final class ChatViewModel {
         await engine.unload()
         loaded = nil
         factTokens = nil
+    }
+
+    /// Keep the producer in the cancellable task. Drain its ordered updates on the
+    /// main actor before a new operation can start, even if the producer fails.
+    private func withUpdates<Event: Sendable, Output: Sendable>(
+        receive: @escaping (Event) -> Void,
+        work: (@escaping @Sendable (Event) -> Void) async throws -> Output
+    ) async throws -> Output {
+        let (events, sink) = AsyncStream<Event>.makeStream()
+        let listener = Task {
+            for await event in events { receive(event) }
+        }
+        let result: Result<Output, Error>
+        do {
+            result = .success(try await work { sink.yield($0) })
+        } catch {
+            result = .failure(error)
+        }
+        sink.finish()
+        await listener.value
+        return try result.get()
     }
 
     /// Keep conflicting actions disabled until native cleanup and event delivery both finish.
