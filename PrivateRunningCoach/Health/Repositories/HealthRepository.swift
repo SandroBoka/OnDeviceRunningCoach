@@ -261,12 +261,12 @@ extension HealthRepository {
                 sortBy: [
                     SortDescriptor(\.start, order: .reverse), SortDescriptor(\.ordinal, order: .reverse),
                 ])
-            if query.latestOnly { request.fetchLimit = 1 }
-            try context.enumerate(request, batchSize: 256) { row in
-                try Task.checkCancellation()
-                workouts.append(try decoder.decode(HealthWorkout.self, from: row.payload))
+            request.includePendingChanges = false
+            if query.selection == .latest { request.fetchLimit = 1 }
+            let rows = try context.fetch(request, batchSize: query.selection == .all ? 256 : 16)
+            workouts = try query.selectWorkouts(newestFirst: rows) { row in
+                try decoder.decode(HealthWorkout.self, from: row.payload)
             }
-            workouts.reverse()
         }
         if let range = query.days {
             let start = range.lowerBound

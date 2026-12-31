@@ -153,20 +153,15 @@ extension AnalysisCalculation {
         let latest = event(target, .target, metrics: result.metrics)
         result.groups = [latest]
 
-        guard let bounds = target.comparableDistance else {
+        guard target.comparableDistance != nil else {
             result.unavailable(
                 target.overlap
                     ? "The latest run overlaps another run." : "The latest run lacks positive distance.")
             return
         }
 
-        let peers = runs.dropLast().reversed().lazy
-            .filter {
-                $0.start < target.start && !$0.overlap && $0.indoor == target.indoor
-                    && $0.knownKM.map(bounds.contains) == true
-            }
-            .prefix(5)
-        let reference = summary(Array(peers), role: .reference, metrics: result.metrics)
+        let peers = Array(runs.dropLast().reversed())
+        let reference = summary(peers, role: .reference, metrics: result.metrics)
         result.groups.append(reference)
 
         guard !peers.isEmpty else {

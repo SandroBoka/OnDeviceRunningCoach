@@ -46,7 +46,7 @@ struct SyntheticAnalysis: AnalysisReading {
             }
             .sorted { $0.start == $1.start ? $0.id < $1.id : $0.start < $1.start }
         return AnalysisRecords(
-            workouts: query.latestOnly ? Array(matches.suffix(1)) : matches,
+            workouts: try query.selectWorkouts(newestFirst: matches.reversed()) { $0 },
             days: days.filter { query.days?.contains($0.date) == true }.sorted { $0.date < $1.date })
     }
 

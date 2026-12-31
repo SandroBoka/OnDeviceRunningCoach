@@ -51,6 +51,54 @@ final class AnalysisScopeTests: XCTestCase {
         XCTAssertEqual(try scope(.custom(end, end), ending: end).coverage.actual?.days, 1)
     }
 
+    func testEventQueriesStopDecodingAtTargetOrFivePeers() throws {
+        let example = SyntheticAnalysis.example
+        let dates = try AnalysisDates(example.snapshot, history: .whole)
+        let range = try XCTUnwrap(dates.actual)
+        for (intent, count) in [(AnalysisIntent.lastRun, 1), (.compareRun, 6)] {
+            let query = AnalysisQuery(
+                request: AnalysisRequest(intent), revision: example.snapshot.revision, dates: dates,
+                range: range)
+            var decoded = 0
+            let matches = try query.selectWorkouts(newestFirst: example.workouts.reversed()) { run in
+                decoded += 1
+                return run
+            }
+            XCTAssertEqual(matches.count, count)
+            XCTAssertEqual(decoded, count)
+            XCTAssertEqual(matches.last?.start, example.workouts.last?.start)
+        }
+    }
+
+    func testRepositoryUsesLatestStartAndSelectsAcrossFetchBatches() async throws {
+        let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let source = root.appending(component: "runs.xml")
+        var xml = "<HealthData><ExportDate value=\"2026-03-30 12:00:00 +0200\"/>"
+        for day in 1...28 {
+            let date = String(format: "2026-03-%02d", day)
+            let km = day <= 7 || day == 28 ? 5 : 10
+            xml += """
+                <Workout workoutActivityType="HKWorkoutActivityTypeRunning"
+                startDate="\(date) 09:00:00 +0100" endDate="\(date) 10:00:00 +0100"
+                totalDistance="\(km)" totalDistanceUnit="km" duration="1800" durationUnit="s"/>
+                """
+        }
+        xml += "</HealthData>"
+        try Data(xml.utf8).write(to: source)
+        let repository = HealthRepository(root: root.appending(component: "store"))
+        _ = try await repository.replace(from: source, period: .three)
+        let service = AnalysisService(reader: repository)
+        let latest = try await service.analyze(AnalysisRequest(.lastRun))
+        XCTAssertEqual(latest.groups.first?.date, "2026-03-28")
+        let comparison = try await service.analyze(AnalysisRequest(.compareRun))
+        XCTAssertEqual(comparison.evidence.compactMap(\.date), (3...7).reversed().map { "2026-03-0\($0)" })
+        let short = try await service.analyze(AnalysisRequest(.compareRun, history: .rolling(7, .days)))
+        XCTAssertEqual(short.status, .insufficient)
+        XCTAssertTrue(short.evidence.isEmpty)
+    }
+
     func testQueriesUsePublishedScopeAndRejectStaleRevisions() async throws {
         let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
