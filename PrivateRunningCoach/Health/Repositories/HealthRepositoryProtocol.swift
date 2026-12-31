@@ -8,9 +8,11 @@ protocol HealthSnapshotSource: Sendable {
 
 protocol HealthRepositoryProtocol: HealthSummaryReading {
     func recover() async throws -> HealthReport?
+
     func replace(
         using source: any HealthSnapshotSource,
         progress: @escaping @Sendable (HealthProgress) -> Void
     ) async throws -> HealthReport
+
     func deleteAll() async throws
 }

@@ -7,16 +7,20 @@ struct SettingsView: View {
     var body: some View {
         Form {
             if chat.errorMessage != nil { ErrorBanner(chat: chat) }
+
             Section {
                 Picker(
                     "Requested tokens",
                     selection: Binding(get: { chat.settings.window }, set: { chat.changeWindow($0) })
                 ) {
                     ForEach(GenerationSettings.windows, id: \.self) { size in
-                        Text(size == 4096 ? "4096 (experimental)" : String(size)).tag(size)
+                        Text(size == 4096 ? "4096 (experimental)" : String(size))
+                            .tag(size)
                     }
                 }
+
                 if chat.busy { ProgressView(chat.status) }
+
                 LabeledContent("Actual tokens", value: chat.loaded.map { String($0.context) } ?? "Not loaded")
             } header: {
                 Text("Context window")
@@ -29,17 +33,23 @@ struct SettingsView: View {
             Section {
                 Picker("Maximum new tokens", selection: $chat.settings.maximum) {
                     ForEach(GenerationSettings.outputLimits, id: \.self) { limit in
-                        Text(String(limit)).tag(limit)
+                        Text(String(limit))
+                            .tag(limit)
                             .disabled(limit >= (chat.loaded?.context ?? chat.settings.window))
                     }
                 }
+
                 if chat.settings.maximum >= (chat.loaded?.context ?? chat.settings.window) {
-                    Text("Choose a lower output limit to leave room for input.").foregroundStyle(.orange)
+                    Text("Choose a lower output limit to leave room for input.")
+                        .foregroundStyle(.orange)
                 }
+
                 LabeledContent(
                     "Temperature",
                     value: chat.settings.temperature.formatted(.number.precision(.fractionLength(1))))
+
                 Slider(value: $chat.settings.temperature, in: 0...1, step: 0.1) { Text("Temperature") }
+
                 LabeledContent("Thinking", value: "Off")
             } header: {
                 Text("Generation")
@@ -50,8 +60,11 @@ struct SettingsView: View {
             }
 
             Section {
-                TextEditor(text: $chat.systemPrompt).frame(minHeight: 128)
-                    .accessibilityLabel("System prompt").autocorrectionDisabled()
+                TextEditor(text: $chat.systemPrompt)
+                    .frame(minHeight: 128)
+                    .accessibilityLabel("System prompt")
+                    .autocorrectionDisabled()
+
                 Button("Reset to Default") { chat.systemPrompt = GenerationSettings.defaultPrompt }
             } header: {
                 Text("System prompt")
@@ -60,10 +73,15 @@ struct SettingsView: View {
                     "Instructions for Normal Chat. They stay in memory across new chats until you reset them or quit."
                 )
             }
+
             Section {
-                TextEditor(text: $chat.facts).frame(minHeight: 100)
-                    .accessibilityLabel("Session context").autocorrectionDisabled()
+                TextEditor(text: $chat.facts)
+                    .frame(minHeight: 100)
+                    .accessibilityLabel("Session context")
+                    .autocorrectionDisabled()
+
                 LabeledContent("Fact tokens", value: tokenLabel)
+
                 Button("Clear Session Context", role: .destructive) { chat.facts = "" }
                     .disabled(chat.facts.isEmpty)
             } header: {

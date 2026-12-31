@@ -10,6 +10,8 @@ Communicate with me in Croatian. Use English for the app UI, code identifiers, c
 
 In every Swift file, leave exactly one blank line immediately after the opening `{` of each `struct`, `class`, `actor` or `extension` and exactly one blank line immediately before its closing `}`. Apply this rule to both app and test code.
 
+Separate adjacent functions and sibling SwiftUI components with one blank line, including sections in lists and children of stacks. Start each SwiftUI view modifier on its own line below the view or the previous modifier.
+
 ## Scope and dependencies
 
 - Name the app and shared scheme PrivateRunningCoach. Provide a standard .xcodeproj that opens directly in Xcode. Target iOS 17 or later if dependencies allow. Use SwiftUI, Swift concurrency and MVVM. Prefer native frameworks. Use a configurable bundle identifier. Leave the signing team unset unless already configured.

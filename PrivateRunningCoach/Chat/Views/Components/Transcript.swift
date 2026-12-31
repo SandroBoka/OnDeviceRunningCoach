@@ -12,33 +12,45 @@ struct Transcript: View {
                 LazyVStack(spacing: 20) {
                     ForEach(chat.turns) { turn in
                         bubble(turn.question, user: true)
+
                         VStack(alignment: .leading, spacing: 6) {
                             if !turn.answer.isEmpty {
                                 bubble(turn.answer, user: false)
                             } else if turn.finish == nil {
                                 ProgressView(chat.metrics.usage == nil ? "Preparing…" : "Processing prompt…")
-                                    .font(.footnote).frame(maxWidth: .infinity, alignment: .leading)
+                                    .font(.footnote)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                             }
+
                             if let reason = turn.finish {
                                 HStack {
                                     Text(turn.complete ? reason.rawValue : "\(reason.rawValue) · Incomplete")
                                         .foregroundStyle(.secondary)
+
                                     if !turn.complete {
                                         Button("Edit & Retry") { chat.retry(turn) }
                                             .disabled(chat.busy || !chat.draft.isEmpty)
                                     }
+
                                     Spacer()
                                 }
                                 .font(.caption)
                             }
                         }
                     }
-                    Color.clear.frame(height: 1).id(bottom)
+
+                    Color.clear
+                        .frame(height: 1)
+                        .id(bottom)
                 }
-                .padding(.horizontal).padding(.top, 8)
+                .padding(.horizontal)
+                .padding(.top, 8)
             }
             .scrollDismissesKeyboard(.interactively)
-            .simultaneousGesture(DragGesture().onChanged { _ in following = false })
+            .simultaneousGesture(
+                DragGesture()
+                    .onChanged { _ in following = false }
+            )
             .onChange(of: chat.turns.last?.id, initial: true) { _, _ in
                 following = true
                 reader.scrollTo(bottom, anchor: .bottom)
@@ -52,8 +64,10 @@ struct Transcript: View {
                         following = true
                         reader.scrollTo(bottom, anchor: .bottom)
                     }
-                    .labelStyle(.iconOnly).buttonStyle(.borderedProminent)
-                    .buttonBorderShape(.circle).padding()
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.circle)
+                    .padding()
                 }
             }
         }
@@ -62,12 +76,18 @@ struct Transcript: View {
     private func bubble(_ text: String, user: Bool) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack(spacing: 8) {
-                Text(user ? "You" : "Qwen").font(.caption.bold())
+                Text(user ? "You" : "Qwen")
+                    .font(.caption.bold())
+
                 Button("Copy", systemImage: "doc.on.doc") { chat.copy(text) }
-                    .labelStyle(.iconOnly).font(.footnote)
+                    .labelStyle(.iconOnly)
+                    .font(.footnote)
                     .accessibilityLabel(user ? "Copy question" : "Copy reply")
             }
-            Text(verbatim: text).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
+
+            Text(verbatim: text)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .background(

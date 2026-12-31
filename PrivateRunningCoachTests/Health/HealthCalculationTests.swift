@@ -72,9 +72,11 @@ final class HealthCalculationTests: XCTestCase {
 
     func testUnitsZeroNonFiniteAndPaceCarry() throws {
         var quality = HealthQuality()
+
         func converted(_ unit: HealthUnit, _ number: String, _ label: String) -> Double? {
             unit.convert(number, label, quality: &quality)
         }
+
         XCTAssertEqual(converted(.duration, "0.5", "hr"), 1800)
         XCTAssertEqual(converted(.duration, "28", "min"), 1680)
         XCTAssertEqual(converted(.metric(.distance), "1", "mi"), 1.609344)
@@ -101,6 +103,7 @@ final class HealthCalculationTests: XCTestCase {
     func testSourceTiesUseFirstEncounterPerMetricAndDay() throws {
         let store = try scratch()
         let day = try date("2026-06-30 00:00:00 +0200")
+
         func add(_ metric: HealthMetric, _ source: Int, _ values: [Double]) throws {
             for (index, value) in values.enumerated() {
                 let instant = day.addingTimeInterval(Double(index))
@@ -108,6 +111,7 @@ final class HealthCalculationTests: XCTestCase {
                     metric: metric, day: day, source: source, start: instant, end: instant, value: value)
             }
         }
+
         try add(.steps, 2, [0])
         try add(.steps, 1, [999])
         try add(.resting, 1, [70, 40, 52])
@@ -132,6 +136,7 @@ final class HealthCalculationTests: XCTestCase {
     func testDuplicatesOverlapsAdjacentEndpointsAndWeightedPace() throws {
         let day = try date("2026-06-30 00:00:00 +0200")
         let stop = HealthTime.advance(day, days: 1)
+
         func draft(_ id: Int, _ start: Double, _ end: Double, _ km: Double?, _ sport: String = "Running")
             -> WorkoutDraft
         {
@@ -140,6 +145,7 @@ final class HealthCalculationTests: XCTestCase {
                 end: day.addingTimeInterval(end), active: end - start, distance: km)
             return WorkoutDraft(summary: workout, source: nil)
         }
+
         let drafts = [
             draft(1, 0, 600, nil), draft(2, 0, 600, 2), draft(3, 0, 600, 3),
             draft(4, 100, 200, 1), draft(5, 600, 900, 1), draft(6, 900, 2100, 3),

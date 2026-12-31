@@ -14,6 +14,7 @@ struct AppleTimestamp {
     mutating func parse(_ raw: String?) -> Date? {
         guard let raw, (20...40).contains(raw.utf8.count) else { return nil }
         let bytes = Array(raw.utf8)
+
         func integer(_ index: Int, _ count: Int) -> Int? {
             guard index + count <= bytes.count else { return nil }
             var value = 0
@@ -23,6 +24,7 @@ struct AppleTimestamp {
             }
             return value
         }
+
         guard bytes[4] == 45, bytes[7] == 45, bytes[10] == 32 || bytes[10] == 84,
             bytes[13] == 58, bytes[16] == 58,
             let year = integer(0, 4), (1900...2200).contains(year),

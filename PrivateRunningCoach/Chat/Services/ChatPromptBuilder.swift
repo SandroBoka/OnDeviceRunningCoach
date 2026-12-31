@@ -13,6 +13,7 @@ struct ChatPromptBuilder {
     func prepare(_ request: ChatRequest, context: Int) throws -> PreparedPrompt {
         let start = try tokenize("<|im_start|>", true)
         let end = try tokenize("<|im_end|>\n", true)
+
         func message(_ role: String, _ text: String) throws -> [Int32] {
             let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
             return try start + tokenize(role + "\n" + body, false) + end

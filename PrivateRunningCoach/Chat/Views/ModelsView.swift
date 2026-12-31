@@ -12,6 +12,7 @@ struct ModelsView: View {
                     chat.choosingFile = true
                 }
                 .disabled(chat.busy || chat.loaded != nil)
+
                 if chat.activity == .importing {
                     ProgressView(value: chat.progress) {
                         Text(chat.status)
@@ -21,8 +22,10 @@ struct ModelsView: View {
                 } else if chat.busy {
                     ProgressView(chat.status)
                 }
+
                 if chat.activity == .importing || chat.activity == .loading {
-                    Button("Cancel", role: .cancel, action: chat.stop).disabled(chat.stopping)
+                    Button("Cancel", role: .cancel, action: chat.stop)
+                        .disabled(chat.stopping)
                 }
             } footer: {
                 Text(
@@ -34,25 +37,33 @@ struct ModelsView: View {
 
             Section("On this device") {
                 if chat.models.isEmpty {
-                    Text("No local models yet.").foregroundStyle(.secondary)
+                    Text("No local models yet.")
+                        .foregroundStyle(.secondary)
                 }
+
                 ForEach(chat.models) { file in
                     VStack(alignment: .leading, spacing: 10) {
-                        Text(file.id).font(.headline)
+                        Text(file.id)
+                            .font(.headline)
+
                         Text(file.bytes.formatted(.byteCount(style: .file)))
                             .foregroundStyle(.secondary)
+
                         if chat.loaded?.name == file.id {
                             Button("Unload", systemImage: "eject", action: chat.unload)
                         } else {
                             Button("Load", systemImage: "play.fill") { chat.load(file) }
                                 .disabled(chat.loaded != nil)
+
                             Button("Delete Local Copy", systemImage: "trash", role: .destructive) {
                                 chat.pendingDeletion = file
                             }
                             .disabled(chat.loaded != nil)
                         }
                     }
-                    .buttonStyle(.borderless).padding(.vertical, 6).disabled(chat.busy)
+                    .buttonStyle(.borderless)
+                    .padding(.vertical, 6)
+                    .disabled(chat.busy)
                 }
             }
         }

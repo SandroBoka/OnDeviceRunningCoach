@@ -3,6 +3,7 @@
 protocol ModelLifecycle: AnyObject {
     var busy: Bool { get }
     var isLoaded: Bool { get }
+
     func unloadIfNeeded() async
 }
 

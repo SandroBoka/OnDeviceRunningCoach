@@ -172,11 +172,13 @@ struct HealthArchive {
         guard let tail = try input.read(upToCount: 65_577), tail.count >= 22 else {
             throw HealthFailure.archive
         }
+
         func number(_ bytes: Data, _ index: Int, _ length: Int) -> UInt64 {
             var result: UInt64 = 0
             for i in 0..<length { result |= UInt64(bytes[index + i]) << (8 * i) }
             return result
         }
+
         for i in stride(from: tail.count - 22, through: 0, by: -1) where tail[i] == 0x50 {
             guard number(tail, i, 4) == 0x06054b50, i + 22 + Int(number(tail, i + 20, 2)) == tail.count else {
                 continue

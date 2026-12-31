@@ -21,6 +21,7 @@ private actor TestEngine: InferenceEngine {
     }
 
     func unload() { name = "" }
+
     func count(_ text: String) -> Int { text.count }
 
     func generate(_ request: ChatRequest, emit: @Sendable (GenerationEvent) -> Void) async throws {

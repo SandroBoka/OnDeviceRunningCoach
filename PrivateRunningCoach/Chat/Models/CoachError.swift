@@ -3,7 +3,9 @@ import Foundation
 struct CoachError: LocalizedError, Sendable {
 
     let message: String
+
     init(_ message: String) { self.message = message }
+
     var errorDescription: String? { message }
 
     static let unloaded = CoachError("Load a local model before sending a message.")

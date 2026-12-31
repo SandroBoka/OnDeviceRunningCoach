@@ -20,11 +20,13 @@ struct WorkoutDraft {
 
     mutating func addStatistics(_ attributes: [String: String], quality: inout HealthQuality) {
         let unit = attributes["unit"]
+
         func read(_ field: String, _ metric: HealthMetric) -> Double? {
             guard let text = attributes[field] else { return nil }
             return HealthUnit.metric(metric)
                 .convert(text, unit, quality: &quality, allowZero: metric == .energy)
         }
+
         switch attributes["type"] {
         case distanceType:
             if let distance = read("sum", .distance) { summary.distance = distance }

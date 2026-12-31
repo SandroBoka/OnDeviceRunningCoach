@@ -111,6 +111,7 @@ actor LlamaEngine: InferenceEngine {
                 metrics.tokensPerSecond = Double(metrics.generated - 1) / (lastSample - firstSample)
             }
         }
+
         func publish(_ text: String) {
             guard !text.isEmpty else { return }
             if metrics.firstText == nil { metrics.firstText = ProcessInfo.processInfo.systemUptime - start }

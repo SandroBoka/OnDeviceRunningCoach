@@ -103,11 +103,13 @@ final class SampleStore {
         let cursor = try statement("SELECT a,b FROM sleep ORDER BY a,b", [])
         var lower: Double?
         var upper = 0.0
+
         func flush() throws {
             guard let lower else { return }
             let insert = try statement("INSERT INTO spans VALUES(?,?)", [upper, lower])
             try check(sqlite3_step(insert))
         }
+
         while try row(cursor) {
             try Task.checkCancellation()
             let a = sqlite3_column_double(cursor, 0)

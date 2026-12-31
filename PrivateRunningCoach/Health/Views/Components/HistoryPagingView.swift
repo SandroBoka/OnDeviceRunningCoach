@@ -8,9 +8,13 @@ struct HistoryPagingView<Row: Sendable>: View {
         if page.hasNewer || page.hasOlder {
             Section {
                 HStack {
-                    Button("Newer", action: page.newer).disabled(!page.hasNewer)
+                    Button("Newer", action: page.newer)
+                        .disabled(!page.hasNewer)
+
                     Spacer()
-                    Button("Older", action: page.older).disabled(!page.hasOlder)
+
+                    Button("Older", action: page.older)
+                        .disabled(!page.hasOlder)
                 }
                 .buttonStyle(.borderless)
                 .disabled(page.loading)

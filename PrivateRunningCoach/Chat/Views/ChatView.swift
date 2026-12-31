@@ -11,7 +11,8 @@ struct ChatView: View {
             VStack(spacing: 0) {
                 Picker("Mode", selection: Binding(get: { chat.mode }, set: { chat.changeMode($0) })) {
                     ForEach(ChatMode.allCases, id: \.self) { mode in
-                        Text(mode.rawValue).tag(mode)
+                        Text(mode.rawValue)
+                            .tag(mode)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -20,15 +21,20 @@ struct ChatView: View {
 
                 if chat.mode == .benchmark {
                     Text("Each prompt runs alone, without instructions, history or session facts.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                        .padding(.horizontal).padding(.bottom, 8)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal)
+                        .padding(.bottom, 8)
                 }
+
                 if chat.turns.isEmpty {
                     WelcomeView(chat: chat)
                 } else {
                     Transcript(chat: chat)
                 }
+
                 ErrorBanner(chat: chat)
+
                 composer
             }
             .navigationTitle("Private Running Coach")
@@ -68,33 +74,45 @@ struct ChatView: View {
                 chat.confirmingReset = true
             }
             .disabled(chat.busy)
+
             Button("Health Data", systemImage: "heart.text.square", action: openHealth)
                 .disabled(chat.busy)
         }
+
         ToolbarItem(placement: .principal) {
             Button {
                 chat.present(.models)
             } label: {
                 VStack(spacing: 1) {
                     HStack(spacing: 4) {
-                        Text("Private Coach").font(.headline)
-                        Image(systemName: "chevron.down").font(.caption2.bold())
+                        Text("Private Coach")
+                            .font(.headline)
+
+                        Image(systemName: "chevron.down")
+                            .font(.caption2.bold())
                     }
+
                     HStack(spacing: 5) {
-                        Circle().fill(chat.loaded == nil ? Color.secondary : Color.accentColor)
+                        Circle()
+                            .fill(chat.loaded == nil ? Color.secondary : Color.accentColor)
                             .frame(width: 6, height: 6)
+
                         Text(chat.status + (chat.loaded == nil ? "" : " · Qwen3.5 4B"))
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
                 }
-                .lineLimit(1).foregroundStyle(.primary)
+                .lineLimit(1)
+                .foregroundStyle(.primary)
             }
             .accessibilityLabel("Local models, \(chat.status)")
             .disabled(chat.busy)
         }
+
         ToolbarItemGroup(placement: .topBarTrailing) {
             Button("Diagnostics", systemImage: "chart.bar.xaxis") { chat.present(.diagnostics) }
                 .disabled(chat.busy)
+
             Button("Settings", systemImage: "slider.horizontal.3") { chat.present(.settings) }
                 .disabled(chat.busy)
         }
@@ -107,14 +125,18 @@ struct ChatView: View {
                     chat.present(.diagnostics)
                 } label: {
                     Text("\(usage.input) input · \(usage.omitted) turns omitted")
-                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
                 }
                 .disabled(chat.busy)
             }
+
             if chat.loaded == nil, !chat.turns.isEmpty, let file = chat.selected {
                 Button(chat.busy ? chat.status : "Load \(file.id)") { chat.load(file) }
-                    .font(.subheadline).disabled(chat.busy)
+                    .font(.subheadline)
+                    .disabled(chat.busy)
             }
+
             HStack(alignment: .bottom, spacing: 8) {
                 TextField(
                     chat.mode == .normal ? "Message Qwen" : "Paste a benchmark prompt",
@@ -123,12 +145,14 @@ struct ChatView: View {
                 .focused($composing)
                 .lineLimit(1...7)
                 .autocorrectionDisabled()
-                .padding(.leading, 14).padding(.vertical, 11)
+                .padding(.leading, 14)
+                .padding(.vertical, 11)
                 .disabled(chat.busy || chat.loaded == nil)
 
                 if chat.activity == .generating {
                     Button("Stop", systemImage: "stop.circle.fill", action: chat.stop)
-                        .disabled(chat.stopping).foregroundStyle(.red)
+                        .disabled(chat.stopping)
+                        .foregroundStyle(.red)
                 } else {
                     Button("Send", systemImage: "arrow.up.circle.fill") {
                         composing = false
@@ -143,7 +167,8 @@ struct ChatView: View {
             .padding(4)
             .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 26))
         }
-        .padding(.horizontal).padding(.vertical, 10)
+        .padding(.horizontal)
+        .padding(.vertical, 10)
     }
 
 }

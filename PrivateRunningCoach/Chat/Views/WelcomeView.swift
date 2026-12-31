@@ -14,26 +14,38 @@ struct WelcomeView: View {
                         .frame(width: 100, height: 100)
                         .background(Color.accentColor.opacity(0.1), in: Circle())
                         .accessibilityHidden(true)
-                    Text(title).font(.title2.bold())
-                    Text(detail).font(.body).foregroundStyle(.secondary)
+
+                    Text(title)
+                        .font(.title2.bold())
+
+                    Text(detail)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+
                     if chat.busy {
                         ProgressView(chat.status)
+
                         if chat.activity == .loading {
-                            Button("Cancel", action: chat.stop).disabled(chat.stopping)
+                            Button("Cancel", action: chat.stop)
+                                .disabled(chat.stopping)
                         }
                     } else if let file = chat.selected, chat.loaded == nil {
                         Button("Load Model", systemImage: "play.fill") { chat.load(file) }
-                            .buttonStyle(.borderedProminent).controlSize(.large)
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
                     } else if chat.loaded == nil {
                         Button("Import Model", systemImage: "folder.badge.plus") { chat.present(.models) }
-                            .buttonStyle(.borderedProminent).controlSize(.large)
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
                     } else if chat.mode == .normal {
                         Button("Add session context", systemImage: "note.text") { chat.present(.settings) }
                             .buttonStyle(.bordered)
                     }
+
                     Label("On device only", systemImage: "lock.fill")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                         .padding(.top, 10)
                 }
                 .multilineTextAlignment(.center)
@@ -55,6 +67,7 @@ struct WelcomeView: View {
                 ? "Ask a question or add background facts for this chat. Messages stay in memory."
                 : "Paste your full prompt below. Thinking is off."
         }
+
         if let file = chat.selected {
             return "\(file.id)\n\(file.bytes.formatted(.byteCount(style: .file))) on this device"
         }

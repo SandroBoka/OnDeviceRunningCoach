@@ -17,15 +17,19 @@ struct HealthDataView: View {
                     if let failure = health.failure {
                         Section {
                             Label(failure.localizedDescription, systemImage: "exclamationmark.triangle")
+
                             Button("Retry") { health.retry() }
                         }
                     }
+
                     if let report = health.report {
                         overview(report)
                     } else if !health.restoreFailed {
                         welcome
                     }
+
                     if !health.restoreFailed { importControls }
+
                     if health.report != nil || health.restoreFailed {
                         Section {
                             Button("Delete Health Data", systemImage: "trash", role: .destructive) {
@@ -40,7 +44,8 @@ struct HealthDataView: View {
             .navigationTitle("Health Data")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.disabled(health.busy)
+                    Button("Done") { dismiss() }
+                        .disabled(health.busy)
                 }
             }
             .fileImporter(isPresented: $health.pickingFile, allowedContentTypes: [.zip, .xml]) {
@@ -58,6 +63,7 @@ struct HealthDataView: View {
                 } else {
                     Button("Continue to Files") { health.confirmed(choice) }
                 }
+
                 Button("Cancel", role: .cancel) {}
             } message: { choice in
                 if choice == .delete {
@@ -76,11 +82,13 @@ struct HealthDataView: View {
 
     private func confirmationMessage(_ choice: HealthViewModel.Confirmation) -> String {
         var lines: [String] = []
+
         if choice == .replace {
             lines.append(
                 "A successful import will replace all current health summaries. Cancelling or a failed import keeps them."
             )
         }
+
         if health.modelLoaded {
             lines.append(
                 "After you pick a file, Qwen will unload to free memory. Your conversation will stay available."
@@ -92,14 +100,21 @@ struct HealthDataView: View {
     private var welcome: some View {
         Section {
             VStack(alignment: .leading, spacing: 12) {
-                Image(systemName: "heart.text.square.fill").font(.largeTitle).foregroundStyle(.tint)
+                Image(systemName: "heart.text.square.fill")
+                    .font(.largeTitle)
+                    .foregroundStyle(.tint)
                     .accessibilityHidden(true)
-                Text("Your local snapshot").font(.title2.bold())
+
+                Text("Your local snapshot")
+                    .font(.title2.bold())
+
                 Text(
                     "Export your data from Apple Health and choose the ZIP or XML in Files. Import a new export to see later workouts."
                 )
+
                 Label("Stored on this device. Never shared with Qwen.", systemImage: "lock.fill")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
             .padding(.vertical, 8)
         }
@@ -108,8 +123,12 @@ struct HealthDataView: View {
     private var importControls: some View {
         Section {
             Picker("Period", selection: $health.period) {
-                ForEach(HealthPeriod.allCases, id: \.self) { period in Text(period.title).tag(period) }
+                ForEach(HealthPeriod.allCases, id: \.self) { period in
+                    Text(period.title)
+                        .tag(period)
+                }
             }
+
             Button(
                 health.report == nil ? "Import Apple Health Data" : "Replace Import",
                 systemImage: "square.and.arrow.down"
@@ -128,16 +147,25 @@ struct HealthDataView: View {
     private var importProgress: some View {
         Section {
             let state = health.progress
-            Text(health.stopping ? "Cancelling…" : state.stage.rawValue).font(.headline)
+
+            Text(health.stopping ? "Cancelling…" : state.stage.rawValue)
+                .font(.headline)
+
             if let value = state.fraction {
                 ProgressView(value: value) { Text(value.formatted(.percent)) }
             } else {
-                ProgressView().accessibilityLabel(state.stage.rawValue)
+                ProgressView()
+                    .accessibilityLabel(state.stage.rawValue)
             }
+
             LabeledContent("Period", value: health.period.title)
+
             LabeledContent("Records read", value: state.records.formatted())
+
             LabeledContent("Workouts read", value: state.workouts.formatted())
-            Button("Cancel", role: .cancel) { health.cancel() }.disabled(health.stopping)
+
+            Button("Cancel", role: .cancel) { health.cancel() }
+                .disabled(health.stopping)
         } footer: {
             Text("Keep the app open. The previous snapshot stays available until this import succeeds.")
         }
@@ -146,13 +174,20 @@ struct HealthDataView: View {
     @ViewBuilder private func overview(_ report: HealthReport) -> some View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
-                Text(report.period.title).font(.headline).foregroundStyle(.tint)
+                Text(report.period.title)
+                    .font(.headline)
+                    .foregroundStyle(.tint)
+
                 Text(HealthFormatter.date(report.firstDay) + " – " + HealthFormatter.date(report.lastDay))
                     .font(.title3.bold())
-                Text("\(report.days) daily summaries · \(report.timeZone)").font(.subheadline)
+
+                Text("\(report.days) daily summaries · \(report.timeZone)")
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+
             LabeledContent("Export date", value: HealthFormatter.date(report.exportDate))
+
             LabeledContent("Last import", value: HealthFormatter.date(report.importedAt, time: true))
         } header: {
             Label("Local snapshot", systemImage: "lock.fill")
@@ -166,17 +201,23 @@ struct HealthDataView: View {
             } label: {
                 LabeledContent("Workouts", value: report.workoutCount.formatted())
             }
+
             NavigationLink {
                 DailyListView(model: health.dailyList(for: report))
             } label: {
                 LabeledContent("Daily Metrics", value: report.days.formatted())
             }
+
             NavigationLink("Import Quality") { HealthQualityView(report: report) }
         }
+
         Section {
             LabeledContent("Runs", value: report.runs.formatted())
+
             LabeledContent("Running distance", value: HealthFormatter.value(report.runningDistance, "km"))
+
             LabeledContent("Weighted pace", value: HealthFormatter.pace(report.runningPace))
+
             LabeledContent(
                 "Days with sleep",
                 value: HealthFormatter.coverage(report.quality.coverage[.sleep, default: 0], report.days))
@@ -191,14 +232,21 @@ struct HealthDataView: View {
         Section("Running coverage") {
             LabeledContent(
                 "Average heart rate", value: HealthFormatter.coverage(report.runsWithHR, report.runs))
+
             LabeledContent(
                 "Non-overlapping distance",
                 value: HealthFormatter.coverage(report.runsWithDistance, report.runs))
+
             LabeledContent(
                 "Preceding sleep", value: HealthFormatter.coverage(report.runsWithSleep, report.runs))
         }
+
         Section("Workouts by sport") {
-            if report.sports.isEmpty { Text("No workouts recorded").foregroundStyle(.secondary) }
+            if report.sports.isEmpty {
+                Text("No workouts recorded")
+                    .foregroundStyle(.secondary)
+            }
+
             ForEach(report.sports.keys.sorted(), id: \.self) { sport in
                 LabeledContent(sport, value: report.sports[sport, default: 0].formatted())
             }

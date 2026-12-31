@@ -50,9 +50,11 @@ enum HealthAggregation {
         var workout = draft.summary
         workout.priorSleep = try samples.sleepHours(day: HealthTime.day(workout.start), before: workout.start)
         guard let source = draft.source else { return workout }
+
         func values(_ metric: HealthMetric) throws -> (mean: Double, max: Double)? {
             try samples.fallback(metric, source: source, from: workout.start, to: workout.end)
         }
+
         if workout.averageHR == nil || workout.maximumHR == nil, let heart = try values(.heartRate) {
             if workout.averageHR == nil {
                 workout.averageHR = heart.mean

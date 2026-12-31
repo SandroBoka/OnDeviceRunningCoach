@@ -160,6 +160,7 @@ actor HealthRepository: HealthRepositoryProtocol {
         try progress.update(.saving, 0)
         let total = snapshot.days.count + snapshot.workouts.count
         let batch = 250
+
         func persist<T>(_ rows: [T], offset: Int, insert: (T, ModelContext) throws -> Void) throws {
             for start in stride(from: 0, to: rows.count, by: batch) {
                 try Task.checkCancellation()
@@ -173,6 +174,7 @@ actor HealthRepository: HealthRepositoryProtocol {
                 try progress.update(.saving, Double(offset + end) / Double(total))
             }
         }
+
         try persist(snapshot.workouts, offset: 0) { workout, context in
             context.insert(try StoredHealthWorkout(workout))
         }

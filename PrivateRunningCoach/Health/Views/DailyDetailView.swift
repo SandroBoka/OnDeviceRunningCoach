@@ -15,9 +15,11 @@ struct DailyDetailView: View {
                         LabeledContent("Workouts", value: day.workoutCount.formatted())
                     }
                 }
+
                 ForEach(HealthMetric.allCases, id: \.self) { metric in
                     LabeledContent(
                         metric.title, value: HealthFormatter.value(day.values[metric], metric.unit))
+
                     if metric == .heartRate {
                         LabeledContent(
                             "Maximum heart rate", value: HealthFormatter.value(day.maximumHR, "bpm"))
@@ -28,6 +30,7 @@ struct DailyDetailView: View {
                     "Missing measurements are unknown. Sleep includes recorded asleep intervals from the previous noon to this noon."
                 )
             }
+
             if !day.multipleSources.isEmpty {
                 Section {
                     ForEach(day.multipleSources, id: \.self) { metric in Text(metric.title) }
@@ -40,7 +43,8 @@ struct DailyDetailView: View {
                 }
             }
         }
-        .navigationTitle(HealthFormatter.date(day.date)).navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(HealthFormatter.date(day.date))
+        .navigationBarTitleDisplayMode(.inline)
     }
 
 }

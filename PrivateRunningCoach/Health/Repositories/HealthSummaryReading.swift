@@ -6,6 +6,8 @@ protocol HealthSummaryReading: Sendable {
     var pageSize: Int { get }
 
     func report() async throws -> HealthReport?
+
     func workouts(sport: String?, on date: Date?, offset: Int) async throws -> [HealthWorkout]
+
     func days(through date: Date?, offset: Int) async throws -> [HealthDay]
 }

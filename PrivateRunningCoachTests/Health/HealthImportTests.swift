@@ -177,6 +177,7 @@ final class HealthImportTests: XCTestCase {
     func testLocalizedFilenameUnsafePathAndBadChecksum() async throws {
         let repository = HealthRepository(root: root)
         let original = try Data(contentsOf: fixture("zip"))
+
         func renamed(_ name: String) throws -> URL {
             var bytes = original
             let needle = Data("export.xml".utf8)
@@ -186,6 +187,7 @@ final class HealthImportTests: XCTestCase {
             }
             return try write(bytes, ext: "zip")
         }
+
         let imported = try await repository.replace(from: renamed("izvodi.xml"), period: .three)
         XCTAssertEqual(imported.runs, 1)
         try await expectFailure(.archive, from: renamed("../bad.xml"), in: repository)
