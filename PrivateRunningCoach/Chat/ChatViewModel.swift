@@ -4,6 +4,7 @@ import UIKit
 
 @MainActor @Observable
 final class ChatViewModel {
+
     enum Sheet: String, Identifiable {
         case models, settings, diagnostics
         var id: String { rawValue }
@@ -299,4 +300,5 @@ final class ChatViewModel {
             self.operation = nil
         }
     }
+
 }

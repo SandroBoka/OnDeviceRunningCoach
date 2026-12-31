@@ -4,6 +4,7 @@ import XCTest
 @testable import PrivateRunningCoach
 
 final class ModelStoreTests: XCTestCase {
+
     private let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
     private var folder: URL { root.appending(path: "Models", directoryHint: .isDirectory) }
     private var source: URL { root.appending(component: "test.gguf") }
@@ -96,4 +97,5 @@ final class ModelStoreTests: XCTestCase {
             XCTAssertTrue(error.localizedDescription.contains(message))
         }
     }
+
 }

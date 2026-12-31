@@ -2,6 +2,7 @@ import Foundation
 
 /// A token boundary can occur anywhere inside a Unicode scalar.
 struct UTF8Stream {
+
     private var pending: [UInt8] = []
 
     mutating func append(_ bytes: [UInt8]) -> String {
@@ -22,10 +23,12 @@ struct UTF8Stream {
         pending.removeFirst(boundary)
         return text
     }
+
 }
 
 /// Fail closed if a model unexpectedly emits a reasoning delimiter, even in pieces.
 struct VisibleText {
+
     private var suffix = ""
     private let delimiters = ["<think>", "</think>"]
 
@@ -49,4 +52,5 @@ struct VisibleText {
         defer { suffix = "" }
         return suffix
     }
+
 }

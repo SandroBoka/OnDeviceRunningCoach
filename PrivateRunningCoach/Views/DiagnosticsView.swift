@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct DiagnosticsView: View {
+
     let chat: ChatViewModel
     private var metrics: ResponseMetrics { chat.metrics }
 
@@ -41,4 +42,5 @@ struct DiagnosticsView: View {
     private func seconds(_ value: TimeInterval?) -> String {
         value == nil ? "—" : decimal(value) + " s"
     }
+
 }

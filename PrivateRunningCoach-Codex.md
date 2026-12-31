@@ -6,6 +6,10 @@ Inspect repository instructions, existing files, Xcode, installed SDKs, simulato
 
 Communicate with me in Croatian. Use English for the app UI, code identifiers, comments, README, test examples, system instructions, prompts and model responses.
 
+## Swift code style
+
+In every Swift file, leave exactly one blank line immediately after the opening `{` of each `struct` or `class` and exactly one blank line immediately before its closing `}`. Apply this rule to both app and test code.
+
 ## Scope and dependencies
 
 - Name the app and shared scheme PrivateRunningCoach. Provide a standard .xcodeproj that opens directly in Xcode. Target iOS 17 or later if dependencies allow. Use SwiftUI, Swift concurrency and MVVM. Prefer native frameworks. Use a configurable bundle identifier. Leave the signing team unset unless already configured.

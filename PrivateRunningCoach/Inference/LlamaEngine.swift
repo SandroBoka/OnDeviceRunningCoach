@@ -4,6 +4,7 @@ import llama
 /// Native calls are synchronous actor operations. A caller can cancel its Task
 /// during a busy decode without having to enqueue a second operation on the actor.
 actor LlamaEngine: InferenceEngine {
+
     private var session: LlamaSession?
     private var loaded: LoadedModel?
 
@@ -139,4 +140,5 @@ actor LlamaEngine: InferenceEngine {
         }
         publish(visible.finish())
     }
+
 }

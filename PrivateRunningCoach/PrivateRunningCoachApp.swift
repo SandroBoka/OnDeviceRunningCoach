@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct PrivateRunningCoachApp: App {
+
     @State private var chat = ChatViewModel()
     @Environment(\.scenePhase) private var phase
 
@@ -20,4 +21,5 @@ struct PrivateRunningCoachApp: App {
                 }
         }
     }
+
 }

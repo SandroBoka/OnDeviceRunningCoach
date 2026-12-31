@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ChatView: View {
+
     @Bindable var chat: ChatViewModel
     @FocusState private var composing: Bool
 
@@ -141,18 +142,22 @@ struct ChatView: View {
         }
         .padding(.horizontal).padding(.vertical, 10)
     }
+
 }
 
 private struct ComposerButtonStyle: ButtonStyle {
+
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.title).frame(width: 44, height: 44)
             .foregroundStyle(enabled ? Color.accentColor : Color.secondary.opacity(0.35))
             .opacity(configuration.isPressed ? 0.6 : 1)
     }
+
 }
 
 struct ErrorBanner: View {
+
     let chat: ChatViewModel
     var body: some View {
         if let message = chat.errorMessage {
@@ -165,4 +170,5 @@ struct ErrorBanner: View {
             .padding()
         }
     }
+
 }

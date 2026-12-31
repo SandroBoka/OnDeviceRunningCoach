@@ -4,6 +4,7 @@ import XCTest
 
 /// Runs in the app host only when a verified file has been seeded into its container.
 final class RealModelTests: XCTestCase {
+
     private static func seededFile() async throws -> ModelFile {
         let files = try await ModelStore().discover()
         guard let file = files.first(where: { $0.id == "Qwen3.5-4B-Q4_K_M.gguf" }) else {
@@ -114,4 +115,5 @@ final class RealModelTests: XCTestCase {
         chat.unload()
         await chat.operation?.value
     }
+
 }

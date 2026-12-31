@@ -3,6 +3,7 @@ import XCTest
 @testable import PrivateRunningCoach
 
 private actor TestEngine: InferenceEngine {
+
     var requests: [ChatRequest] = []
     private let pauseFirst: Bool
     private var name = ""
@@ -33,9 +34,11 @@ private actor TestEngine: InferenceEngine {
         emit(.text(" answer"))
         emit(.finished(ResponseMetrics(generated: 2, finish: .end)))
     }
+
 }
 
 final class ChatTests: XCTestCase {
+
     @MainActor func testRelaunchRestoresOnlySafePreferences() async throws {
         let suite = UUID().uuidString
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
@@ -150,4 +153,5 @@ final class ChatTests: XCTestCase {
         XCTAssertNil(chat.loaded)
         XCTAssertNotNil(chat.errorMessage)
     }
+
 }

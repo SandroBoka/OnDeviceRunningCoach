@@ -2,13 +2,16 @@ import CryptoKit
 import Foundation
 
 struct ModelFile: Identifiable, Equatable, Sendable {
+
     let url: URL
     let bytes: Int64
     var id: String { url.lastPathComponent }
+
 }
 
 /// This release supports exactly the benchmarked weights, including renamed copies.
 struct ModelIdentity: Sendable {
+
     let bytes: Int64
     let sha256: String
     static let qwen = ModelIdentity(
@@ -62,9 +65,11 @@ struct ModelIdentity: Sendable {
                 "Checksum mismatch. Only the verified Unsloth Qwen3.5 4B Q4_K_M file is supported.")
         }
     }
+
 }
 
 actor ModelStore {
+
     private let folder: URL
     private let identity: ModelIdentity
     private let capacity: @Sendable (URL) throws -> Int64
@@ -157,4 +162,5 @@ actor ModelStore {
         guard try discover().contains(file) else { throw CoachError("Local copy no longer available.") }
         try files.removeItem(at: file.url)
     }
+
 }

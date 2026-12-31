@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct Transcript: View {
+
     let chat: ChatViewModel
     @State private var following = true
     private let bottom = "end"
@@ -76,4 +77,5 @@ struct Transcript: View {
         .padding(user ? .leading : .trailing, 28)
         .frame(maxWidth: .infinity, alignment: user ? .trailing : .leading)
     }
+
 }

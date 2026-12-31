@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct WelcomeView: View {
+
     let chat: ChatViewModel
 
     var body: some View {
@@ -59,4 +60,5 @@ struct WelcomeView: View {
         }
         return "Import Qwen3.5 4B from Files once to chat offline. Your conversations stay on this device."
     }
+
 }

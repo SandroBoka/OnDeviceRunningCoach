@@ -3,6 +3,7 @@ import XCTest
 @testable import PrivateRunningCoach
 
 final class PromptTests: XCTestCase {
+
     // One byte per token makes the template budget independent of a native model.
     private let builder = ChatPromptBuilder { text, _ in text.utf8.map(Int32.init) }
 
@@ -91,4 +92,5 @@ final class PromptTests: XCTestCase {
         XCTAssertEqual(try math.accept("1 <"), "1 ")
         XCTAssertEqual(try math.accept(" 2"), "< 2")
     }
+
 }

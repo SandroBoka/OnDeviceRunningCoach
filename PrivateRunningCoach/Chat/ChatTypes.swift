@@ -6,6 +6,7 @@ enum ChatMode: String, CaseIterable, Sendable {
 }
 
 struct GenerationSettings: Sendable, Equatable {
+
     static let windows = [1024, 2048, 4096]
     static let outputLimits = [128, 256, 512, 1024]
     static let defaultPrompt =
@@ -31,6 +32,7 @@ struct GenerationSettings: Sendable, Equatable {
         defaults.set(maximum, forKey: "maximum")
         defaults.set(temperature, forKey: "temperature")
     }
+
 }
 
 enum FinishReason: String, Sendable {
@@ -41,6 +43,7 @@ enum FinishReason: String, Sendable {
 }
 
 struct Turn: Identifiable, Sendable {
+
     let id = UUID()
     let question: String
     var answer = ""
@@ -49,9 +52,11 @@ struct Turn: Identifiable, Sendable {
     var complete: Bool {
         finish == .end && !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
+
 }
 
 struct ChatRequest: Sendable {
+
     let mode: ChatMode
     let question: String
     let settings: GenerationSettings
@@ -70,6 +75,7 @@ struct ChatRequest: Sendable {
         self.facts = mode == .normal ? facts : ""
         self.history = mode == .normal ? history.filter(\.complete) : []
     }
+
 }
 
 /// Future computed running facts can use the same unprivileged channel as manual notes.

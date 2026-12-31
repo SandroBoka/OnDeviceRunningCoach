@@ -4,6 +4,7 @@ import os
 
 /// Owned exclusively by LlamaEngine. The model outlives every context and batch.
 final class LlamaSession {
+
     static let batchSize = 32
     let tokenizer: QwenTokenizer
     let usesGPU: Bool
@@ -91,10 +92,12 @@ final class LlamaSession {
             self.context = nil
         }
     }
+
 }
 
 /// A batch belongs to exactly one context and is reused for every step in a turn.
 final class TokenDecoder {
+
     private let context: OpaquePointer
     private let batch: OpaquePointer
     private var position: Int32 = 0
@@ -125,4 +128,5 @@ final class TokenDecoder {
             guard status == 0 else { throw CoachError.decode }
         }
     }
+
 }

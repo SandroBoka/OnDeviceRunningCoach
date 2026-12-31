@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+
     @Bindable var chat: ChatViewModel
 
     var body: some View {
@@ -83,4 +84,5 @@ struct SettingsView: View {
         guard chat.loaded != nil else { return "Load to count" }
         return chat.factTokens.map(String.init) ?? "—"
     }
+
 }

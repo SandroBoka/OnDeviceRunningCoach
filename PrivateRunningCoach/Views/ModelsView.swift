@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ModelsView: View {
+
     @Bindable var chat: ChatViewModel
 
     var body: some View {
@@ -71,4 +72,5 @@ struct ModelsView: View {
             Text("Remove \(file.id) from this app? The original in Files will stay intact.")
         }
     }
+
 }

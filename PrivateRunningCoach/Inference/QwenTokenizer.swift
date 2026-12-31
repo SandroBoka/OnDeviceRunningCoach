@@ -3,6 +3,7 @@ import llama
 
 /// The vocabulary pointer is borrowed from the engine's resident model.
 struct QwenTokenizer {
+
     let vocabulary: OpaquePointer
     // The pinned GGUF's base vocabulary ends immediately before <|endoftext|>.
     private let firstSpecialToken: Int32 = 248_044
@@ -52,4 +53,5 @@ struct QwenTokenizer {
         guard count >= 0 else { throw CoachError.decode }
         return buffer.prefix(Int(count)).map(UInt8.init(bitPattern:))
     }
+
 }

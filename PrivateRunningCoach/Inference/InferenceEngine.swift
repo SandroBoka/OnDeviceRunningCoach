@@ -1,24 +1,30 @@
 import Foundation
 
 struct LoadedModel: Sendable {
+
     let name: String
     let context: Int
     let backend: String
     let loadTime: TimeInterval
+
 }
 
 struct TokenUsage: Sendable {
+
     let input: Int
     let omitted: Int
+
 }
 
 struct ResponseMetrics: Sendable {
+
     var usage: TokenUsage?
     var generated = 0
     var firstText: TimeInterval?
     var total: TimeInterval?
     var tokensPerSecond: Double?
     var finish: FinishReason?
+
 }
 
 enum GenerationEvent: Sendable {
@@ -36,6 +42,7 @@ protocol InferenceEngine: Sendable {
 }
 
 struct CoachError: LocalizedError, Sendable {
+
     let message: String
     init(_ message: String) { self.message = message }
     var errorDescription: String? { message }
@@ -44,4 +51,5 @@ struct CoachError: LocalizedError, Sendable {
     static let memory = CoachError("Not enough memory. Close other apps and try a smaller context window.")
     static let decode = CoachError("Could not process this turn. Try a smaller context or reload the model.")
     static let tokenizer = CoachError("Could not tokenize this input. Try a shorter message.")
+
 }
