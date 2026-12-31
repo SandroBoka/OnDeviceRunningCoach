@@ -40,6 +40,7 @@ struct PrivateRunningCoachApp: App {
 
 // The app connects the two features through model availability alone.
 extension ChatViewModel: ModelLifecycle {
+
     var isLoaded: Bool { loaded != nil }
 
     func unloadIfNeeded() async {
@@ -47,4 +48,5 @@ extension ChatViewModel: ModelLifecycle {
         unload()
         await operation?.value
     }
+
 }

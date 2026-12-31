@@ -35,6 +35,7 @@ struct HealthImportService: HealthSnapshotSource {
 /// Keep the file-based entry point with the importer. Other sources can use the
 /// same repository transaction without knowing anything about ZIP or XML.
 extension HealthRepositoryProtocol {
+
     func replace(
         from file: URL, period: HealthPeriod,
         progress: @escaping @Sendable (HealthProgress) -> Void = { _ in }
@@ -42,4 +43,5 @@ extension HealthRepositoryProtocol {
         let source = HealthImportService(file: file, period: period)
         return try await replace(using: source, progress: progress)
     }
+
 }

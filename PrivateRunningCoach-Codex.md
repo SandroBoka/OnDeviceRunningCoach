@@ -8,7 +8,7 @@ Communicate with me in Croatian. Use English for the app UI, code identifiers, c
 
 ## Swift code style
 
-In every Swift file, leave exactly one blank line immediately after the opening `{` of each `struct` or `class` and exactly one blank line immediately before its closing `}`. Apply this rule to both app and test code.
+In every Swift file, leave exactly one blank line immediately after the opening `{` of each `struct`, `class`, `actor` or `extension` and exactly one blank line immediately before its closing `}`. Apply this rule to both app and test code.
 
 ## Scope and dependencies
 
