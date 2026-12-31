@@ -86,7 +86,9 @@ struct CoachRoute: Codable, Equatable, Sendable {
 
         let routes = try JSONDecoder().decode(Envelope.self, from: Data(text.utf8)).routes
 
-        guard routes.allSatisfy(\.valid), routes.count == 1 || routes.allSatisfy(\.readsHealth) else {
+        guard routes.allSatisfy(\.valid),
+            routes.count == 1 || routes.allSatisfy(\.readsHealth) && routes.first != routes.last
+        else {
             throw CoachError.decode
         }
 

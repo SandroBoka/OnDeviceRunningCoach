@@ -97,7 +97,9 @@ final class CoachRoutingTests: XCTestCase {
         )
         XCTAssertEqual(noRead, 15)
         XCTAssertEqual(forbidden, 0)
-        XCTAssertGreaterThan(exact, 68)
+        XCTAssertEqual(wrong, 0)
+        XCTAssertEqual(exact, bank.count)
+        XCTAssertGreaterThan(model, 0)
     }
 
     func testUnseenParaphrasesAndWholeQuestionBlocks() async throws {
@@ -181,6 +183,26 @@ final class CoachRoutingTests: XCTestCase {
                 [.init(.fiveK, selection: .shortestFiveK), .init(.fiveK)], snapshot: reader.snapshot)
         XCTAssertEqual(results[0].groups.last?.date, "2026-03-01")
         XCTAssertEqual(results[1].groups.last?.date, "2026-03-02")
+    }
+
+    func testNegationsAndOnlyMissingPartsOfFollowUps() async throws {
+        let now = SyntheticAnalysis.example.snapshot.lastDay
+        let last = try XCTUnwrap(
+            CoachScope.resolve("Analyze my last run without showing my heart rate.", previous: nil).first)
+        XCTAssertEqual(try last.request(now: now).metrics, [.distance, .active, .pace])
+        let pace = try XCTUnwrap(CoachScope.resolve("What was my pace on my last run?", previous: nil).first)
+        let comparison = try XCTUnwrap(CoachScope.resolve("How did it compare?", previous: pace).first)
+        XCTAssertEqual(try comparison.request(now: now).metrics, [.pace])
+        let days = try CoachScope.resolve("How far did I run on 2026-03-01 and 2026-03-07?", previous: nil)
+        XCTAssertEqual(days.count, 2)
+        XCTAssertEqual(days.map { $0.exact.first?.day }, [1, 7])
+        XCTAssertThrowsError(try CoachScope.resolve("What about my pulse on that run?", previous: days.first))
+        let previous = CoachContext(question: "Analyze my last run.", scope: last, revision: UUID())
+        let engine = CoachTestEngine()
+        _ = try await CoachRouter(engine: engine)
+            .route("And how far did I run yesterday?", previous: previous, settings: GenerationSettings())
+        let calls = await engine.requests
+        XCTAssertFalse(calls.contains { $0.question.contains(previous.question) })
     }
 
 }

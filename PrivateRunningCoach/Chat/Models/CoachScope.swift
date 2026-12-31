@@ -34,7 +34,15 @@ struct CoachScope: Sendable {
     }
 
     static func resolve(_ question: String, previous: Self?) throws -> [Self] {
-        let text = CoachEnglish.positiveText(question.coachText)
+        let original = question.coachText
+        let text = CoachEnglish.positiveText(original)
+        let excluded = Set(CoachEnglish.fields(original)).subtracting(CoachEnglish.fields(text))
+
+        if text.mentions(#"\b(?:that (?:same )?run|its (?:pace|power|duration|distance|pulse|heart rate))\b"#)
+            && previous?.route.intent != .lastRun && !text.mentions(CoachEnglish.latest)
+        {
+            throw CoachLimit("Which run should I use? You can start with your latest run.")
+        }
 
         if text.mentions(#"\b(?:indoor|outdoor|treadmill|outside|indoors|outdoors|on a track|trail runs?)\b"#)
         {
@@ -42,19 +50,26 @@ struct CoachScope: Sendable {
                 "I can’t filter by environment. Comparisons pool indoor, outdoor and unlabelled runs.")
         }
 
-        if text.mentions(#"\b(?:swim\w*|hiking|yoga|row(?:ing)?|football|strength training|basketball)\b"#) {
+        if text.mentions(
+            #"\b(?:swim\w*|walk(?:ed|ing|s)?(?! (?:and|/|\+) run|/run)|hikes?|hiking|yoga|skiing|rowing|tennis|soccer|elliptical|pilates|skating|dance|row(?:ing)?|football|strength training|basketball)\b"#
+        ) {
             throw CoachLimit("I can show all sports or filter running and cycling. Which would you like?")
         }
 
-        if text.mentions(
-            #"\b(?:tomorrow|last night|recently(?!$)|weekend|ytd|last season|since|ago|earlier this year|this year|last \w+ runs|last \d+ runs|next month|(?:last|this|on) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b|[0-9]/[0-9]|(?:-|\.)\d+ (?:day|week|month)"#
-        )
-            && !text.contains("most recently")
+        if text.replacingPattern(#"most recently"#)
+            .mentions(
+                #"\b(?:tomorrow|last night|recently|day before|earlier today|this morning|last evening|tonight|fortnight|weekend|ytd|last season|since|ago|earlier this year|this year|last \w+ runs|last \d+ runs|next month|(?:last|this|on) (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b|[0-9]/[0-9]|(?:-|\.)\d+ (?:day|week|month)"#
+            )
         {
             throw CoachLimit("Which exact date or historical period should I use?")
         }
 
         if text.mentions(CoachEnglish.plan) {
+
+            guard excluded.isEmpty, text.mentions(#"\b(my|me|mine|personalized|tailored|history)\b"#) else {
+                throw CoachLimit("Do you want a summary of your training history?")
+            }
+
             return [try plan(text)]
         }
 
@@ -65,7 +80,9 @@ struct CoachScope: Sendable {
             )
             .components(separatedBy: "\n")
         var clauses = pieces
-        if clauses.count == 1, text.contains(" and "), CoachEnglish.periods(text).count > 1 {
+        if clauses.count == 1, text.contains(" and "),
+            CoachEnglish.periods(text).count > 1 || text.mentions(#"\d{4}-\d+-\d+ and (?:on )?\d{4}-\d+-\d+"#)
+        {
             clauses = text.components(separatedBy: " and ")
         }
 
@@ -77,7 +94,23 @@ struct CoachScope: Sendable {
                 clause.mentions(CoachEnglish.running)
                 || clause.mentions(#"^(?:analy[sz]e|review|compare|give me|show my|what was my) "#)
             let carry = scopes.isEmpty ? previous : independent ? nil : scopes.last
-            let scope = try parse(clause, previous: carry)
+            var scope = try parse(clause, previous: carry)
+            if !excluded.isEmpty && scope.route.metrics.isEmpty {
+                let defaults: [RouteMetric] =
+                    switch scope.route.intent {
+                    case .lastRun: [.distance, .duration, .pace, .hr]
+                    case .compareRun: [.pace, .hr]
+                    case .runStats, .runTrend: [.pace, .distance]
+                    default: []
+                    }
+                let allowed = defaults.filter { !excluded.contains($0) }
+
+                guard !allowed.isEmpty else { throw CoachLimit() }
+
+                scope = Self(
+                    route: CoachRoute(scope.route.intent, scope.route.period, allowed),
+                    text: scope.text, exact: scope.exact, sport: scope.sport)
+            }
             if let first = scopes.first, scope.route.intent == first.route.intent,
                 scope.route.period == first.route.period, scope.sport == first.sport,
                 scope.exact == first.exact
@@ -140,7 +173,9 @@ struct CoachScope: Sendable {
                 fields.removeAll { $0 == .pace }
                 if !fields.contains(.duration) { fields.append(.duration) }
             }
-            if text.contains("full import") { periods = ["history"] }
+            if text.mentions(#"\b(?:across|over|in) (?:the |my )?(?:full|whole) (?:history|import)\b"#) {
+                periods = ["history"]
+            }
         } else if fields.contains(.combined) {
             intent = .daily
         } else if fields.contains(.cycling) || text.mentions(#"\b(workouts?|activities|sports?|sessions?)\b"#)
@@ -155,9 +190,14 @@ struct CoachScope: Sendable {
             intent = .sleepVsRun
         } else if (latest && run || previous?.route.intent == .lastRun) && comparing {
             intent = .compareRun
+            if !run, fields.isEmpty, let previous {
+                fields = previous.route.metrics.filter { [.hr, .pace, .power].contains($0) }
+            }
         } else if run && latest
             || text.mentions(#"\b(that|same) run\b"#) && previous?.route.intent == .lastRun
         {
+            intent = .lastRun
+        } else if run && !dates.isEmpty && text.mentions(#"\b(?:my|the|that) run (?:on|from)\b"#) {
             intent = .lastRun
         } else if run && text.mentions(CoachEnglish.change) {
             intent = .runTrend
@@ -184,8 +224,8 @@ struct CoachScope: Sendable {
                 || intent == .compareRun && previous.route.intent == .lastRun
                     && previous.route.period != "latest"
         {
-            periods = [previous.route.period]
             dates = previous.exact
+            periods = dates.isEmpty ? [previous.route.period] : []
         }
 
         guard periods.count <= 1, dates.isEmpty || periods.isEmpty else {
@@ -224,6 +264,10 @@ struct CoachScope: Sendable {
             !remainder.mentions(#"\b(?:\d{4}-\d|\d{4}\b(?! (?:days|weeks|months))|"# + names + #")\b"#)
         else {
             throw CoachLimit("Please give exact dates as YYYY-MM-DD.")
+        }
+
+        if matches.count == 2 && !text.mentions(#"\b(?:to|through|until|between)\b|–"#) {
+            throw CoachLimit("Please specify a date range using ‘from’ and ‘to’.")
         }
 
         return try matches.map { match in

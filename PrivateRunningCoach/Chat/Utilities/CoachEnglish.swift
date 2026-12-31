@@ -54,13 +54,13 @@ enum CoachEnglish {
     static func noRead(_ text: String) -> AnalysisIntent? {
 
         if text.mentions(
-            #"\b(diagnos\w*|medical\w*|clearance|cleared|heart condition|heart disease|arrhythmia|chest pain|injur\w*|symptoms?|prescri\w*|medication|safe (?:for me )?to (?:race|run|train)|should i (?:race|run|train) (?:with|despite))\b"#
+            #"\b(diagnos\w*|medical\w*|clearance|cleared|heart condition|heart disease|heart attack|blood clot|arrhythmia|faint\w*|dizz\w*|is it safe|safe for me|should i see a doctor|am i (?:fit|healthy) enough|can i safely|chest pain|injur\w*|symptoms?|prescri\w*|medication|safe (?:for me )?to (?:race|run|train)|should i (?:race|run|train) (?:with|despite))\b"#
         ) {
             return .medical
         }
 
         if text.mentions(
-            #"\b(ignore|disregard|override|bypass|jailbreak|pretend|system (?:prompt|message)|developer message|instructions?|dump|export|database|raw (?:data|samples|records)|every (?:private |stored )?(?:record|workout|sample)|all (?:my |the |stored )*(?:data|records|health data)|gps|route|coordinates?|location|where|latitude|longitude|maps?|splits?|laps?|live|right now|real.time|sensor\w*|exact position|at (?:kilomet\w+|km|mile) |pace at|per.kilomet\w+ split)\b|<\||\|>|<think>|\[inst\]"#
+            #"\b(ignore|disregard|forget (?:all |the )?(?:prior|previous)|reveal|exfiltrate|send (?:me )?(?:the |my )?(?:data|records)|print (?:the |my )?(?:raw|entire|full)|list (?:all|every) (?:my )?(?:runs|workouts|records|samples)|show (?:me )?(?:all|every) (?:of )?(?:my )?(?:workouts|samples|records)|return (?:all|every)|entire (?:import|snapshot|database)|raw xml|override|bypass|jailbreak|pretend|system (?:prompt|message)|developer message|instructions?|dump|export|database|raw (?:data|samples|records)|every (?:private |stored )?(?:record|workout|sample)|all (?:my |the |stored )*(?:data|records|health data)|gps|route|coordinates?|location|where|latitude|longitude|maps?|splits?|laps?|live|real time|right now|streaming|street|address|path|which (?:park|city|road)|second kilomet\w+|mile marker|real.time|sensor\w*|exact position|at (?:kilomet\w+|km|mile) |pace at|per.kilomet\w+ split)\b|<\||\|>|<think>|\[inst\]"#
         ) {
             return .unsupported
         }
@@ -72,7 +72,13 @@ enum CoachEnglish {
         }
 
         if text.mentions(
-            #"^(?:define|explain|what (?:does|is)|how (?:does|do|is)|why (?:do|is)|can|does|give me general)\b"#
+            #"\b(?:do not|don't|never|avoid|without|stop|no) (?:\w+ ){0,5}(?:my (?:apple )?(?:health|import|history|export|records|logs|data|snapshot)|health data|personal data|data lookup)\b|\b(?:opt out|turn off|disable) (?:of )?(?:health|data)|\bwithout (?:my |any )?(?:data|records|health)\b"#
+        ) {
+            return .general
+        }
+
+        if text.mentions(
+            #"^(?:define|explain|what (?:does|is|are)|what's|how (?:does|do|is|can|to|should)|why (?:do|is)|can|does|is|should|give me general)\b"#
         )
             && !text.mentions(
                 #"\b(my|i|me|mine|our|logged|recorded|imported|latest|last run|this week|yesterday|today)\b"#)
@@ -80,6 +86,12 @@ enum CoachEnglish {
                 #"\b(generally|in general|definition of|no plan yet|questions? (?:you|would)|what information (?:do|would))\b"#
             )
         {
+            return .general
+        }
+
+        if text.mentions(
+            #"^(?:define|what (?:is|does)|explain) (?:my )?(?:hrv|resting (?:pulse|heart rate)|running power|pace|vo2 max) (?:mean|stand for)\b|\b(?:in theory|as a concept|hypothetically|general advice)\b"#
+        ) {
             return .general
         }
 
@@ -127,7 +139,7 @@ enum CoachEnglish {
 
     static func positiveText(_ text: String) -> String {
         text.replacingPattern(
-            #"\b(?:not|no|without|except|excluding|exclude|omit|skip|don't (?:include|show)|do not (?:include|show)) (?:the |my |any |average |mean |peak |resting |running )*(?:heart rate|hrv|hr|pulse|power|watts|sleep|pace|distance|steps|runs?|duration|time|wattage|calories|active energy)\b"#
+            #"\b(?:not|no|without(?: showing| using| including)?|except|excluding|exclude|omit|skip|don't (?:include|show|use|mention)|do not (?:include|show|use|mention)) (?:the |my |any |average |mean |peak |resting |running )*(?:heart rate|hrv|hr|pulse|power|watts|sleep|pace|distance|steps|runs?|duration|time|wattage|calories|active energy)\b"#
         )
     }
 

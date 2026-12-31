@@ -73,6 +73,13 @@ extension CoachScope {
             throw CoachLimit("Peak running power is unavailable. The import stores per-run mean power only.")
         }
 
+        if text.mentions(
+            #"\b(?:percentile|variance|standard deviation|most often|frequency|per week|per month|per day|every day|day.by.day|week.by.week|by month)\b"#
+        ) {
+            throw CoachLimit(
+                "That breakdown is unavailable. I can report summary statistics for one or two periods.")
+        }
+
         if intent == .daily && text.mentions(CoachEnglish.change) {
             throw CoachLimit(
                 "Daily trends are unavailable. I can report measured days or a period statistic.")
@@ -87,11 +94,42 @@ extension CoachScope {
 
         if intent == .fiveK
             && (text.mentions(CoachEnglish.change)
-                || text.contains("full import") && text.contains("yesterday"))
+                || text.mentions(CoachEnglish.comparison)
+                    && text.mentions(
+                        #"\b(?:other|past|prior|earlier|previous|last|yesterday|today|latest)\b"#))
         {
             throw CoachLimit(
                 "I can report qualifying whole runs, fastest pace or shortest active time. A 5K trend or a specific run versus earlier times is unavailable."
             )
+        }
+
+        if intent != .daily && text.mentions(#"\b(?:lowest|min|minimum|slowest|shortest|least)\b"#)
+            && intent != .fiveK
+        {
+            throw CoachLimit("Minimum values are unavailable for this workout analysis.")
+        }
+
+        if intent == .runStats && fields.contains(.power) && average {
+            throw CoachLimit(
+                "I can report the median of per-run mean power, but the arithmetic mean across runs is unavailable."
+            )
+        }
+
+        if intent == .lastRun && text.contains("median") {
+            throw CoachLimit("Within-run medians are unavailable for a single workout.")
+        }
+
+        if fields.contains(.duration) && intent != .lastRun && intent != .fiveK
+            && (average || peak || text.contains("median"))
+        {
+            throw CoachLimit("Only total active time is available across workouts.")
+        }
+
+        if intent == .fiveK
+            && (average || text.contains("median") || text.contains("elapsed") || text.contains("slowest"))
+        {
+            throw CoachLimit(
+                "I can report the fastest pace or shortest active time for whole runs near 5 km.")
         }
 
         if fields.contains(.pace)
@@ -102,20 +140,34 @@ extension CoachScope {
                 "That pace statistic is unavailable. Recorded pace uses active time over distance.")
         }
 
+        if intent == .runStats && fields.contains(.hr) && text.mentions(#"\btotal\b"#)
+            && !fields.contains(.distance)
+        {
+            throw CoachLimit(
+                "Total heart rate is unavailable. Ask for the mean or median of per-run averages.")
+        }
+
         if fields.contains(.hr) && peak && intent != .lastRun {
             throw CoachLimit(
                 "I can report peak heart rate for a single latest run, not for this comparison or period.")
         }
 
-        if intent == .runStats && fields.contains(.distance) && (average || text.contains("median")) {
+        if intent == .runStats && fields.contains(.distance) && (average || text.contains("median") || peak) {
             throw CoachLimit(
-                "Average or median running distance is unavailable. I can give a total or the longest run.")
+                "That distance statistic is unavailable. I can give a total or the longest run.")
         }
 
         if text.mentions(
-            #"\b(miles?|mph|elevation|cadence|stride|altitude|gradient|humidity|weather|temperature|blood pressure|oxygen saturation|calorie deficit|zones?|lactate|recovery score|readiness|shoes?|splits?)\b"#
+            #"\b(miles?|mph|elevation|cadence|stride|altitude|gradient|humidity|weather|temperature|blood pressure|oxygen saturation|calorie deficit|zones?|lactate|recovery score|readiness|shoes?|splits?|speed|weight|body mass|blood glucose|heartbeats|stride length|incline|ascent|descent|vertical oscillation|ground contact|pace zones?|route length|temperature|music)\b"#
         ) {
             throw CoachLimit("That measurement or unit is unavailable in the current summaries.")
+        }
+
+        if intent == .daily && fields.count > 1 && (average || peak || text.contains("median"))
+            && text.mentions(
+                #"\b(?:and|,|plus) (?:my )?(?:total|average|mean|maximum|median|min|minimum|sum)\b"#)
+        {
+            throw CoachLimit("Please ask for one daily statistic at a time for this period.")
         }
 
         if intent == .daily && text.mentions(#"\b(total|sum)\b"#)
@@ -164,7 +216,9 @@ extension CoachScope {
         case .activity:
             if mostRecent {
                 selection = .latestActivity
-                if fields.isEmpty { metrics = [.active, .distance] }
+                if fields.isEmpty && !text.contains("sport") || fields == [.cycling] {
+                    metrics = [.active, .distance]
+                }
             } else if metrics.isEmpty {
                 selection = .count
                 if !fields.contains(.count) {

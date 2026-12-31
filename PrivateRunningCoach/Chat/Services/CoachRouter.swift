@@ -56,7 +56,12 @@ struct CoachRouter: Sendable {
 
         if let stop = CoachEnglish.noRead(text) { return .boundary(stop) }
 
-        let prior = CoachScope.follows(text) ? previous : nil
+        let follows = CoachScope.follows(text)
+        let explicitSubject = text.mentions(CoachEnglish.running) || !CoachEnglish.fields(text).isEmpty
+        let selfContained =
+            explicitSubject && (text.mentions(CoachEnglish.latest) || !CoachEnglish.periods(text).isEmpty)
+            && !text.mentions(#"\b(?:that|same|it|its)\b"#)
+        let prior = follows && !selfContained ? previous : nil
 
         if prior == nil,
             text.mentions(
@@ -158,6 +163,12 @@ struct CoachRouter: Sendable {
         case .plan:
             return text.mentions(#"^(?:please )?(?:create|build|design|make|plan|put together|use)\b.*$"#)
         case .lastRun:
+            if text.mentions(
+                #"^(?:give me|tell me|show|report) (?:my )?(?:heart rate|hr|pace|power|watts|distance|duration)(?: and (?:heart rate|hr|pace|power|watts|distance|duration))? (?:for|on|during) (?:the |my )?(?:run|jog) i (?:did|recorded|logged) most recently$"#
+            ) {
+                return true
+            }
+
             return text.mentions(
                 #"^(?:only |just |please )?(?:show|tell me|give me|how much|what (?:was|were)|analy[sz]e|review)\b.*\b(?:last|latest|most recent)\b.*(?:run|jog|running|runs|rate|pulse|pace).*$"#
             )
