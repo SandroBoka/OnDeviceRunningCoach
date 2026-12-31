@@ -6,10 +6,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E5C7D3FEE31B44B782A73E53 /* CoachInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */; };
 		45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */;
 		};
+		44664B83333242019EA38605 /* CoachRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 365A6E4B47B74EFC8C65B6E5 /* CoachRoute.swift */; };
 		DFC031A25DD14E73A9F04A90 /* ChatMode.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 614A4FFB550BE29B337360BB /* ChatMode.swift */;
@@ -70,6 +72,7 @@
 			isa = PBXBuildFile;
 			fileRef = 1072E73CE638520AA13BDA16 /* WelcomeView.swift */;
 		};
+		FBCD5C565BFA441F8F0A18D7 /* CoachGrammarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EDB42D236704CA9936FB716 /* CoachGrammarTests.swift */; };
 		55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = AF375F978971D898023F45FE /* ChatTests.swift */;
@@ -186,6 +189,11 @@
 		B52E37FA50C45498BDC4ADD2 /* ModelLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D92A7E33355FE893F09B27 /* ModelLifecycle.swift */; };
 		CACB0A2AC0035ADA9A4DFD92 /* ComposerButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75927E02A3E35F928F0D9BE1 /* ComposerButtonStyle.swift */; };
 		6F182AF8623C5DF99E8B447C /* ErrorBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60AA7C402CA85D3BBB472E83 /* ErrorBanner.swift */; };
+		BE192583ED69432DB72742E8 /* cases.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F024A055124F08B44BBEAD /* cases.json */; };
+		F79AC406B6424AEE9E49CD1B /* router-prefix.txt in Resources */ = {isa = PBXBuildFile; fileRef = F94ECEF08ADD41EB981F0259 /* router-prefix.txt */; };
+		1E16DA2B650A486A89CD5291 /* routes.gbnf in Resources */ = {isa = PBXBuildFile; fileRef = 1C7782C88D68459AAC8F44D6 /* routes.gbnf */; };
+		5DE77367C8B84EC89769BAD6 /* rule_patterns.json in Resources */ = {isa = PBXBuildFile; fileRef = DFE160222ED246FBA7BED165 /* rule_patterns.json */; };
+		188F46598457447CAF10925A /* mac-replay.json in Resources */ = {isa = PBXBuildFile; fileRef = 1301FAF3443048A5AFA2085D /* mac-replay.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -238,12 +246,14 @@
 			path = "PrivacyInfo.xcprivacy";
 			sourceTree = "<group>";
 		};
+		2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachInference.swift; sourceTree = "<group>"; };
 		B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "ChatPromptBuilder.swift";
 			sourceTree = "<group>";
 		};
+		365A6E4B47B74EFC8C65B6E5 /* CoachRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachRoute.swift; sourceTree = "<group>"; };
 		614A4FFB550BE29B337360BB /* ChatMode.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -334,6 +344,7 @@
 			path = "WelcomeView.swift";
 			sourceTree = "<group>";
 		};
+		5EDB42D236704CA9936FB716 /* CoachGrammarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachGrammarTests.swift; sourceTree = "<group>"; };
 		AF375F978971D898023F45FE /* ChatTests.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -448,6 +459,11 @@
 		99D92A7E33355FE893F09B27 /* ModelLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLifecycle.swift; sourceTree = "<group>"; };
 		75927E02A3E35F928F0D9BE1 /* ComposerButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerButtonStyle.swift; sourceTree = "<group>"; };
 		60AA7C402CA85D3BBB472E83 /* ErrorBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorBanner.swift; sourceTree = "<group>"; };
+		E5F024A055124F08B44BBEAD /* cases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "cases.json"; sourceTree = "<group>"; };
+		F94ECEF08ADD41EB981F0259 /* router-prefix.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "router-prefix.txt"; sourceTree = "<group>"; };
+		1C7782C88D68459AAC8F44D6 /* routes.gbnf */ = {isa = PBXFileReference; lastKnownFileType = text; path = "routes.gbnf"; sourceTree = "<group>"; };
+		DFE160222ED246FBA7BED165 /* rule_patterns.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "rule_patterns.json"; sourceTree = "<group>"; };
+		1301FAF3443048A5AFA2085D /* mac-replay.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "mac-replay.json"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -474,6 +490,7 @@
 		F3798F81C7B6FECAD2CBFEC7 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				365A6E4B47B74EFC8C65B6E5 /* CoachRoute.swift */,
 				614A4FFB550BE29B337360BB /* ChatMode.swift */,
 				E19FFE20830C5D04A3242130 /* ChatRequest.swift */,
 				C0E84B640538521C85BF5E80 /* CoachError.swift */,
@@ -513,6 +530,7 @@
 			isa = PBXGroup;
 			children = (
 				BE561E9CDA308E941F15C8F2 /* Inference */,
+				2F8706C2C23C4C9F988A2B88 /* CoachInference.swift */,
 				B0DBE5ED627CCAD9D31244E2 /* ChatPromptBuilder.swift */,
 				34AC19DCD4B15CB28A6EACD9 /* SessionFactsProvider.swift */,
 			);
@@ -565,6 +583,7 @@
 			children = (
 				F3798F81C7B6FECAD2CBFEC7 /* Models */,
 				81CB27440F95569F871EB1C8 /* Persistence */,
+				EC8CDF2FDE1C4DFD9B2B90E9 /* Resources */,
 				6580BC5E17FE541683980A38 /* Services */,
 				E6CE5DBB3E42533296CE6388 /* Utilities */,
 				D19C93944C815872BF46ADC5 /* ViewModels */,
@@ -589,6 +608,7 @@
 		DE9760340AD1552995371353 /* Chat */ = {
 			isa = PBXGroup;
 			children = (
+				5EDB42D236704CA9936FB716 /* CoachGrammarTests.swift */,
 				AF375F978971D898023F45FE /* ChatTests.swift */,
 				6665ADA6F43FCE7B02FDCBA7 /* ModelStoreTests.swift */,
 				C3FF61D8E3AF33584911209E /* PromptTests.swift */,
@@ -614,6 +634,7 @@
 		827B3EC2D92E551DAB3CE3A9 /* Fixtures */ = {
 			isa = PBXGroup;
 			children = (
+				1301FAF3443048A5AFA2085D /* mac-replay.json */,
 				687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */,
 				687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */,
 				687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */,
@@ -783,6 +804,17 @@
 			path = Health;
 			sourceTree = "<group>";
 		};
+		EC8CDF2FDE1C4DFD9B2B90E9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E5F024A055124F08B44BBEAD /* cases.json */,
+				F94ECEF08ADD41EB981F0259 /* router-prefix.txt */,
+				1C7782C88D68459AAC8F44D6 /* routes.gbnf */,
+				DFE160222ED246FBA7BED165 /* rule_patterns.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -851,6 +883,10 @@
 			files = (
 				B1202C7A8238826DC782F5A0 /* Assets.xcassets in Resources */,
 				50D87AB24DE54BCB84D016CD /* ZIPFoundation-LICENSE.txt in Resources */,
+				BE192583ED69432DB72742E8 /* cases.json in Resources */,
+				F79AC406B6424AEE9E49CD1B /* router-prefix.txt in Resources */,
+				1E16DA2B650A486A89CD5291 /* routes.gbnf in Resources */,
+				5DE77367C8B84EC89769BAD6 /* rule_patterns.json in Resources */,
 				07CF70BFE685817771C4CB29 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -860,6 +896,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				247BBEE2A83841A99DF16F90 /* SyntheticHealth.zip in Resources */,
+				188F46598457447CAF10925A /* mac-replay.json in Resources */,
 				247BBEE2A83841A99DF16F92 /* SyntheticBlocks.zip in Resources */,
 				247BBEE2A83841A99DF16F91 /* SyntheticHealth.xml in Resources */,
 			);
@@ -940,7 +977,9 @@
 				B52E37FA50C45498BDC4ADD2 /* ModelLifecycle.swift in Sources */,
 				CACB0A2AC0035ADA9A4DFD92 /* ComposerButtonStyle.swift in Sources */,
 				6F182AF8623C5DF99E8B447C /* ErrorBanner.swift in Sources */,
+				E5C7D3FEE31B44B782A73E53 /* CoachInference.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
+				44664B83333242019EA38605 /* CoachRoute.swift in Sources */,
 				DFC031A25DD14E73A9F04A90 /* ChatMode.swift in Sources */,
 				0D99410695B71EABAB221FDD /* ChatViewModel.swift in Sources */,
 				1E10B91260E8F43B80888C02 /* InferenceEngine.swift in Sources */,
@@ -970,6 +1009,7 @@
 				C761F62E09CF4BB99567E5BE /* AnalysisPlaygroundTests.swift in Sources */,
 				964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */,
 				1B742BE2D3C15F18960A2527 /* HealthHistoryViewModelTests.swift in Sources */,
+				FBCD5C565BFA441F8F0A18D7 /* CoachGrammarTests.swift in Sources */,
 				55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */,
 				8BC81FD8AF04916A5AC0D18E /* ModelStoreTests.swift in Sources */,
 				14383F772EF39B91F60366E3 /* PromptTests.swift in Sources */,
@@ -1055,6 +1095,7 @@
 		6589CF1920109710BF57770C /* PrivateRunningCoach Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) cases.json";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				INFOPLIST_KEY_CFBundleDisplayName = "PrivateRunningCoach";

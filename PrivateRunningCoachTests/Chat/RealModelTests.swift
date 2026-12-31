@@ -37,6 +37,24 @@ final class RealModelTests: XCTestCase {
         XCTAssertTrue(String(decoding: decoded, as: UTF8.self) == unsafe)
     }
 
+    func testRealGrammarThenUnconstrainedChat() async throws {
+        let file = try await Self.seededFile()
+        let engine = LlamaEngine()
+        _ = try await engine.load(file, window: 2048)
+        var settings = GenerationSettings()
+        settings.maximum = 128
+        let classifier = try CoachResources.classifier(
+            "How far did I jog last time?", previous: nil, settings: settings)
+        let proposal = try await engine.buffered(classifier)
+        XCTAssertEqual(proposal.finish, .end)
+        XCTAssertNoThrow(try CoachRoute.decode(proposal.text))
+        let chat = try await engine.buffered(
+            ChatRequest(
+                mode: .normal, question: "What is 2 + 2? Answer with the digit alone.", settings: settings))
+        XCTAssertEqual(chat.text.trimmingCharacters(in: .whitespacesAndNewlines), "4")
+        await engine.unload()
+    }
+
     @MainActor func testRealOfflineConversationAndIsolation() async throws {
         let file = try await Self.seededFile()
         let suite = UUID().uuidString

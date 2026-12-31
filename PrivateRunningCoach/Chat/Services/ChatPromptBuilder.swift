@@ -21,9 +21,13 @@ struct ChatPromptBuilder {
 
         let system = try request.system.isEmpty ? [] : message("system", request.system)
         let question = try Self.currentUserMessage(request)
-        let tail = try message("user", question) + tokenize(Self.prefix, true)
-        let required = system.count + tail.count
+        let assistant = try tokenize(Self.prefix, true)
+        var tail = try message("user", question) + assistant
         let reserved = request.settings.maximum + Self.endReserve
+        if system.count + tail.count + reserved > context, let compact = request.compactQuestion {
+            tail = try message("user", compact) + assistant
+        }
+        let required = system.count + tail.count
 
         guard required + reserved <= context else {
             throw CoachError(

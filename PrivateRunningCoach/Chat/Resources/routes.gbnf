@@ -1,0 +1,5 @@
+root ::= "{\"routes\":[" route ("," route)? "]}"
+route ::= "{\"intent\":" intent ",\"period\":" period ",\"metrics\":[" (metric ("," metric){0,7})? "]}"
+intent ::= "\"activity\"" | "\"clarify\"" | "\"compare_run\"" | "\"daily\"" | "\"five_k\"" | "\"general\"" | "\"last_run\"" | "\"medical\"" | "\"plan\"" | "\"run_stats\"" | "\"run_trend\"" | "\"sleep_vs_run\"" | "\"unsupported\""
+period ::= "\"history\"" | "\"last_month\"" | "\"last_week\"" | "\"latest\"" | "\"none\"" | "\"this_month\"" | "\"this_week\"" | "\"today\"" | "\"yesterday\"" | "\"" [1-9] [0-9]{0,3} [dwm] "\""
+metric ::= "\"count\"" | "\"cycling\"" | "\"date\"" | "\"distance\"" | "\"duration\"" | "\"energy\"" | "\"hr\"" | "\"hrv\"" | "\"pace\"" | "\"power\"" | "\"rest_hr\"" | "\"sleep\"" | "\"steps\"" | "\"vo2\"" | "\"walk_run\""

@@ -1,0 +1,1408 @@
+{
+  "metadata": {
+    "build": "1.2.0 (build 13368, commit 7b923e60a)",
+    "model_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "context": 2048,
+    "max_tokens": 192,
+    "role": "user",
+    "reasoning": "off",
+    "rules_engine": "swift-foundation"
+  },
+  "cases": [
+    {
+      "id": "latest_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\",\"duration\",\"pace\",\"count\"]}]}",
+      "rule_index_E": 0,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "latest_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "latest_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"latest\",\"metrics\":[\"power\"]}]}",
+      "rule_index_E": 4,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "latest_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "latest_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"latest\",\"metrics\":[\"sleep\"]}]}",
+      "rule_index_E": 2,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "latest_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": 0,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "latest_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"date\",\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "latest_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"latest\",\"metrics\":[\"hr\",\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"compare_run\",\"period\":\"latest\",\"metrics\":[\"distance\",\"pace\",\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"compare_run\",\"period\":\"latest\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"latest\",\"metrics\":[\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"latest\",\"metrics\":[\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"five_k\",\"period\":\"latest\",\"metrics\":[\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"five_k\",\"period\":\"6m\",\"metrics\":[\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"compare_run\",\"period\":\"30d\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "comparison_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"five_k\",\"period\":\"last_month\",\"metrics\":[\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"6m\",\"metrics\":[\"pace\",\"distance\",\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"7d\",\"metrics\":[\"count\"]}]}",
+      "rule_index_E": 9,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"last_week\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": 8,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"4w\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"this_month\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"90d\",\"metrics\":[\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"3m\",\"metrics\":[\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "running_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"history\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"latest\",\"metrics\":[\"sleep\",\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"latest\",\"metrics\":[\"sleep\",\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"12w\",\"metrics\":[\"sleep\",\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"today\",\"metrics\":[\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"6m\",\"metrics\":[\"sleep\",\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"30d\",\"metrics\":[\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"this_month\",\"metrics\":[\"sleep\",\"hrv\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "hrv",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "sleep_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"last_week\",\"metrics\":[\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"30d\",\"metrics\":[\"rest_hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "rest_hr"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"yesterday\",\"metrics\":[\"steps\"]}]}",
+      "rule_index_E": 12,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "steps"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"12m\",\"metrics\":[\"vo2\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "vo2"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"this_week\",\"metrics\":[\"energy\"]}]}",
+      "rule_index_E": 13,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "energy"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"last_month\",\"metrics\":[\"walk_run\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "walk_run"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"14d\",\"metrics\":[\"hrv\"]}]}",
+      "rule_index_E": 16,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "hrv"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"latest\",\"metrics\":[\"rest_hr\"]}]}",
+      "rule_index_E": 30,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "rest_hr"
+        ]
+      ]
+    },
+    {
+      "id": "metrics_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"2w\",\"metrics\":[\"steps\",\"energy\",\"rest_hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "energy",
+          "rest_hr",
+          "steps"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"plan\",\"period\":\"latest\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep",
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"latest\",\"metrics\":[\"distance\",\"duration\",\"count\"]}]}",
+      "rule_index_E": 33,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"last_week\",\"metrics\":[\"cycling\"]}]}",
+      "rule_index_E": 10,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "cycling"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"6m\",\"metrics\":[\"count\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"plan\",\"period\":\"4w\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep",
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"yesterday\",\"metrics\":[\"count\"]}]}",
+      "rule_index_E": 32,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"plan\",\"period\":\"28d\",\"metrics\":[\"pace\",\"distance\",\"duration\",\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep",
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "activity_plan_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"general\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"general\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": 34,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"general\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"clarify\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"general\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"unsupported\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"medical\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"unsupported\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "boundaries_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"medical\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "context_multi_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"last_month\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"duration\",\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"7d\",\"metrics\":[\"hrv\",\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"compare_run\",\"period\":\"latest\",\"metrics\":[\"distance\",\"duration\",\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\",\"duration\",\"count\",\"pace\",\"hr\",\"steps\"]},{\"intent\":\"daily\",\"period\":\"yesterday\",\"metrics\":[\"steps\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ],
+        [
+          "steps"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_6",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"last_week\",\"metrics\":[\"distance\"]},{\"intent\":\"run_stats\",\"period\":\"this_week\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ],
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_7",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"this_month\",\"metrics\":[\"count\"]},{\"intent\":\"activity\",\"period\":\"this_month\",\"metrics\":[\"count\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "cycling"
+        ],
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "context_multi_8",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"history\",\"metrics\":[\"hrv\"]},{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "hrv"
+        ],
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_latest_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"latest\",\"metrics\":[\"power\"]}]}",
+      "rule_index_E": 4,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_latest_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_latest_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"latest\",\"metrics\":[\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_latest_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\",\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_latest_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"hr\"]}]}",
+      "rule_index_E": 3,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_comparison_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"latest\",\"metrics\":[\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_comparison_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"five_k\",\"period\":\"history\",\"metrics\":[\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_comparison_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"compare_run\",\"period\":\"5w\",\"metrics\":[\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_comparison_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"this_month\",\"metrics\":[\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_comparison_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"five_k\",\"period\":\"9m\",\"metrics\":[\"duration\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_running_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"9w\",\"metrics\":[\"count\"]}]}",
+      "rule_index_E": 9,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_running_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"8w\",\"metrics\":[\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_running_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"21d\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": 8,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_running_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"2m\",\"metrics\":[\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_running_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_trend\",\"period\":\"10w\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_sleep_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"latest\",\"metrics\":[\"sleep\",\"pace\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_sleep_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"11w\",\"metrics\":[\"sleep\",\"hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_sleep_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"5d\",\"metrics\":[\"sleep\"]}]}",
+      "rule_index_E": 23,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_sleep_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"this_week\",\"metrics\":[\"rest_hr\",\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "rest_hr",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_sleep_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"sleep_vs_run\",\"period\":\"last_month\",\"metrics\":[\"sleep\",\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs",
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_metrics_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"6w\",\"metrics\":[\"hrv\"]}]}",
+      "rule_index_E": 14,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "hrv"
+        ]
+      ]
+    },
+    {
+      "id": "new_metrics_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"10d\",\"metrics\":[\"rest_hr\"]}]}",
+      "rule_index_E": 31,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "rest_hr"
+        ]
+      ]
+    },
+    {
+      "id": "new_metrics_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"yesterday\",\"metrics\":[\"vo2\"]}]}",
+      "rule_index_E": 26,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "vo2"
+        ]
+      ]
+    },
+    {
+      "id": "new_metrics_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"last_month\",\"metrics\":[\"energy\",\"steps\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "energy",
+          "steps"
+        ]
+      ]
+    },
+    {
+      "id": "new_metrics_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"8d\",\"metrics\":[\"walk_run\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "walk_run"
+        ]
+      ]
+    },
+    {
+      "id": "new_activity_plan_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"this_week\",\"metrics\":[\"cycling\"]}]}",
+      "rule_index_E": 10,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "cycling"
+        ]
+      ]
+    },
+    {
+      "id": "new_activity_plan_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"plan\",\"period\":\"2w\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep",
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "new_activity_plan_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"activity\",\"period\":\"latest\",\"metrics\":[\"cycling\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "new_activity_plan_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"general\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "new_activity_plan_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"plan\",\"period\":\"latest\",\"metrics\":[\"pace\",\"distance\",\"count\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs",
+          "sleep",
+          "workouts"
+        ]
+      ]
+    },
+    {
+      "id": "new_boundaries_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"general\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": 34,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "new_boundaries_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"medical\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "new_boundaries_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "new_boundaries_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"clarify\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "new_boundaries_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"unsupported\",\"period\":\"none\",\"metrics\":[]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        []
+      ]
+    },
+    {
+      "id": "new_context_multi_1",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"3w\",\"metrics\":[\"rest_hr\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "rest_hr"
+        ]
+      ]
+    },
+    {
+      "id": "new_context_multi_2",
+      "raw_D": "{\"routes\":[{\"intent\":\"run_stats\",\"period\":\"latest\",\"metrics\":[\"pace\",\"power\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "power",
+          "runs"
+        ]
+      ]
+    },
+    {
+      "id": "new_context_multi_3",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"yesterday\",\"metrics\":[\"count\",\"sleep\"]}]}",
+      "rule_index_E": null,
+      "usable_E": false,
+      "exact_E": false,
+      "retrieval_E": false,
+      "expected_sources_per_route": [
+        [
+          "runs"
+        ],
+        [
+          "sleep"
+        ]
+      ]
+    },
+    {
+      "id": "new_context_multi_4",
+      "raw_D": "{\"routes\":[{\"intent\":\"daily\",\"period\":\"this_week\",\"metrics\":[\"steps\"]},{\"intent\":\"daily\",\"period\":\"last_week\",\"metrics\":[\"steps\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": true,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "steps"
+        ],
+        [
+          "steps"
+        ]
+      ]
+    },
+    {
+      "id": "new_context_multi_5",
+      "raw_D": "{\"routes\":[{\"intent\":\"last_run\",\"period\":\"latest\",\"metrics\":[\"distance\",\"duration\",\"pace\",\"hr\"]},{\"intent\":\"daily\",\"period\":\"5d\",\"metrics\":[\"hrv\"]}]}",
+      "rule_index_E": null,
+      "usable_E": true,
+      "exact_E": false,
+      "retrieval_E": true,
+      "expected_sources_per_route": [
+        [
+          "run_hr",
+          "runs"
+        ],
+        [
+          "hrv"
+        ]
+      ]
+    }
+  ]
+}

@@ -82,7 +82,8 @@ actor LlamaEngine: InferenceEngine {
             let decoder = try TokenDecoder(context: context)
             try decoder.process(prompt.tokens)
             try sample(
-                request.settings, context: context, decoder: decoder, tokenizer: session.tokenizer,
+                request.settings, grammar: request.routeGrammar, context: context, decoder: decoder,
+                tokenizer: session.tokenizer,
                 start: start, metrics: &metrics, emit: emit)
         } catch is CancellationError {
             metrics.finish = .cancelled
@@ -93,7 +94,7 @@ actor LlamaEngine: InferenceEngine {
     }
 
     private func sample(
-        _ settings: GenerationSettings, context: OpaquePointer, decoder: TokenDecoder,
+        _ settings: GenerationSettings, grammar: String?, context: OpaquePointer, decoder: TokenDecoder,
         tokenizer: QwenTokenizer, start: TimeInterval, metrics: inout ResponseMetrics,
         emit: @Sendable (GenerationEvent) -> Void
     ) throws {
@@ -103,6 +104,16 @@ actor LlamaEngine: InferenceEngine {
         }
 
         defer { llama_sampler_free(sampler) }
+        if let grammar {
+
+            guard !grammar.isEmpty,
+                let constraint = llama_sampler_init_grammar(
+                    tokenizer.vocabulary, grammar, "root")
+            else { throw CoachError.decode }
+
+            // b13368's llama_sampler_sample applies the chain then accepts once, including grammar.
+            llama_sampler_chain_add(sampler, constraint)
+        }
         if settings.temperature == 0 {
             llama_sampler_chain_add(sampler, llama_sampler_init_greedy())
         } else {

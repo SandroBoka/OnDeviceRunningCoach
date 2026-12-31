@@ -9,7 +9,8 @@ enum AnalysisIntent: String, Sendable, Codable, CaseIterable {
     case daily, activity
     case fiveK = "five_k"
     case plan
-    case general, clarification, medical, unsupported
+    case general, medical, unsupported
+    case clarification = "clarify"
 
     static let supported: [Self] = [
         .lastRun, .compareRun, .runStats, .runTrend, .sleepVsRun, .daily, .activity, .fiveK, .plan,
