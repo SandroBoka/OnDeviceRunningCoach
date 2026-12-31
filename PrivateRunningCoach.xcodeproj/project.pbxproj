@@ -122,9 +122,11 @@
 		ED1AEB85F2FF5E92BA6B50E4 /* StoredHealthReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B96E369AB0549A95BE3D16 /* StoredHealthReport.swift */; };
 		A24EB0DB91FD5D1F931E0724 /* StoredHealthWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8D6F38FD5B5A72904F954C /* StoredHealthWorkout.swift */; };
 		7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09EBDD701906ACC9D684D63 /* HealthRepository.swift */; };
+		2638A55DA7F65F98BF010ABD /* HealthRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */; };
 		E91F31E859B054F9A48F3EBE /* HealthSummaryReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */; };
 		2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */; };
 		BBB3FB71432C6B3B7B646F8B /* HealthArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522D1AF081000DFD9E9CD913 /* HealthArchive.swift */; };
+		DDCC99B150FD5EC19111DCFC /* HealthImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91D748FD0375F0EAFC44BE9 /* HealthImportService.swift */; };
 		0A47C2CAB57D55BDAC4AC5F3 /* HealthProgressReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7821E406A05154A284C44439 /* HealthProgressReporter.swift */; };
 		365CAB04F866BC5A62C868BD /* HealthXMLParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40162EB6590ECB6106883B14 /* HealthXMLParser.swift */; };
 		72119F13BBBB52B4A6712527 /* ParsedHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E8ECC3A3F9587380566DC7 /* ParsedHealth.swift */; };
@@ -134,6 +136,7 @@
 		1F33CC1374089AE82DB26335 /* HealthTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6663BE105DCAF8617B05791 /* HealthTime.swift */; };
 		59B06E0FB14170A4E4DEC15B /* HealthUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DB8A8FF6B3FAC89248AEB1 /* HealthUnit.swift */; };
 		6E46B5BA761082D16E594FB6 /* HealthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */; };
+		1D05A5E65BD6582B83EB572A /* ModelLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D1E4B40B075297921B96C7 /* ModelLifecycle.swift */; };
 		6919698BC01349234268741B /* HealthDataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1361296E6F244A602C3732C5 /* HealthDataView.swift */; };
 		262809A251AE80AB9CCBB526 /* HealthHistoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */; };
 		F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B212A1A078F08BA412E5D /* HealthImportTests.swift */; };
@@ -339,9 +342,11 @@
 		B5B96E369AB0549A95BE3D16 /* StoredHealthReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthReport.swift; sourceTree = "<group>"; };
 		1C8D6F38FD5B5A72904F954C /* StoredHealthWorkout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthWorkout.swift; sourceTree = "<group>"; };
 		A09EBDD701906ACC9D684D63 /* HealthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepository.swift; sourceTree = "<group>"; };
+		79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepositoryProtocol.swift; sourceTree = "<group>"; };
 		C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSummaryReading.swift; sourceTree = "<group>"; };
 		2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAggregation.swift; sourceTree = "<group>"; };
 		522D1AF081000DFD9E9CD913 /* HealthArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthArchive.swift; sourceTree = "<group>"; };
+		C91D748FD0375F0EAFC44BE9 /* HealthImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportService.swift; sourceTree = "<group>"; };
 		7821E406A05154A284C44439 /* HealthProgressReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthProgressReporter.swift; sourceTree = "<group>"; };
 		40162EB6590ECB6106883B14 /* HealthXMLParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthXMLParser.swift; sourceTree = "<group>"; };
 		95E8ECC3A3F9587380566DC7 /* ParsedHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParsedHealth.swift; sourceTree = "<group>"; };
@@ -351,6 +356,7 @@
 		A6663BE105DCAF8617B05791 /* HealthTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthTime.swift; sourceTree = "<group>"; };
 		E8DB8A8FF6B3FAC89248AEB1 /* HealthUnit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthUnit.swift; sourceTree = "<group>"; };
 		4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthViewModel.swift; sourceTree = "<group>"; };
+		88D1E4B40B075297921B96C7 /* ModelLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLifecycle.swift; sourceTree = "<group>"; };
 		1361296E6F244A602C3732C5 /* HealthDataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataView.swift; sourceTree = "<group>"; };
 		858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistoryViews.swift; sourceTree = "<group>"; };
 		D07B212A1A078F08BA412E5D /* HealthImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportTests.swift; sourceTree = "<group>"; };
@@ -516,6 +522,7 @@
 			isa = PBXGroup;
 			children = (
 				A09EBDD701906ACC9D684D63 /* HealthRepository.swift */,
+				79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */,
 				C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */,
 			);
 			path = Repositories;
@@ -526,6 +533,7 @@
 			children = (
 				2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */,
 				522D1AF081000DFD9E9CD913 /* HealthArchive.swift */,
+				C91D748FD0375F0EAFC44BE9 /* HealthImportService.swift */,
 				7821E406A05154A284C44439 /* HealthProgressReporter.swift */,
 				40162EB6590ECB6106883B14 /* HealthXMLParser.swift */,
 				95E8ECC3A3F9587380566DC7 /* ParsedHealth.swift */,
@@ -549,6 +557,7 @@
 			isa = PBXGroup;
 			children = (
 				4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */,
+				88D1E4B40B075297921B96C7 /* ModelLifecycle.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -679,9 +688,11 @@
 				ED1AEB85F2FF5E92BA6B50E4 /* StoredHealthReport.swift in Sources */,
 				A24EB0DB91FD5D1F931E0724 /* StoredHealthWorkout.swift in Sources */,
 				7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */,
+				2638A55DA7F65F98BF010ABD /* HealthRepositoryProtocol.swift in Sources */,
 				E91F31E859B054F9A48F3EBE /* HealthSummaryReading.swift in Sources */,
 				2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */,
 				BBB3FB71432C6B3B7B646F8B /* HealthArchive.swift in Sources */,
+				DDCC99B150FD5EC19111DCFC /* HealthImportService.swift in Sources */,
 				0A47C2CAB57D55BDAC4AC5F3 /* HealthProgressReporter.swift in Sources */,
 				365CAB04F866BC5A62C868BD /* HealthXMLParser.swift in Sources */,
 				72119F13BBBB52B4A6712527 /* ParsedHealth.swift in Sources */,
@@ -691,6 +702,7 @@
 				1F33CC1374089AE82DB26335 /* HealthTime.swift in Sources */,
 				59B06E0FB14170A4E4DEC15B /* HealthUnit.swift in Sources */,
 				6E46B5BA761082D16E594FB6 /* HealthViewModel.swift in Sources */,
+				1D05A5E65BD6582B83EB572A /* ModelLifecycle.swift in Sources */,
 				6919698BC01349234268741B /* HealthDataView.swift in Sources */,
 				262809A251AE80AB9CCBB526 /* HealthHistoryViews.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,

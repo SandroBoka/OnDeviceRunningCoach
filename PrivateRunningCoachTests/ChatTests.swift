@@ -121,7 +121,7 @@ final class ChatTests: XCTestCase {
         let chat = try await makeChat(engine)
         let folder = URL.temporaryDirectory.appending(component: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let health = HealthViewModel(repository: HealthRepository(root: folder), chat: chat)
+        let health = HealthViewModel(repository: HealthRepository(root: folder), model: chat)
         let file = try XCTUnwrap(
             Bundle(for: ChatTests.self).url(forResource: "SyntheticHealth", withExtension: "zip"))
         chat.systemPrompt = "Custom"

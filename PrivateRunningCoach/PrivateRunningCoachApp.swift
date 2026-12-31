@@ -10,7 +10,7 @@ struct PrivateRunningCoachApp: App {
     init() {
         let chat = ChatViewModel()
         _chat = State(initialValue: chat)
-        _health = State(initialValue: HealthViewModel(chat: chat))
+        _health = State(initialValue: HealthViewModel(repository: HealthRepository(), model: chat))
     }
 
     var body: some Scene {
@@ -36,4 +36,15 @@ struct PrivateRunningCoachApp: App {
         }
     }
 
+}
+
+// The app connects the two features through model availability alone.
+extension ChatViewModel: ModelLifecycle {
+    var isLoaded: Bool { loaded != nil }
+
+    func unloadIfNeeded() async {
+        guard isLoaded else { return }
+        unload()
+        await operation?.value
+    }
 }

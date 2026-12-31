@@ -3,7 +3,7 @@ import SwiftData
 
 /// One protected SwiftData store per snapshot. Only an atomic pointer file
 /// selects a completed store. No ModelContext or @Model instance crosses actors.
-actor HealthRepository: HealthSummaryReading {
+actor HealthRepository: HealthRepositoryProtocol {
 
     static let pageSize = 50
     private let root: URL
@@ -116,7 +116,7 @@ actor HealthRepository: HealthSummaryReading {
     }
 
     func replace(
-        from source: URL, period: HealthPeriod,
+        using source: any HealthSnapshotSource,
         progress: @escaping @Sendable (HealthProgress) -> Void = { _ in }
     ) throws -> HealthReport {
         let reporter = HealthProgressReporter(progress)
@@ -129,7 +129,7 @@ actor HealthRepository: HealthSummaryReading {
             try clean(except: selectedFolder())
             try HealthFiles.checkSpace(root)
             try HealthFiles.prepare(folder)
-            let snapshot = try buildSnapshot(source, in: folder, period: period, progress: reporter)
+            let snapshot = try source.buildSnapshot(in: folder, progress: reporter)
             try HealthFiles.checkSpace(folder)
             let store = try container(in: folder)
             try save(snapshot, in: store, progress: reporter)
@@ -152,32 +152,6 @@ actor HealthRepository: HealthSummaryReading {
             if error is CancellationError || Task.isCancelled { throw CancellationError() }
             throw HealthFailure.classify(error, fallback: .storage)
         }
-    }
-
-    private func buildSnapshot(
-        _ source: URL, in folder: URL, period: HealthPeriod,
-        progress: HealthProgressReporter
-    ) throws -> HealthSnapshot {
-        let scratch = folder.appending(path: "staging", directoryHint: .isDirectory)
-        try HealthFiles.prepare(scratch)
-        let xml: URL
-        do {
-            xml = try HealthArchive(progress: progress).stage(source, in: scratch)
-        } catch {
-            if error is CancellationError { throw error }
-            throw HealthFailure.classify(error, fallback: .unavailable)
-        }
-        let result = try autoreleasepool {
-            let samples = try SampleStore(at: scratch.appending(component: "observations.sqlite"))
-            let parser = HealthXMLParser(
-                samples: samples, period: period, directory: scratch, progress: progress)
-            let parsed = try parser.parse(xml)
-            try files.removeItem(at: xml)
-            return try HealthAggregation.summarize(parsed, samples: samples, progress: progress)
-        }
-        // Never publish a folder containing a temporary XML or sample database.
-        try files.removeItem(at: scratch)
-        return result
     }
 
     private func save(_ snapshot: HealthSnapshot, in store: ModelContainer, progress: HealthProgressReporter)

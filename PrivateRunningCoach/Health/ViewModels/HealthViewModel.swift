@@ -7,8 +7,8 @@ final class HealthViewModel {
     enum Confirmation { case replace, unload, delete }
     enum Operation { case restoring, importing, deleting }
 
-    private let repository: HealthRepository
-    @ObservationIgnored private weak var chat: ChatViewModel?
+    private let repository: any HealthRepositoryProtocol
+    private let model: (any ModelLifecycle)?
     @ObservationIgnored private(set) var task: Task<Void, Never>?
     private(set) var report: HealthReport?
     private(set) var activity: Operation?
@@ -21,14 +21,14 @@ final class HealthViewModel {
     var pickingFile = false
     var confirmation: Confirmation?
 
-    init(repository: HealthRepository = HealthRepository(), chat: ChatViewModel? = nil) {
+    init(repository: any HealthRepositoryProtocol, model: (any ModelLifecycle)? = nil) {
         self.repository = repository
-        self.chat = chat
+        self.model = model
     }
 
     var reader: any HealthSummaryReading { repository }
     var busy: Bool { activity != nil }
-    var modelLoaded: Bool { chat?.loaded != nil }
+    var modelLoaded: Bool { model?.isLoaded == true }
 
     func restore() {
         guard !busy else { return }
@@ -40,7 +40,7 @@ final class HealthViewModel {
     }
 
     func requestImport() {
-        guard !busy, chat?.busy != true else { return }
+        guard !busy, model?.busy != true else { return }
         if report != nil {
             confirmation = .replace
         } else if modelLoaded {
@@ -81,15 +81,12 @@ final class HealthViewModel {
     }
 
     private func startImport(_ file: URL) {
-        guard chat?.busy != true else { return }
+        guard model?.busy != true else { return }
         progress = HealthProgress()
         let selected = period
         begin(.importing) {
-            // The modal sheet blocks new chat actions until all import work has finished.
-            if let chat = self.chat, chat.loaded != nil {
-                chat.unload()
-                await chat.operation?.value
-            }
+            try Task.checkCancellation()
+            await self.model?.unloadIfNeeded()
             try Task.checkCancellation()
             let (events, sink) = AsyncStream<HealthProgress>.makeStream(bufferingPolicy: .bufferingNewest(1))
             let listener = Task {
