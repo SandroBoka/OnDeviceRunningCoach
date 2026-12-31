@@ -3,6 +3,7 @@ import SwiftUI
 struct ChatView: View {
 
     @Bindable var chat: ChatViewModel
+    @Bindable var health: HealthViewModel
     @FocusState private var composing: Bool
 
     var body: some View {
@@ -33,6 +34,9 @@ struct ChatView: View {
             .navigationTitle("Private Running Coach")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
+            .sheet(isPresented: $health.presented) {
+                HealthDataView(health: health)
+            }
             .confirmationDialog("New Chat", isPresented: $chat.confirmingReset) {
                 Button("New Chat", role: .destructive, action: chat.newChat)
             } message: {
@@ -62,9 +66,13 @@ struct ChatView: View {
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
+        ToolbarItemGroup(placement: .topBarLeading) {
             Button("New Chat", systemImage: "square.and.pencil") {
                 chat.confirmingReset = true
+            }
+            .disabled(chat.busy)
+            Button("Health Data", systemImage: "heart.text.square") {
+                health.presented = true
             }
             .disabled(chat.busy)
         }

@@ -116,6 +116,9 @@
 		12D55FC2915D0D10788BAA67 /* SampleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */; };
 		2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */; };
 		7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09EBDD701906ACC9D684D63 /* HealthRepository.swift */; };
+		6E46B5BA761082D16E594FB6 /* HealthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */; };
+		6919698BC01349234268741B /* HealthDataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1361296E6F244A602C3732C5 /* HealthDataView.swift */; };
+		262809A251AE80AB9CCBB526 /* HealthHistoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -308,6 +311,9 @@
 		E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleStore.swift; sourceTree = "<group>"; };
 		2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAggregation.swift; sourceTree = "<group>"; };
 		A09EBDD701906ACC9D684D63 /* HealthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepository.swift; sourceTree = "<group>"; };
+		4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthViewModel.swift; sourceTree = "<group>"; };
+		1361296E6F244A602C3732C5 /* HealthDataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataView.swift; sourceTree = "<group>"; };
+		858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistoryViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -439,6 +445,9 @@
 				E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */,
 				2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */,
 				A09EBDD701906ACC9D684D63 /* HealthRepository.swift */,
+				4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */,
+				1361296E6F244A602C3732C5 /* HealthDataView.swift */,
+				858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */,
 			); path = Health; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
@@ -526,6 +535,9 @@
 				12D55FC2915D0D10788BAA67 /* SampleStore.swift in Sources */,
 				2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */,
 				7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */,
+				6E46B5BA761082D16E594FB6 /* HealthViewModel.swift in Sources */,
+				6919698BC01349234268741B /* HealthDataView.swift in Sources */,
+				262809A251AE80AB9CCBB526 /* HealthHistoryViews.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
 				DFC031A25DD14E73A9F04A90 /* ChatTypes.swift in Sources */,
 				0D99410695B71EABAB221FDD /* ChatViewModel.swift in Sources */,
