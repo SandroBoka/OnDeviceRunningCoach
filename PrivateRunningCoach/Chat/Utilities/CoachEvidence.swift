@@ -6,10 +6,10 @@ private extension AnalysisSpan {
 
 }
 
-private extension AnalysisFact {
+private extension AnalysisMetric {
 
     var coachLabel: String {
-        switch metric {
+        switch self {
         case .distance: "distance"
         case .active: "active time"
         case .elapsed: "elapsed time"
@@ -24,9 +24,13 @@ private extension AnalysisFact {
         case .walkingRunningDistance: "walking and running distance"
         case .activeEnergy: "active energy"
         case .vo2Max: "VO₂ max"
-        default: metric.rawValue
+        default: rawValue
         }
     }
+
+}
+
+private extension AnalysisFact {
 
     var quantity: String {
 
@@ -60,7 +64,7 @@ private extension AnalysisFact {
 
         if operation == .delta, let value {
             let direction = direction?.rawValue ?? (value > 0 ? "above" : value < 0 ? "below" : "unchanged")
-            return "\(coachLabel) \(value == 0 ? "unchanged" : quantity + " " + direction)"
+            return "\(metric.coachLabel) \(value == 0 ? "unchanged" : quantity + " " + direction)"
         }
 
         let prefix: String =
@@ -73,7 +77,7 @@ private extension AnalysisFact {
             default: "\(operation.rawValue) "
             }
         let count = observed.map { " (n=\($0))" } ?? ""
-        return prefix + coachLabel + " " + quantity + count + (date.map { " on \($0)" } ?? "")
+        return prefix + metric.coachLabel + " " + quantity + count + (date.map { " on \($0)" } ?? "")
     }
 
 }
@@ -90,7 +94,7 @@ struct CoachEvidence: Encodable, Sendable {
 
     enum CodingKeys: CodingKey { case period, findings, limits, detail }
 
-    var summary: String { (findings + [period] + limits).joined(separator: " ") }
+    var summary: String { (findings + [period] + limits).filter { !$0.isEmpty }.joined(separator: " ") }
 
     init(_ result: AnalysisResult, scope: CoachScope, index: Int?) {
         let title = index.map { "Result \($0). " } ?? ""
@@ -114,16 +118,25 @@ struct CoachEvidence: Encodable, Sendable {
             let length = result.planDays.map { " for \($0) future days" } ?? ""
             notes.append("Historical summary only. Training plan generation\(length) is unavailable.")
         }
-        if result.intent == .daily && result.metrics.count == 1 {
-            notes = notes.filter { !$0.hasPrefix("Metrics may cover") }
-        }
         var lines: [String] = []
         var values: [String] = []
         var changes: [String] = []
         let selected = scope.route.metrics
         let plan = result.intent == .plan
         let countOnly = selected.contains(.count) && selected.allSatisfy { $0 == .count || $0 == .cycling }
-        let groups = result.groups + (result.intent == .activity && !scope.mostRecent ? result.evidence : [])
+        var groups = result.groups
+        if result.intent == .activity && !scope.mostRecent {
+            groups += result.evidence.prefix(AnalysisResult.evidenceLimit)
+            if result.evidence.count > AnalysisResult.evidenceLimit {
+                notes.append("Only the first \(AnalysisResult.evidenceLimit) sports are shown.")
+            }
+        }
+        if result.intent == .fiveK && !countOnly
+            && (scope.mostRecent || scope.text.mentions(#"\blast (?:recorded )?(?:5|five)[ -]?k"#))
+        {
+            groups.removeAll { $0.role == .fastest || $0.role == .shortest }
+            groups += result.evidence.prefix(1)
+        }
         for group in groups {
             var facts = group.facts
             let count = group.recorded ?? 0
@@ -162,7 +175,7 @@ struct CoachEvidence: Encodable, Sendable {
                 facts = facts.filter { $0.operation == scope.dailyOperation($0.metric) }
                 if scope.measuredDays {
                     subject =
-                        "\(facts.first?.coachLabel ?? "Metric") measured on \(measured) of \(count) days";
+                        "\(facts.first?.metric.coachLabel ?? "Metric") measured on \(measured) of \(count) days"
                     facts = []
                 }
             case .running, .firstWindow, .finalWindow, .last7, .last28:
@@ -172,8 +185,14 @@ struct CoachEvidence: Encodable, Sendable {
                 subject = window + "\(count) recorded runs" + span
                 facts = facts.filter { fact in
                     switch fact.metric {
-                    case .distance: return (fact.operation == .longest) == scope.text.contains("longest")
-                    case .pace: return (fact.operation == .fastest) == scope.text.contains("fastest")
+                    case .distance:
+                        return fact.operation == .longest
+                            ? !plan && scope.text.contains("longest")
+                            : plan || !scope.text.contains("longest") || scope.text.contains("total")
+                    case .pace:
+                        return fact.operation == .fastest
+                            ? !plan && scope.text.contains("fastest")
+                            : plan || !scope.text.contains("fastest") || scope.average
                     case .meanHR: return !plan && (fact.operation == .mean) == (result.aggregation == .mean)
                     default: return !plan
                     }
@@ -181,8 +200,11 @@ struct CoachEvidence: Encodable, Sendable {
             case .recentSleep: subject = "Sleep measured on \(measured) of \(count) days" + span
             case .qualifying:
                 subject = "\(measured) qualifying whole runs of 4.90–5.10 km out of \(count) recorded runs"
-            case .shortest, .fastest:
-                subject = (group.role == .shortest ? "Shortest active time" : "Fastest pace") + date
+            case .shortest, .fastest, .recent:
+                subject =
+                    (group.role == .recent
+                        ? "Latest qualifying run"
+                        : group.role == .shortest ? "Shortest active time" : "Fastest pace") + date
                 if !selected.isEmpty {
                     facts = facts.filter {
                         $0.metric == .active && selected.contains(.duration)
@@ -207,11 +229,27 @@ struct CoachEvidence: Encodable, Sendable {
                 let reason = "Each outcome needs three usable dates per group."
                 if !notes.contains(reason) { notes.append(reason) }
             }
-            let body = facts.map(\.descriptionForCoach).joined(separator: ", ")
+            let body =
+                facts.map { fact in
+                    var description = fact.descriptionForCoach
+                    if result.intent == .compareRun && fact.operation == .delta && fact.metric != .pace,
+                        let delta = fact.value, delta != 0
+                    {
+                        description += " the peer median"
+                    }
+                    return description
+                }
+                .joined(separator: ", ")
             lines.append(subject + (body.isEmpty ? "" : " — " + body) + ".")
+            if countOnly { values.append(String(group.role == .qualifying ? measured : count)) }
+            if selected.contains(.date), let date = group.date { values.append(date) }
             values += facts.filter { $0.value != nil }.map(\.quantity)
         }
-        findings = [title + lines.joined(separator: " ")]
+        if lines.isEmpty {
+            let names = result.metrics.map(\.coachLabel)
+            if !names.isEmpty { lines.append("Requested " + names.joined(separator: ", ") + ".") }
+        }
+        findings = [(title + lines.joined(separator: " ")).trimmingCharacters(in: .whitespaces)]
         quantities = values
         comparisons = changes
         limits = notes

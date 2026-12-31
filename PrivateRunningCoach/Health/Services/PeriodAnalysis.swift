@@ -45,7 +45,10 @@ extension AnalysisCalculation {
     func daily(_ days: [HealthDay], into result: inout AnalysisResult) throws {
         result.method =
             "Per-metric coverage and statistics over measured days. Subtotals include only observed additive values."
-        result.limitations.append("Metrics may cover different dates. No pairing or relationship is assumed.")
+        if result.metrics.count > 1 {
+            result.limitations.append(
+                "Metrics may cover different dates. No pairing or relationship is assumed.")
+        }
         for metric in result.metrics {
             try Task.checkCancellation()
             var values: [Double] = []

@@ -282,4 +282,17 @@ extension CoachPipelineTests {
         XCTAssertEqual(reads, 0)
     }
 
+    func testLatestFiveKDoesNotSubstituteTheFastestRun() async throws {
+        var workouts = sample.workouts
+        workouts[6].active = 2200
+        let reader = SyntheticAnalysis(snapshot: sample.snapshot, workouts: workouts, days: sample.days)
+        let coach = CoachPipeline(engine: CoachTestEngine(), reader: reader)
+        let latest = try await coach.run("What was my latest 5K time?", settings: settings)
+        XCTAssertTrue(latest.answer.contains("36:40"))
+        XCTAssertFalse(latest.answer.contains("31:00"))
+        let fastest = try await coach.run("What was my fastest 5K time?", settings: settings)
+        XCTAssertTrue(fastest.answer.contains("31:00"))
+        XCTAssertFalse(fastest.answer.contains("36:40"))
+    }
+
 }
