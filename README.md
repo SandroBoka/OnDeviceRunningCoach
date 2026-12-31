@@ -24,6 +24,25 @@ On first resolution Xcode needs access to [ZIPFoundation 0.9.21](https://github.
 
 The supported [Unsloth model](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) is 2,740,937,888 bytes with SHA-256 `00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4`. Import streams into a temporary file, verifies the digest and atomically publishes it under Application Support/Models, excluded from backup. Loading rechecks the digest, including for simulator copies. A model is never bundled.
 
+## Project structure
+
+Start at [PrivateRunningCoachApp.swift](PrivateRunningCoach/PrivateRunningCoachApp.swift). It builds both view models, presents Health Data from the chat toolbar and coordinates background and memory events. The Xcode groups follow the directory structure on disk.
+
+| Responsibility | [Chat](PrivateRunningCoach/Chat) | [Health](PrivateRunningCoach/Health) |
+| --- | --- | --- |
+| `Views` | Conversation, model management, settings and diagnostics | Import, workout and daily lists, details and quality |
+| `Views/Components` | Transcript, error banner and composer style | History paging controls |
+| `ViewModels` | Chat state, model availability and generation actions | Import state, list filters, date selection and paging |
+| `Models` | Requests, turns, settings, model identity and metrics | Workouts, days, reports, periods, progress and errors |
+| `Services` | Prompt building and `Inference/` for llama.cpp | File import, XML parsing and aggregation |
+| `Persistence` | Local GGUF file management | SwiftData records and the temporary SQLite sample store |
+| `Repositories` | — | Snapshot transactions, recovery and summary queries |
+| `Utilities` | Incremental UTF-8 decoding and visible text | Calendar, timestamps, unit conversion, display formatting and file checks |
+
+To follow a chat turn, start with [ChatViewModel](PrivateRunningCoach/Chat/ViewModels/ChatViewModel.swift) and [InferenceEngine](PrivateRunningCoach/Chat/Services/Inference/InferenceEngine.swift). To follow a health import, start with [HealthViewModel](PrivateRunningCoach/Health/ViewModels/HealthViewModel.swift), [HealthImportService](PrivateRunningCoach/Health/Services/HealthImportService.swift) and [HealthRepository](PrivateRunningCoach/Health/Repositories/HealthRepository.swift).
+
+The [test target](PrivateRunningCoachTests) mirrors the two features in `Chat/` and `Health/`. The `Fixtures/` directory holds synthetic exports shared by the tests.
+
 ## Health Data
 
 Tap the heart icon in the chat toolbar, including on the welcome screen. Health Data works with no model installed. It reads a **manual snapshot**. To see newer workouts, export again from Apple Health and import the new file.
@@ -48,7 +67,7 @@ Import waits for chat activity to finish. If Qwen is loaded, the confirmation ex
 
 ### Storage, privacy and limits
 
-- The main-actor `HealthViewModel` coordinates a dedicated `HealthRepository` actor. The actor owns the SwiftData containers and contexts, parsing and aggregation. `HealthSummaryReading` returns value types independently of the import format. Imported data never enters Normal Chat, Benchmark, manual Session Context, `SessionFactsProvider`, UserDefaults or app logs. There is no HealthKit permission, CloudKit sync, Python runtime, routing or coaching integration.
+- The main-actor `HealthViewModel` uses `HealthRepositoryProtocol` and a small `ModelLifecycle` interface. `HealthImportService` prepares summaries inside a transaction on the repository actor. `HealthRepository` owns the SwiftData containers, contexts and snapshot switch. The two list view models use `HealthSummaryReading` to fetch summaries independently of the export format. Imported data never enters Normal Chat, Benchmark, manual Session Context, `SessionFactsProvider`, UserDefaults or app logs. There is no HealthKit permission, CloudKit sync, Python runtime, routing or coaching integration.
 - Security-scoped file access lasts through the read. The importer prefers a unique valid `export.xml` and otherwise detects a localized HealthData XML by its root. It skips unrelated files such as CDA, routes, ECGs and macOS metadata. It checks archive entry counts, paths, symlinks, encryption, the selected entry's actual byte count and CRC-32. Only the selected XML is staged. Unrelated payloads are never unpacked for validation.
 - Input and expanded XML are each limited to 8 GiB. ZIP limits are 50,000 entries, 32 path components, 4,096 path bytes and 64 candidate XMLs. XML must be UTF-8 with its root in the first 256 KiB. Inline Apple structure declarations are accepted. Custom entities and external declarations are rejected and external resolution is disabled. Limits include nesting depth 64, 256 attributes per element, 4,096 source groups, 100,000 workout drafts, years 1900–2200 and 36,525 covered days.
 - Leave room for the expanded XML, a temporary numeric SQLite database and both snapshots. The importer checks capacity with a 128 MiB reserve. File copying and decompression use 256 KiB blocks. A short streaming scan finds ExportDate, followed by a full streaming XML parse. SQLite batches observations in groups of 10,000 with an 8 MiB page cache. Only bounded workout and day summaries, source keys and parsing caches stay in memory. Selecting a shorter period can reduce scratch space but still requires reading the whole XML.

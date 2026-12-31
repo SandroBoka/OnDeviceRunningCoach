@@ -5,3 +5,7 @@ Make a local Git commit as each coherent part of the implementation is complete 
 ## Swift formatting
 
 In app and test code, leave exactly one blank line immediately inside both braces of every `struct`, `class`, `actor` and `extension`. Keep this spacing when running `swift-format`.
+
+## Project structure
+
+Group Swift files by feature first (`Chat` or `Health`), then by responsibility. Keep views, view models, models, services, persistence, repositories and utilities in their respective feature directories where applicable. Keep Xcode groups in sync with the filesystem. Put feature tests in the matching directory under `PrivateRunningCoachTests`.

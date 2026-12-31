@@ -395,9 +395,9 @@
 		D07B212A1A078F08BA412E5D /* HealthImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportTests.swift; sourceTree = "<group>"; };
 		3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthCalculationTests.swift; sourceTree = "<group>"; };
 		0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistoryViewModelTests.swift; sourceTree = "<group>"; };
-		687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/SyntheticHealth.zip"; sourceTree = "<group>"; };
-		687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/SyntheticBlocks.zip"; sourceTree = "<group>"; };
-		687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/SyntheticHealth.xml"; sourceTree = "<group>"; };
+		687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SyntheticHealth.zip"; sourceTree = "<group>"; };
+		687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SyntheticBlocks.zip"; sourceTree = "<group>"; };
+		687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SyntheticHealth.xml"; sourceTree = "<group>"; };
 		E19FFE20830C5D04A3242130 /* ChatRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRequest.swift; sourceTree = "<group>"; };
 		C0E84B640538521C85BF5E80 /* CoachError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachError.swift; sourceTree = "<group>"; };
 		B1200F063E295B91A707D09C /* GenerationEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationEvent.swift; sourceTree = "<group>"; };
@@ -552,19 +552,43 @@
 			path = "PrivateRunningCoach";
 			sourceTree = "<group>";
 		};
-		995303DD09309A869FC1103B /* PrivateRunningCoachTests */ = {
+		DE9760340AD1552995371353 /* Chat */ = {
 			isa = PBXGroup;
 			children = (
-				D07B212A1A078F08BA412E5D /* HealthImportTests.swift */,
-				3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */,
-				0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */,
-				687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */,
-				687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */,
-				687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */,
 				AF375F978971D898023F45FE /* ChatTests.swift */,
 				6665ADA6F43FCE7B02FDCBA7 /* ModelStoreTests.swift */,
 				C3FF61D8E3AF33584911209E /* PromptTests.swift */,
 				EA17E57BC2F1EFC3EF1E537D /* RealModelTests.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		BB688FE0A39F5F5A808E7200 /* Health */ = {
+			isa = PBXGroup;
+			children = (
+				3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */,
+				0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */,
+				D07B212A1A078F08BA412E5D /* HealthImportTests.swift */,
+			);
+			path = Health;
+			sourceTree = "<group>";
+		};
+		827B3EC2D92E551DAB3CE3A9 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */,
+				687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */,
+				687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		995303DD09309A869FC1103B /* PrivateRunningCoachTests */ = {
+			isa = PBXGroup;
+			children = (
+				DE9760340AD1552995371353 /* Chat */,
+				BB688FE0A39F5F5A808E7200 /* Health */,
+				827B3EC2D92E551DAB3CE3A9 /* Fixtures */,
 			);
 			path = "PrivateRunningCoachTests";
 			sourceTree = "<group>";
