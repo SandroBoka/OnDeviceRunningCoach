@@ -1,55 +1,6 @@
 import Foundation
 import SwiftData
 
-/// Query surface for summary readers. The file format and transient observations
-/// are deliberately absent from this interface.
-protocol HealthSummaryReading: Sendable {
-    func report() async throws -> HealthReport?
-    func workouts(sport: String?, on date: Date?, offset: Int) async throws -> [HealthWorkout]
-    func days(through date: Date?, offset: Int) async throws -> [HealthDay]
-}
-
-@Model
-final class StoredHealthReport {
-
-    var payload: Data
-
-    init(_ report: HealthReport) throws {
-        payload = try JSONEncoder().encode(report)
-    }
-
-}
-
-@Model
-final class StoredHealthWorkout {
-
-    var start: Date
-    var ordinal: Int
-    var sport: String
-    var payload: Data
-
-    init(_ workout: HealthWorkout) throws {
-        start = workout.start
-        ordinal = workout.id
-        sport = workout.sport
-        payload = try JSONEncoder().encode(workout)
-    }
-
-}
-
-@Model
-final class StoredHealthDay {
-
-    var date: Date
-    var payload: Data
-
-    init(_ day: HealthDay) throws {
-        date = day.date
-        payload = try JSONEncoder().encode(day)
-    }
-
-}
-
 /// One protected SwiftData store per snapshot. Only an atomic pointer file
 /// selects a completed store. No ModelContext or @Model instance crosses actors.
 actor HealthRepository: HealthSummaryReading {
@@ -218,7 +169,7 @@ actor HealthRepository: HealthSummaryReading {
         }
         let result = try autoreleasepool {
             let samples = try SampleStore(at: scratch.appending(component: "observations.sqlite"))
-            let parser = HealthParser(
+            let parser = HealthXMLParser(
                 samples: samples, period: period, directory: scratch, progress: progress)
             let parsed = try parser.parse(xml)
             try files.removeItem(at: xml)

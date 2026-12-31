@@ -1,23 +1,5 @@
 import Foundation
 
-struct ParsedHealth {
-
-    let export: Date
-    let period: HealthPeriod
-    let window: Range<Date>
-    let workouts: [WorkoutDraft]
-    let quality: HealthQuality
-
-}
-
-struct HealthSnapshot: Sendable {
-
-    let report: HealthReport
-    let workouts: [HealthWorkout]
-    let days: [HealthDay]
-
-}
-
 enum HealthAggregation {
     private struct Key: Hashable {
 

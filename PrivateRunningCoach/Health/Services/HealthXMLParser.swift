@@ -2,7 +2,7 @@ import Foundation
 
 /// Event-driven parsing, confined to the import worker. Unrecognized elements,
 /// profile attributes, notes and route data are never copied into the result.
-final class HealthParser: NSObject, XMLParserDelegate {
+final class HealthXMLParser: NSObject, XMLParserDelegate {
 
     private enum Pass { case locateDate, measurements }
 
@@ -12,6 +12,19 @@ final class HealthParser: NSObject, XMLParserDelegate {
         let model: String
 
     }
+
+    private static let metricIdentifiers: [String: HealthMetric] = [
+        "HKQuantityTypeIdentifierHeartRate": .heartRate,
+        "HKQuantityTypeIdentifierRestingHeartRate": .resting,
+        "HKQuantityTypeIdentifierHeartRateVariabilitySDNN": .hrv,
+        "HKQuantityTypeIdentifierVO2Max": .oxygen,
+        "HKQuantityTypeIdentifierStepCount": .steps,
+        "HKQuantityTypeIdentifierActiveEnergyBurned": .energy,
+        "HKQuantityTypeIdentifierDistanceWalkingRunning": .distance,
+        "HKQuantityTypeIdentifierRunningSpeed": .speed,
+        "HKQuantityTypeIdentifierRunningPower": .power,
+        "HKCategoryTypeIdentifierSleepAnalysis": .sleep,
+    ]
 
     private static let asleep: Set<String> = Set(
         ["Asleep", "AsleepUnspecified", "AsleepCore", "AsleepDeep", "AsleepREM"]
@@ -174,7 +187,7 @@ final class HealthParser: NSObject, XMLParserDelegate {
     }
 
     private func record(_ a: [String: String]) throws {
-        guard let metric = HealthMetric.identifiers[a["type"] ?? ""] else {
+        guard let metric = Self.metricIdentifiers[a["type"] ?? ""] else {
             quality.unsupportedRecords += 1
             return
         }
