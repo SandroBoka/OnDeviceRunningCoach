@@ -108,6 +108,7 @@
 			fileRef = 6655EBB961BFC45FF23EBADC /* llama.xcframework */;
 		};
 		90409310405F937AB96536EC /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 2813C5FE7D7CD5012D308F53 /* ZIPFoundation */; };
+		9513D6BA82624FB393CECDBF /* AnalysisRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D85E89623004C5E8C8FF3D7 /* AnalysisRequest.swift */; };
 		0566A7ECA3A458919A1821AA /* HealthDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9522F64E75BC589CB5E1B528 /* HealthDay.swift */; };
 		B0DFC75FC4505E888AAD1288 /* HealthFailure.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40537D9965EC59D48BF3861C /* HealthFailure.swift */; };
 		12D5A2150B765510B09F71E3 /* HealthMetric.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BC7622D49E5290A49D0EDD /* HealthMetric.swift */; };
@@ -121,6 +122,7 @@
 		1BC2C6EDDBB35FCF9E9E2F18 /* StoredHealthDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D250339C0D95D95A4F1185F /* StoredHealthDay.swift */; };
 		ED1AEB85F2FF5E92BA6B50E4 /* StoredHealthReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B96E369AB0549A95BE3D16 /* StoredHealthReport.swift */; };
 		A24EB0DB91FD5D1F931E0724 /* StoredHealthWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8D6F38FD5B5A72904F954C /* StoredHealthWorkout.swift */; };
+		A7CE4D3DF6E94CB69408297A /* AnalysisReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BEA9DA24CF04029B67C5EA2 /* AnalysisReading.swift */; };
 		7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09EBDD701906ACC9D684D63 /* HealthRepository.swift */; };
 		2638A55DA7F65F98BF010ABD /* HealthRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */; };
 		E91F31E859B054F9A48F3EBE /* HealthSummaryReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */; };
@@ -131,6 +133,7 @@
 		365CAB04F866BC5A62C868BD /* HealthXMLParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40162EB6590ECB6106883B14 /* HealthXMLParser.swift */; };
 		72119F13BBBB52B4A6712527 /* ParsedHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E8ECC3A3F9587380566DC7 /* ParsedHealth.swift */; };
 		4CB25890A1E05E598B3218DC /* WorkoutDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ACC3F99BA5852CF842A3365 /* WorkoutDraft.swift */; };
+		EA1BE0565C3D417599D51068 /* AnalysisDates.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A077843FFC46D5981525A7 /* AnalysisDates.swift */; };
 		85351A2030CD5F799B5E7370 /* AppleTimestamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE25BD9DE045BA9A942A89E /* AppleTimestamp.swift */; };
 		DB628BD15F655E728859033B /* HealthFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A922EFE1025D5D7D8753DD87 /* HealthFiles.swift */; };
 		E770E2F4978B5486B7DD24F5 /* HealthFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29D11DA1C9D65686B15D7F54 /* HealthFormatter.swift */; };
@@ -148,6 +151,7 @@
 		1635049FC1B95133B174AB99 /* WorkoutDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6411D0AEB21B5758A4BEC4E1 /* WorkoutDetailView.swift */; };
 		262809A251AE80AB9CCBB526 /* WorkoutListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858282BBEFF26C002BB996B4 /* WorkoutListView.swift */; };
 		F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B212A1A078F08BA412E5D /* HealthImportTests.swift */; };
+		49AF245074B848BDBDE1A890 /* AnalysisScopeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DCAF78A38474E99B2837729 /* AnalysisScopeTests.swift */; };
 		964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */; };
 		1B742BE2D3C15F18960A2527 /* HealthHistoryViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */; };
 		247BBEE2A83841A99DF16F90 /* SyntheticHealth.zip in Resources */ = {isa = PBXBuildFile; fileRef = 687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */; };
@@ -353,6 +357,7 @@
 			path = "PrivateRunningCoachTests.xctest";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		1D85E89623004C5E8C8FF3D7 /* AnalysisRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisRequest.swift; sourceTree = "<group>"; };
 		9522F64E75BC589CB5E1B528 /* HealthDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDay.swift; sourceTree = "<group>"; };
 		40537D9965EC59D48BF3861C /* HealthFailure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthFailure.swift; sourceTree = "<group>"; };
 		67BC7622D49E5290A49D0EDD /* HealthMetric.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMetric.swift; sourceTree = "<group>"; };
@@ -366,6 +371,7 @@
 		8D250339C0D95D95A4F1185F /* StoredHealthDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthDay.swift; sourceTree = "<group>"; };
 		B5B96E369AB0549A95BE3D16 /* StoredHealthReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthReport.swift; sourceTree = "<group>"; };
 		1C8D6F38FD5B5A72904F954C /* StoredHealthWorkout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthWorkout.swift; sourceTree = "<group>"; };
+		1BEA9DA24CF04029B67C5EA2 /* AnalysisReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisReading.swift; sourceTree = "<group>"; };
 		A09EBDD701906ACC9D684D63 /* HealthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepository.swift; sourceTree = "<group>"; };
 		79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepositoryProtocol.swift; sourceTree = "<group>"; };
 		C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSummaryReading.swift; sourceTree = "<group>"; };
@@ -376,6 +382,7 @@
 		40162EB6590ECB6106883B14 /* HealthXMLParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthXMLParser.swift; sourceTree = "<group>"; };
 		95E8ECC3A3F9587380566DC7 /* ParsedHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParsedHealth.swift; sourceTree = "<group>"; };
 		9ACC3F99BA5852CF842A3365 /* WorkoutDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDraft.swift; sourceTree = "<group>"; };
+		A0A077843FFC46D5981525A7 /* AnalysisDates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisDates.swift; sourceTree = "<group>"; };
 		0AE25BD9DE045BA9A942A89E /* AppleTimestamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleTimestamp.swift; sourceTree = "<group>"; };
 		A922EFE1025D5D7D8753DD87 /* HealthFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthFiles.swift; sourceTree = "<group>"; };
 		29D11DA1C9D65686B15D7F54 /* HealthFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthFormatter.swift; sourceTree = "<group>"; };
@@ -393,6 +400,7 @@
 		6411D0AEB21B5758A4BEC4E1 /* WorkoutDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutDetailView.swift; sourceTree = "<group>"; };
 		858282BBEFF26C002BB996B4 /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
 		D07B212A1A078F08BA412E5D /* HealthImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportTests.swift; sourceTree = "<group>"; };
+		5DCAF78A38474E99B2837729 /* AnalysisScopeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisScopeTests.swift; sourceTree = "<group>"; };
 		3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthCalculationTests.swift; sourceTree = "<group>"; };
 		0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistoryViewModelTests.swift; sourceTree = "<group>"; };
 		687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SyntheticHealth.zip"; sourceTree = "<group>"; };
@@ -566,6 +574,7 @@
 		BB688FE0A39F5F5A808E7200 /* Health */ = {
 			isa = PBXGroup;
 			children = (
+				5DCAF78A38474E99B2837729 /* AnalysisScopeTests.swift */,
 				3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */,
 				0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */,
 				D07B212A1A078F08BA412E5D /* HealthImportTests.swift */,
@@ -625,6 +634,7 @@
 		3C7EBA7602B45B8D8A723C62 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				1D85E89623004C5E8C8FF3D7 /* AnalysisRequest.swift */,
 				9522F64E75BC589CB5E1B528 /* HealthDay.swift */,
 				40537D9965EC59D48BF3861C /* HealthFailure.swift */,
 				67BC7622D49E5290A49D0EDD /* HealthMetric.swift */,
@@ -652,6 +662,7 @@
 		815728D67C725DF39D8CDF8F /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
+				1BEA9DA24CF04029B67C5EA2 /* AnalysisReading.swift */,
 				A09EBDD701906ACC9D684D63 /* HealthRepository.swift */,
 				79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */,
 				C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */,
@@ -676,6 +687,7 @@
 		28DE5803E39D5C02B99033D4 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				A0A077843FFC46D5981525A7 /* AnalysisDates.swift */,
 				0AE25BD9DE045BA9A942A89E /* AppleTimestamp.swift */,
 				A922EFE1025D5D7D8753DD87 /* HealthFiles.swift */,
 				29D11DA1C9D65686B15D7F54 /* HealthFormatter.swift */,
@@ -821,6 +833,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9513D6BA82624FB393CECDBF /* AnalysisRequest.swift in Sources */,
 				0566A7ECA3A458919A1821AA /* HealthDay.swift in Sources */,
 				B0DFC75FC4505E888AAD1288 /* HealthFailure.swift in Sources */,
 				12D5A2150B765510B09F71E3 /* HealthMetric.swift in Sources */,
@@ -834,6 +847,7 @@
 				1BC2C6EDDBB35FCF9E9E2F18 /* StoredHealthDay.swift in Sources */,
 				ED1AEB85F2FF5E92BA6B50E4 /* StoredHealthReport.swift in Sources */,
 				A24EB0DB91FD5D1F931E0724 /* StoredHealthWorkout.swift in Sources */,
+				A7CE4D3DF6E94CB69408297A /* AnalysisReading.swift in Sources */,
 				7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */,
 				2638A55DA7F65F98BF010ABD /* HealthRepositoryProtocol.swift in Sources */,
 				E91F31E859B054F9A48F3EBE /* HealthSummaryReading.swift in Sources */,
@@ -844,6 +858,7 @@
 				365CAB04F866BC5A62C868BD /* HealthXMLParser.swift in Sources */,
 				72119F13BBBB52B4A6712527 /* ParsedHealth.swift in Sources */,
 				4CB25890A1E05E598B3218DC /* WorkoutDraft.swift in Sources */,
+				EA1BE0565C3D417599D51068 /* AnalysisDates.swift in Sources */,
 				85351A2030CD5F799B5E7370 /* AppleTimestamp.swift in Sources */,
 				DB628BD15F655E728859033B /* HealthFiles.swift in Sources */,
 				E770E2F4978B5486B7DD24F5 /* HealthFormatter.swift in Sources */,
@@ -900,6 +915,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */,
+				49AF245074B848BDBDE1A890 /* AnalysisScopeTests.swift in Sources */,
 				964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */,
 				1B742BE2D3C15F18960A2527 /* HealthHistoryViewModelTests.swift in Sources */,
 				55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */,

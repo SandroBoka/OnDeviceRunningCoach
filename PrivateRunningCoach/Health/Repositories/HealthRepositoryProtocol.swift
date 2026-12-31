@@ -6,7 +6,7 @@ protocol HealthSnapshotSource: Sendable {
     func buildSnapshot(in folder: URL, progress: HealthProgressReporter) throws -> HealthSnapshot
 }
 
-protocol HealthRepositoryProtocol: HealthSummaryReading {
+protocol HealthRepositoryProtocol: HealthSummaryReading, AnalysisReading {
     func recover() async throws -> HealthReport?
 
     func replace(

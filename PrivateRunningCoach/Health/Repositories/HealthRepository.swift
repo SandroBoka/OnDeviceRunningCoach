@@ -9,6 +9,7 @@ actor HealthRepository: HealthRepositoryProtocol {
     private let root: URL
     private let files = FileManager.default
     private var activeStore: ModelContainer?
+    private var revision = UUID()
     private var pointer: URL { root.appending(component: "current") }
 
     init(
@@ -82,13 +83,17 @@ actor HealthRepository: HealthRepositoryProtocol {
         return try report()
     }
 
-    private func readReport(in store: ModelContainer) throws -> HealthReport {
-        let context = ModelContext(store)
+    private func metadata(in context: ModelContext) throws -> HealthReport {
         let rows = try context.fetch(FetchDescriptor<StoredHealthReport>())
 
         guard rows.count == 1, let row = rows.first else { throw HealthFailure.storage }
 
-        let report = try JSONDecoder().decode(HealthReport.self, from: row.payload)
+        return try JSONDecoder().decode(HealthReport.self, from: row.payload)
+    }
+
+    private func readReport(in store: ModelContainer) throws -> HealthReport {
+        let context = ModelContext(store)
+        let report = try metadata(in: context)
 
         guard try context.fetchCount(FetchDescriptor<StoredHealthDay>()) == report.days,
             try context.fetchCount(FetchDescriptor<StoredHealthWorkout>()) == report.workoutCount
@@ -165,6 +170,7 @@ actor HealthRepository: HealthRepositoryProtocol {
                 .write(to: pointer, options: [.atomic, .completeFileProtection])
             published = true
             activeStore = store
+            revision = UUID()
             // A cleanup interruption after publication is recovered at next launch.
             try? clean(except: folder)
             return verified
@@ -210,11 +216,70 @@ actor HealthRepository: HealthRepositoryProtocol {
 
     func deleteAll() throws {
         activeStore = nil
+        revision = UUID()
         do {
             try files.removeItem(at: root)
         } catch CocoaError.fileNoSuchFile {
             return
         }
+    }
+
+}
+
+extension HealthRepository {
+
+    func analysisSnapshot() throws -> AnalysisSnapshot? {
+
+        guard let store = try current() else { return nil }
+
+        return try AnalysisSnapshot(metadata(in: ModelContext(store)), revision: revision)
+    }
+
+    func isCurrent(_ revision: UUID) -> Bool {
+        activeStore != nil && self.revision == revision
+    }
+
+    func records(for query: AnalysisQuery) throws -> AnalysisRecords {
+        try Task.checkCancellation()
+
+        guard revision == query.revision, let store = activeStore else { throw AnalysisError.staleSnapshot }
+
+        let context = ModelContext(store)
+        let decoder = JSONDecoder()
+        var workouts: [HealthWorkout] = []
+        var days: [HealthDay] = []
+        if let range = query.workouts {
+            let start = range.lowerBound
+            let end = range.upperBound
+            let filter = query.sport ?? ""
+            let recent = query.allSportsFrom ?? end
+            var request = FetchDescriptor<StoredHealthWorkout>(
+                predicate: #Predicate { row in
+                    row.start >= start && row.start < end
+                        && (filter == "" || row.sport == filter || row.start >= recent)
+                },
+                sortBy: [
+                    SortDescriptor(\.start, order: .reverse), SortDescriptor(\.ordinal, order: .reverse),
+                ])
+            if query.latestOnly { request.fetchLimit = 1 }
+            try context.enumerate(request, batchSize: 256) { row in
+                try Task.checkCancellation()
+                workouts.append(try decoder.decode(HealthWorkout.self, from: row.payload))
+            }
+            workouts.reverse()
+        }
+        if let range = query.days {
+            let start = range.lowerBound
+            let end = range.upperBound
+            let request = FetchDescriptor<StoredHealthDay>(
+                predicate: #Predicate { row in row.date >= start && row.date < end },
+                sortBy: [SortDescriptor(\.date)])
+            try context.enumerate(request, batchSize: 256) { row in
+                try Task.checkCancellation()
+                days.append(try decoder.decode(HealthDay.self, from: row.payload))
+            }
+        }
+        return AnalysisRecords(workouts: workouts, days: days)
     }
 
 }
