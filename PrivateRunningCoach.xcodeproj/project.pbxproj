@@ -115,6 +115,7 @@
 		365CAB04F866BC5A62C868BD /* HealthParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40162EB6590ECB6106883B14 /* HealthParser.swift */; };
 		12D55FC2915D0D10788BAA67 /* SampleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */; };
 		2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */; };
+		7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09EBDD701906ACC9D684D63 /* HealthRepository.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -306,6 +307,7 @@
 		40162EB6590ECB6106883B14 /* HealthParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthParser.swift; sourceTree = "<group>"; };
 		E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleStore.swift; sourceTree = "<group>"; };
 		2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAggregation.swift; sourceTree = "<group>"; };
+		A09EBDD701906ACC9D684D63 /* HealthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepository.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -436,6 +438,7 @@
 				40162EB6590ECB6106883B14 /* HealthParser.swift */,
 				E5EA459EAE4A1D00A4A372E5 /* SampleStore.swift */,
 				2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */,
+				A09EBDD701906ACC9D684D63 /* HealthRepository.swift */,
 			); path = Health; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
@@ -522,6 +525,7 @@
 				365CAB04F866BC5A62C868BD /* HealthParser.swift in Sources */,
 				12D55FC2915D0D10788BAA67 /* SampleStore.swift in Sources */,
 				2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */,
+				7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */,
 				45ED9C0794339E023D2159D8 /* ChatPromptBuilder.swift in Sources */,
 				DFC031A25DD14E73A9F04A90 /* ChatTypes.swift in Sources */,
 				0D99410695B71EABAB221FDD /* ChatViewModel.swift in Sources */,
