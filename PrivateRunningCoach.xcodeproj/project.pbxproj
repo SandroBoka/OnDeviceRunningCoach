@@ -109,6 +109,7 @@
 		};
 		90409310405F937AB96536EC /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 2813C5FE7D7CD5012D308F53 /* ZIPFoundation */; };
 		9513D6BA82624FB393CECDBF /* AnalysisRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D85E89623004C5E8C8FF3D7 /* AnalysisRequest.swift */; };
+		317A7E1E2A954D6E87440162 /* AnalysisResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CD99F710C04A98943FC816 /* AnalysisResult.swift */; };
 		0566A7ECA3A458919A1821AA /* HealthDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9522F64E75BC589CB5E1B528 /* HealthDay.swift */; };
 		B0DFC75FC4505E888AAD1288 /* HealthFailure.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40537D9965EC59D48BF3861C /* HealthFailure.swift */; };
 		12D5A2150B765510B09F71E3 /* HealthMetric.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67BC7622D49E5290A49D0EDD /* HealthMetric.swift */; };
@@ -123,9 +124,14 @@
 		ED1AEB85F2FF5E92BA6B50E4 /* StoredHealthReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B96E369AB0549A95BE3D16 /* StoredHealthReport.swift */; };
 		A24EB0DB91FD5D1F931E0724 /* StoredHealthWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8D6F38FD5B5A72904F954C /* StoredHealthWorkout.swift */; };
 		A7CE4D3DF6E94CB69408297A /* AnalysisReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BEA9DA24CF04029B67C5EA2 /* AnalysisReading.swift */; };
+		291D3AFF470C4F07938C13AF /* SyntheticAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5916DB913DB2446A80F4DCA0 /* SyntheticAnalysis.swift */; };
 		7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09EBDD701906ACC9D684D63 /* HealthRepository.swift */; };
 		2638A55DA7F65F98BF010ABD /* HealthRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */; };
 		E91F31E859B054F9A48F3EBE /* HealthSummaryReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */; };
+		0C630B3781B0465DB51E81B9 /* AnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A9CA77C6B44A6489783535 /* AnalysisService.swift */; };
+		E724B1D6BF2142D7A3990DB2 /* PeriodAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E926DB52BB04D93A85A5C94 /* PeriodAnalysis.swift */; };
+		BBE965750EFD408D8C54B93E /* RunningAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2082084772F49818CB8E653 /* RunningAnalysis.swift */; };
+		F1C8E71B7AE7478A850BF0A7 /* SleepAnalysis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0386BD77D2AE40C3B969E4E2 /* SleepAnalysis.swift */; };
 		2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */; };
 		BBB3FB71432C6B3B7B646F8B /* HealthArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522D1AF081000DFD9E9CD913 /* HealthArchive.swift */; };
 		DDCC99B150FD5EC19111DCFC /* HealthImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91D748FD0375F0EAFC44BE9 /* HealthImportService.swift */; };
@@ -152,6 +158,8 @@
 		262809A251AE80AB9CCBB526 /* WorkoutListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858282BBEFF26C002BB996B4 /* WorkoutListView.swift */; };
 		F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B212A1A078F08BA412E5D /* HealthImportTests.swift */; };
 		49AF245074B848BDBDE1A890 /* AnalysisScopeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DCAF78A38474E99B2837729 /* AnalysisScopeTests.swift */; };
+		D3F903920F044960828A53FC /* AnalysisTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835D0A280F36441DA6A51695 /* AnalysisTests.swift */; };
+		D57C498F59BD40F1871FC20A /* AnalysisServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 850F005A5DAE4DAA800735EC /* AnalysisServiceTests.swift */; };
 		964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */; };
 		1B742BE2D3C15F18960A2527 /* HealthHistoryViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */; };
 		247BBEE2A83841A99DF16F90 /* SyntheticHealth.zip in Resources */ = {isa = PBXBuildFile; fileRef = 687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */; };
@@ -358,6 +366,7 @@
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 		1D85E89623004C5E8C8FF3D7 /* AnalysisRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisRequest.swift; sourceTree = "<group>"; };
+		33CD99F710C04A98943FC816 /* AnalysisResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisResult.swift; sourceTree = "<group>"; };
 		9522F64E75BC589CB5E1B528 /* HealthDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDay.swift; sourceTree = "<group>"; };
 		40537D9965EC59D48BF3861C /* HealthFailure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthFailure.swift; sourceTree = "<group>"; };
 		67BC7622D49E5290A49D0EDD /* HealthMetric.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMetric.swift; sourceTree = "<group>"; };
@@ -372,9 +381,14 @@
 		B5B96E369AB0549A95BE3D16 /* StoredHealthReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthReport.swift; sourceTree = "<group>"; };
 		1C8D6F38FD5B5A72904F954C /* StoredHealthWorkout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredHealthWorkout.swift; sourceTree = "<group>"; };
 		1BEA9DA24CF04029B67C5EA2 /* AnalysisReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisReading.swift; sourceTree = "<group>"; };
+		5916DB913DB2446A80F4DCA0 /* SyntheticAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntheticAnalysis.swift; sourceTree = "<group>"; };
 		A09EBDD701906ACC9D684D63 /* HealthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepository.swift; sourceTree = "<group>"; };
 		79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRepositoryProtocol.swift; sourceTree = "<group>"; };
 		C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSummaryReading.swift; sourceTree = "<group>"; };
+		63A9CA77C6B44A6489783535 /* AnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisService.swift; sourceTree = "<group>"; };
+		9E926DB52BB04D93A85A5C94 /* PeriodAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodAnalysis.swift; sourceTree = "<group>"; };
+		C2082084772F49818CB8E653 /* RunningAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningAnalysis.swift; sourceTree = "<group>"; };
+		0386BD77D2AE40C3B969E4E2 /* SleepAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepAnalysis.swift; sourceTree = "<group>"; };
 		2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAggregation.swift; sourceTree = "<group>"; };
 		522D1AF081000DFD9E9CD913 /* HealthArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthArchive.swift; sourceTree = "<group>"; };
 		C91D748FD0375F0EAFC44BE9 /* HealthImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportService.swift; sourceTree = "<group>"; };
@@ -401,6 +415,8 @@
 		858282BBEFF26C002BB996B4 /* WorkoutListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutListView.swift; sourceTree = "<group>"; };
 		D07B212A1A078F08BA412E5D /* HealthImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportTests.swift; sourceTree = "<group>"; };
 		5DCAF78A38474E99B2837729 /* AnalysisScopeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisScopeTests.swift; sourceTree = "<group>"; };
+		835D0A280F36441DA6A51695 /* AnalysisTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisTests.swift; sourceTree = "<group>"; };
+		850F005A5DAE4DAA800735EC /* AnalysisServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisServiceTests.swift; sourceTree = "<group>"; };
 		3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthCalculationTests.swift; sourceTree = "<group>"; };
 		0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistoryViewModelTests.swift; sourceTree = "<group>"; };
 		687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SyntheticHealth.zip"; sourceTree = "<group>"; };
@@ -575,6 +591,8 @@
 			isa = PBXGroup;
 			children = (
 				5DCAF78A38474E99B2837729 /* AnalysisScopeTests.swift */,
+				835D0A280F36441DA6A51695 /* AnalysisTests.swift */,
+				850F005A5DAE4DAA800735EC /* AnalysisServiceTests.swift */,
 				3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */,
 				0CC1E1DC54715809B0DF3AB5 /* HealthHistoryViewModelTests.swift */,
 				D07B212A1A078F08BA412E5D /* HealthImportTests.swift */,
@@ -635,6 +653,7 @@
 			isa = PBXGroup;
 			children = (
 				1D85E89623004C5E8C8FF3D7 /* AnalysisRequest.swift */,
+				33CD99F710C04A98943FC816 /* AnalysisResult.swift */,
 				9522F64E75BC589CB5E1B528 /* HealthDay.swift */,
 				40537D9965EC59D48BF3861C /* HealthFailure.swift */,
 				67BC7622D49E5290A49D0EDD /* HealthMetric.swift */,
@@ -663,6 +682,7 @@
 			isa = PBXGroup;
 			children = (
 				1BEA9DA24CF04029B67C5EA2 /* AnalysisReading.swift */,
+				5916DB913DB2446A80F4DCA0 /* SyntheticAnalysis.swift */,
 				A09EBDD701906ACC9D684D63 /* HealthRepository.swift */,
 				79DC40A0CB2452F2A09D2ABA /* HealthRepositoryProtocol.swift */,
 				C9B3D93A40FE595FBEC0BFC9 /* HealthSummaryReading.swift */,
@@ -673,6 +693,10 @@
 		558C06868BAB586286649F4F /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				63A9CA77C6B44A6489783535 /* AnalysisService.swift */,
+				9E926DB52BB04D93A85A5C94 /* PeriodAnalysis.swift */,
+				C2082084772F49818CB8E653 /* RunningAnalysis.swift */,
+				0386BD77D2AE40C3B969E4E2 /* SleepAnalysis.swift */,
 				2AA27149DEA53E62CBB6977E /* HealthAggregation.swift */,
 				522D1AF081000DFD9E9CD913 /* HealthArchive.swift */,
 				C91D748FD0375F0EAFC44BE9 /* HealthImportService.swift */,
@@ -834,6 +858,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9513D6BA82624FB393CECDBF /* AnalysisRequest.swift in Sources */,
+				317A7E1E2A954D6E87440162 /* AnalysisResult.swift in Sources */,
 				0566A7ECA3A458919A1821AA /* HealthDay.swift in Sources */,
 				B0DFC75FC4505E888AAD1288 /* HealthFailure.swift in Sources */,
 				12D5A2150B765510B09F71E3 /* HealthMetric.swift in Sources */,
@@ -848,9 +873,14 @@
 				ED1AEB85F2FF5E92BA6B50E4 /* StoredHealthReport.swift in Sources */,
 				A24EB0DB91FD5D1F931E0724 /* StoredHealthWorkout.swift in Sources */,
 				A7CE4D3DF6E94CB69408297A /* AnalysisReading.swift in Sources */,
+				291D3AFF470C4F07938C13AF /* SyntheticAnalysis.swift in Sources */,
 				7089A64448A0D16E749D840A /* HealthRepository.swift in Sources */,
 				2638A55DA7F65F98BF010ABD /* HealthRepositoryProtocol.swift in Sources */,
 				E91F31E859B054F9A48F3EBE /* HealthSummaryReading.swift in Sources */,
+				0C630B3781B0465DB51E81B9 /* AnalysisService.swift in Sources */,
+				E724B1D6BF2142D7A3990DB2 /* PeriodAnalysis.swift in Sources */,
+				BBE965750EFD408D8C54B93E /* RunningAnalysis.swift in Sources */,
+				F1C8E71B7AE7478A850BF0A7 /* SleepAnalysis.swift in Sources */,
 				2EFF77C69F788B30A4C06048 /* HealthAggregation.swift in Sources */,
 				BBB3FB71432C6B3B7B646F8B /* HealthArchive.swift in Sources */,
 				DDCC99B150FD5EC19111DCFC /* HealthImportService.swift in Sources */,
@@ -916,6 +946,8 @@
 			files = (
 				F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */,
 				49AF245074B848BDBDE1A890 /* AnalysisScopeTests.swift in Sources */,
+				D3F903920F044960828A53FC /* AnalysisTests.swift in Sources */,
+				D57C498F59BD40F1871FC20A /* AnalysisServiceTests.swift in Sources */,
 				964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */,
 				1B742BE2D3C15F18960A2527 /* HealthHistoryViewModelTests.swift in Sources */,
 				55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */,

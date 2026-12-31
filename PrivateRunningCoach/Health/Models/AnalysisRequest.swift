@@ -113,6 +113,10 @@ struct AnalysisRequest: Sendable {
 
         guard intent.metrics.isEmpty || !metrics.isEmpty else { return "Choose at least one metric." }
 
+        if intent == .compareRun, metrics == [.distance] {
+            return "Choose pace, heart rate or power to compare runs."
+        }
+
         guard sport == nil || intent == .activity else { return "Only Activity Summary accepts a sport." }
 
         if let planDays, intent != .plan || planDays < 1 {
@@ -132,6 +136,7 @@ struct AnalysisRequest: Sendable {
 
         case nil: break
         }
+
         if case .rolling(let n, _) = history, !(1...36_525).contains(n) {
             return "Enter a rolling length from 1 to 36,525."
         }
