@@ -29,7 +29,9 @@ struct HealthWorkout: Codable, Identifiable, Sendable, Equatable {
     var elapsed: Double { end.timeIntervalSince(start) }
     var running: Bool { sport == "Running" }
     var pace: Double? {
+
         guard running, let active, let distance, distance > 0 else { return nil }
+
         return active / distance
     }
 

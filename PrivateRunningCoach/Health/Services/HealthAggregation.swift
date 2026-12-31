@@ -19,7 +19,9 @@ enum HealthAggregation {
             let key = Key(sport: workout.sport, start: workout.start, end: workout.end)
             if let existing = unique[key] {
                 quality.duplicateWorkouts += 1
+
                 if existing.summary.completeness >= workout.completeness { continue }
+
             }
             unique[key] = draft
         }
@@ -38,7 +40,9 @@ enum HealthAggregation {
                     sorted[i].summary.overlap = true
                     sorted[previous].summary.overlap = true
                 }
+
                 if end >= workout.end { continue }
+
             }
             latestEnd[workout.sport] = i
         }
@@ -49,6 +53,7 @@ enum HealthAggregation {
     private static func fill(_ draft: WorkoutDraft, using samples: SampleStore) throws -> HealthWorkout {
         var workout = draft.summary
         workout.priorSleep = try samples.sleepHours(day: HealthTime.day(workout.start), before: workout.start)
+
         guard let source = draft.source else { return workout }
 
         func values(_ metric: HealthMetric) throws -> (mean: Double, max: Double)? {
@@ -103,7 +108,9 @@ enum HealthAggregation {
             sports[workout.sport, default: 0] += 1
             counts[HealthTime.day(workout.start), default: 0] += 1
             try progress.update(.workouts, Double(workouts.count) / Double(drafts.count))
+
             guard workout.running else { continue }
+
             if workout.priorSleep != nil { coveredSleep += 1 }
             if workout.averageHR != nil { coveredHR += 1 }
             if !workout.overlap, let km = workout.distance, km > 0 {
@@ -131,7 +138,9 @@ enum HealthAggregation {
             days.append(day)
             date = HealthTime.advance(date, days: 1)
         }
+
         guard !workouts.isEmpty || !quality.coverage.isEmpty else { throw HealthFailure.empty }
+
         let runs = sports["Running", default: 0]
         let report = HealthReport(
             period: parsed.period, exportDate: parsed.export, importedAt: Date(),

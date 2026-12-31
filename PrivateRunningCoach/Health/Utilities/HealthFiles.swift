@@ -16,10 +16,12 @@ enum HealthFiles {
         let values = try directory.resourceValues(forKeys: [
             .volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey,
         ])
+
         guard
             let space = values.volumeAvailableCapacityForImportantUsage
                 ?? values.volumeAvailableCapacity.map(Int64.init),
             space > bytes + 128 * 1024 * 1024
         else { throw HealthFailure.space }
+
     }
 }

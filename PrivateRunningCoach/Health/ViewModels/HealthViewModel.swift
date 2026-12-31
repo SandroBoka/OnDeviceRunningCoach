@@ -37,7 +37,9 @@ final class HealthViewModel {
     }
 
     func restore() {
+
         guard !busy else { return }
+
         begin(.restoring) {
             self.report = try await self.repository.recover()
             self.period = self.report?.period ?? .six
@@ -46,7 +48,9 @@ final class HealthViewModel {
     }
 
     func requestImport() {
+
         guard !busy, model?.busy != true else { return }
+
         if report != nil {
             confirmation = .replace
         } else if modelLoaded {
@@ -58,7 +62,9 @@ final class HealthViewModel {
 
     func confirmed(_ action: Confirmation) {
         confirmation = nil
+
         guard !busy else { return }
+
         switch action {
         case .replace, .unload:
             pickingFile = true
@@ -75,7 +81,9 @@ final class HealthViewModel {
 
     func picked(_ result: Result<URL, Error>) {
         pickingFile = false
+
         guard !busy else { return }
+
         switch result {
         case .failure(let error):
             if (error as? CocoaError)?.code != .userCancelled, !(error is CancellationError) {
@@ -87,7 +95,9 @@ final class HealthViewModel {
     }
 
     private func startImport(_ file: URL) {
+
         guard model?.busy != true else { return }
+
         progress = HealthProgress()
         let selected = period
         begin(.importing) {
@@ -115,7 +125,9 @@ final class HealthViewModel {
     }
 
     func cancel(reason: HealthFailure? = nil) {
+
         guard activity == .importing else { return }
+
         stopping = true
         failure = reason
         task?.cancel()

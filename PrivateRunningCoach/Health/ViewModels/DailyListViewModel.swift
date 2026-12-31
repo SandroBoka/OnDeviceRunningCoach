@@ -22,7 +22,9 @@ final class DailyListViewModel {
         get { selectedDate ?? report.lastDay }
         set {
             let day = HealthTime.day(newValue)
+
             guard dateRange.contains(day), day != selectedDate else { return }
+
             selectedDate = day
             let days = HealthTime.calendar.dateComponents([.day], from: report.firstDay, to: day)
             page.reset(total: (days.day ?? 0) + 1)

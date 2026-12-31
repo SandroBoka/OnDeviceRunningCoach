@@ -66,9 +66,13 @@ final class ChatViewModel {
 
     var busy: Bool { activity != nil }
     var status: String {
+
         if stopping { return "Stopping" }
+
         if let activity { return activity.rawValue }
+
         if errorMessage != nil { return "Error" }
+
         return loaded == nil ? "Idle" : "Ready"
     }
     var canSend: Bool {
@@ -76,12 +80,16 @@ final class ChatViewModel {
     }
 
     func present(_ destination: Sheet) {
+
         guard !busy else { return }
+
         sheet = destination
     }
 
     func discover() {
+
         guard !busy, loaded == nil else { return }
+
         perform(.discovering) {
             try await self.refresh(preferred: self.defaults.string(forKey: "selectedModel"))
         }
@@ -98,7 +106,9 @@ final class ChatViewModel {
     }
 
     func importResult(_ result: Result<URL, Error>) {
+
         guard !busy, loaded == nil else { return }
+
         switch result {
         case .failure(let error):
             if (error as? CocoaError)?.code != .userCancelled { errorMessage = error.localizedDescription }
@@ -114,7 +124,9 @@ final class ChatViewModel {
     }
 
     func load(_ file: ModelFile) {
+
         guard !busy, loaded == nil, models.contains(file) else { return }
+
         select(file)
         perform(.loading) {
             self.loaded = try await self.engine.load(file, window: self.settings.window)
@@ -122,9 +134,13 @@ final class ChatViewModel {
     }
 
     func changeWindow(_ window: Int) {
+
         guard !busy, settings.window != window, GenerationSettings.windows.contains(window) else { return }
+
         settings.window = window
+
         guard loaded != nil else { return }
+
         loaded = nil
         perform(.loading) {
             self.loaded = try await self.engine.resize(window: window)
@@ -132,12 +148,16 @@ final class ChatViewModel {
     }
 
     func unload() {
+
         guard !busy else { return }
+
         perform(.unloading) { await self.releaseModel() }
     }
 
     func deleteConfirmed(_ file: ModelFile) {
+
         guard !busy, loaded == nil else { return }
+
         pendingDeletion = nil
         perform(.deleting) {
             try await self.store.delete(file)
@@ -146,7 +166,9 @@ final class ChatViewModel {
     }
 
     func changeMode(_ newMode: ChatMode) {
+
         guard !busy, mode != newMode else { return }
+
         swap(&turns, &otherTurns)
         swap(&draft, &otherDraft)
         mode = newMode
@@ -155,7 +177,9 @@ final class ChatViewModel {
     }
 
     func newChat() {
+
         guard !busy else { return }
+
         // Every native context is discarded after its turn, including failed turns.
         turns = []
         otherTurns = []
@@ -168,11 +192,15 @@ final class ChatViewModel {
 
     func countFacts() async {
         let input = facts
+
         guard loaded != nil, !input.isEmpty else { return }
+
         do {
             try await Task.sleep(for: .milliseconds(200))
             let count = try await engine.count(input)
+
             guard !Task.isCancelled, facts == input, loaded != nil else { return }
+
             factTokens = count
         } catch is CancellationError {
             // The editor changed or closed during the debounce interval.
@@ -184,14 +212,18 @@ final class ChatViewModel {
     }
 
     private var backgroundFacts: String {
+
         guard mode == .normal else { return "" }
+
         return [facts, factsProvider?.facts() ?? ""]
             .filter { !$0.isEmpty }
             .joined(separator: "\n")
     }
 
     func send() {
+
         guard canSend else { return }
+
         let request = ChatRequest(
             mode: mode, question: draft, settings: settings,
             system: systemPrompt, facts: backgroundFacts, history: turns)
@@ -227,7 +259,9 @@ final class ChatViewModel {
     }
 
     func retry(_ turn: Turn) {
+
         guard !busy, draft.isEmpty else { return }
+
         draft = turn.question
         errorMessage = nil
     }
@@ -237,7 +271,9 @@ final class ChatViewModel {
     }
 
     func stop() {
+
         guard activity == .generating || activity == .importing || activity == .loading else { return }
+
         stopping = true
         operation?.cancel()
     }
@@ -281,7 +317,9 @@ final class ChatViewModel {
 
     /// Keep conflicting actions disabled until native cleanup and event delivery both finish.
     private func perform(_ activity: Activity, work: @escaping @MainActor () async throws -> Void) {
+
         guard !busy else { return }
+
         errorMessage = nil
         self.activity = activity
         operation = Task {

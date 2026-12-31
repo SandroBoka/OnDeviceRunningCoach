@@ -24,10 +24,13 @@ enum HealthTime {
             period == .all
             ? earliest.map(day)
             : calendar.date(byAdding: .month, value: -period.rawValue, to: stop)
+
         guard let first, first < stop else { throw HealthFailure.empty }
+
         guard calendar.dateComponents([.day], from: first, to: stop).day ?? .max <= 36_525 else {
             throw HealthFailure.limit
         }
+
         return first..<stop
     }
 }

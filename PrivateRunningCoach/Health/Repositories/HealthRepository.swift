@@ -36,33 +36,43 @@ actor HealthRepository: HealthRepositoryProtocol {
         } catch {
             throw HealthFailure.storage
         }
+
         guard let id = UUID(uuidString: text) else { throw HealthFailure.storage }
+
         return root.appending(path: id.uuidString, directoryHint: .isDirectory)
     }
 
     private func clean(except active: URL?) throws {
         for item in try files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil) {
+
             guard item.lastPathComponent != active?.lastPathComponent,
                 item.lastPathComponent != pointer.lastPathComponent
             else { continue }
+
             // This directory belongs exclusively to the health repository.
             try files.removeItem(at: item)
         }
     }
 
     private func current() throws -> ModelContainer? {
+
         if let activeStore { return activeStore }
+
         guard let folder = try selectedFolder() else { return nil }
+
         guard files.fileExists(atPath: folder.appending(component: "summaries.store").path) else {
             throw HealthFailure.storage
         }
+
         let store = try container(in: folder)
         activeStore = store
         return store
     }
 
     func report() throws -> HealthReport? {
+
         guard let store = try current() else { return nil }
+
         return try readReport(in: store)
     }
 
@@ -75,18 +85,24 @@ actor HealthRepository: HealthRepositoryProtocol {
     private func readReport(in store: ModelContainer) throws -> HealthReport {
         let context = ModelContext(store)
         let rows = try context.fetch(FetchDescriptor<StoredHealthReport>())
+
         guard rows.count == 1, let row = rows.first else { throw HealthFailure.storage }
+
         let report = try JSONDecoder().decode(HealthReport.self, from: row.payload)
+
         guard try context.fetchCount(FetchDescriptor<StoredHealthDay>()) == report.days,
             try context.fetchCount(FetchDescriptor<StoredHealthWorkout>()) == report.workoutCount
         else {
             throw HealthFailure.storage
         }
+
         return report
     }
 
     func workouts(sport: String? = nil, on date: Date? = nil, offset: Int = 0) throws -> [HealthWorkout] {
+
         guard let store = try current() else { return [] }
+
         let start = date.map(HealthTime.day) ?? Date.distantPast
         let end = date.map { HealthTime.advance(HealthTime.day($0), days: 1) } ?? Date.distantFuture
         let filter = sport ?? ""
@@ -103,7 +119,9 @@ actor HealthRepository: HealthRepositoryProtocol {
     }
 
     func days(through date: Date? = nil, offset: Int = 0) throws -> [HealthDay] {
+
         guard let store = try current() else { return [] }
+
         let limit = date.map(HealthTime.day) ?? Date.distantFuture
         var fetch = FetchDescriptor<StoredHealthDay>(
             predicate: #Predicate { row in row.date <= limit },
@@ -134,7 +152,9 @@ actor HealthRepository: HealthRepositoryProtocol {
             let store = try container(in: folder)
             try save(snapshot, in: store, progress: reporter)
             let verified = try readReport(in: store)
+
             guard snapshot.report == verified else { throw HealthFailure.storage }
+
             // SwiftData creates SQLite sidecars. Protect those as well as the directory.
             for item in try files.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) {
                 try files.setAttributes(
@@ -149,7 +169,9 @@ actor HealthRepository: HealthRepositoryProtocol {
             try? clean(except: folder)
             return verified
         } catch {
+
             if error is CancellationError || Task.isCancelled { throw CancellationError() }
+
             throw HealthFailure.classify(error, fallback: .storage)
         }
     }

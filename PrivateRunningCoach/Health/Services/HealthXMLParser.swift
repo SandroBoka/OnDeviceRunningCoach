@@ -65,13 +65,17 @@ final class HealthXMLParser: NSObject, XMLParserDelegate {
         // A normal export has its date in the header. If it comes later, locate it
         // before filtering any measurements so diagnostics are also order-independent.
         try read(file, pass: .locateDate)
+
         guard let export else { throw HealthFailure.exportDate }
+
         stop = HealthTime.day(export)
         if period != .all {
             first = try HealthTime.window(export: export, period: period, earliest: nil).lowerBound
         }
         try read(file, pass: .measurements)
+
         guard dateCount == 1 else { throw HealthFailure.exportDate }
+
         let window = try HealthTime.window(export: export, period: period, earliest: earliest)
         return ParsedHealth(
             export: export, period: period, window: window, workouts: workouts, quality: quality)
@@ -80,16 +84,22 @@ final class HealthXMLParser: NSObject, XMLParserDelegate {
     private func read(_ file: URL, pass: Pass) throws {
         self.pass = pass
         depth = 0
+
         guard let stream = InputStream(url: file) else { throw HealthFailure.unavailable }
+
         let parser = XMLParser(stream: stream)
         parser.delegate = self
         parser.shouldResolveExternalEntities = false
         parser.externalEntityResolvingPolicy = .never
         let parsed = parser.parse()
         try Task.checkCancellation()
+
         if let failure { throw failure }
+
         if pass == .locateDate, export != nil { return }
+
         guard parsed, parser.parserError == nil, depth == 0 else { throw HealthFailure.malformed }
+
     }
 
     func parser(
@@ -99,22 +109,32 @@ final class HealthXMLParser: NSObject, XMLParserDelegate {
         do {
             try Task.checkCancellation()
             depth += 1
+
             guard depth <= 64, a.count <= 256 else { throw HealthFailure.limit }
+
             if depth == 1 {
+
                 guard name == "HealthData" else { throw HealthFailure.unsupported }
+
             } else if depth == 2 {
+
                 if pass == .locateDate {
                     if name == "ExportDate" {
+
                         guard let date = timestamps.parse(a["value"]) else { throw HealthFailure.exportDate }
+
                         export = date
                         parser.abortParsing()
                     }
                     return
                 }
+
                 switch name {
                 case "ExportDate":
                     dateCount += 1
+
                     guard dateCount == 1 else { throw HealthFailure.exportDate }
+
                     return
                 case "Workout":
                     quality.workouts += 1
@@ -160,7 +180,9 @@ final class HealthXMLParser: NSObject, XMLParserDelegate {
     }
 
     func parser(_ parser: XMLParser, parseErrorOccurred parseError: Error) {
+
         if pass == .locateDate && export != nil { return }
+
         if failure == nil { failure = HealthFailure.malformed }
     }
 
@@ -170,62 +192,83 @@ final class HealthXMLParser: NSObject, XMLParserDelegate {
         if let device = a["device"], let field = device.range(of: "model:") {
             model = String(device[field.upperBound...].prefix { $0 != "," && $0 != ">" })
         }
+
         guard name.utf8.count + model.utf8.count <= 4096 else { throw HealthFailure.limit }
+
         let key = Source(name: name, model: model)
+
         if let existing = sources[key] { return existing }
+
         guard sources.count < 4096 else { throw HealthFailure.limit }
+
         let id = sources.count + 1
         sources[key] = id
         return id
     }
 
     private func day(of date: Date) -> Date {
+
         if let cachedDay, cachedDay.contains(date) { return cachedDay.lowerBound }
+
         let day = HealthTime.day(date)
         cachedDay = day..<HealthTime.advance(day, days: 1)
         return day
     }
 
     private func record(_ a: [String: String]) throws {
+
         guard let metric = Self.metricIdentifiers[a["type"] ?? ""] else {
             quality.unsupportedRecords += 1
             return
         }
+
         guard let start = timestamps.parse(a["startDate"]) else {
             quality.invalidDates += 1
             return
         }
+
         var end = start
         var value = 0.0
         if metric == .sleep {
+
             guard Self.asleep.contains(a["value"] ?? "") else {
                 quality.ignoredSleep += 1
                 return
             }
+
             guard let finish = timestamps.parse(a["endDate"]), finish > start else {
                 quality.invalidDates += 1
                 return
             }
+
             end = finish
+
             if let first, end <= HealthTime.advance(HealthTime.noon(first), days: -1) {
                 quality.outsidePeriod += 1
                 return
             }
+
         } else {
+
             if let first, start < first {
                 quality.outsidePeriod += 1
                 return
             }
+
         }
+
         if let stop, start >= stop {
             quality.outsidePeriod += 1
             return
         }
+
         if metric != .sleep {
+
             guard
                 let number = HealthUnit.metric(metric)
                     .convert(a["value"], a["unit"], quality: &quality, allowZero: metric.additive)
             else { return }
+
             value = number
             if metric.additive { end = timestamps.parse(a["endDate"]) ?? start }
         }
@@ -237,17 +280,21 @@ final class HealthXMLParser: NSObject, XMLParserDelegate {
     }
 
     private func workout(_ a: [String: String]) throws -> WorkoutDraft? {
+
         guard let start = timestamps.parse(a["startDate"]), let end = timestamps.parse(a["endDate"]),
             start < end, let stop, end <= stop
         else {
             quality.invalidWorkouts += 1
             return nil
         }
+
         if let first, start < first {
             quality.outsidePeriod += 1
             return nil
         }
+
         guard workouts.count < 100_000 else { throw HealthFailure.limit }
+
         let rawSport = a["workoutActivityType"] ?? ""
         let prefix = "HKWorkoutActivityType"
         let sport = rawSport.hasPrefix(prefix) ? String(rawSport.dropFirst(prefix.count)) : rawSport

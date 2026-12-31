@@ -57,11 +57,14 @@ struct WelcomeView: View {
     }
 
     private var title: String {
+
         if chat.loaded != nil { return chat.mode == .normal ? "Start a conversation" : "Run a benchmark" }
+
         return chat.selected == nil ? "Private Running Coach" : "Qwen3.5 4B"
     }
 
     private var detail: String {
+
         if chat.loaded != nil {
             return chat.mode == .normal
                 ? "Ask a question or add background facts for this chat. Messages stay in memory."
@@ -71,6 +74,7 @@ struct WelcomeView: View {
         if let file = chat.selected {
             return "\(file.id)\n\(file.bytes.formatted(.byteCount(style: .file))) on this device"
         }
+
         return "Import Qwen3.5 4B from Files once to chat offline. Your conversations stay on this device."
     }
 

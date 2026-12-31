@@ -40,14 +40,17 @@ final class LlamaSession {
             if !gpu { params.devices = devices }
             return llama_model_load_from_file(file.url.path, params)
         }
+
         guard let loaded else {
             try Task.checkCancellation()
             throw CoachError("Qwen could not load. Check available memory and try again.")
         }
+
         guard let vocab = llama_model_get_vocab(loaded) else {
             llama_model_free(loaded)
             throw CoachError.tokenizer
         }
+
         model = loaded
         usesGPU = gpu
         tokenizer = QwenTokenizer(vocabulary: vocab)
@@ -61,7 +64,9 @@ final class LlamaSession {
     private static func checkMemory() throws {
         #if !targetEnvironment(simulator)
         let available = os_proc_available_memory()
+
         if available > 0 && available < 512 * 1024 * 1024 { throw CoachError.memory }
+
         #endif
     }
 
@@ -69,9 +74,11 @@ final class LlamaSession {
         discardContext()
         try Task.checkCancellation()
         try Self.checkMemory()
+
         guard GenerationSettings.windows.contains(window), window <= llama_model_n_ctx_train(model) else {
             throw CoachError("This context window is unsupported. Choose a smaller size.")
         }
+
         var params = llama_context_default_params()
         params.n_ctx = UInt32(window)
         params.n_batch = UInt32(Self.batchSize)
@@ -81,7 +88,9 @@ final class LlamaSession {
         params.offload_kqv = usesGPU
         params.op_offload = usesGPU
         params.abort_callback = { _ in Task.isCancelled }
+
         guard let newContext = llama_init_from_model(model, params) else { throw CoachError.memory }
+
         context = newContext
         return Int(llama_n_ctx_seq(newContext))
     }

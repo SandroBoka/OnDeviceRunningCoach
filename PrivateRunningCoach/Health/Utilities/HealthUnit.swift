@@ -56,12 +56,14 @@ enum HealthUnit {
         let oxygen: Bool
         if case .metric(.oxygen) = self { oxygen = true } else { oxygen = false }
         let key = (unit?.utf8.count ?? 0) <= 128 ? (unit ?? "").lowercased().filter { !$0.isWhitespace } : ""
+
         guard let factor = factor(key) else {
             // Diagnostics use a fixed metric label, never an arbitrary string from the file.
             quality.unsupportedUnits[name, default: 0] += 1
             if oxygen { quality.oxygenUnsupported += 1 }
             return nil
         }
+
         guard let text, text.utf8.count <= 64, let number = Double(text),
             (number * factor).isFinite, number * factor > 0 || (allowZero && number == 0)
         else {
@@ -69,6 +71,7 @@ enum HealthUnit {
             if oxygen { quality.oxygenInvalid += 1 }
             return nil
         }
+
         if oxygen { quality.oxygenProcessed += 1 }
         return number * factor
     }

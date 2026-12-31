@@ -12,6 +12,8 @@ In SwiftUI, place `body` before all other computed properties, including private
 
 Leave one blank line between adjacent functions, including short helpers and protocol methods. In SwiftUI, separate sibling sections and components with one blank line in lists, stacks, toolbars and other view builders. Put each view modifier on its own new line directly below the view or preceding modifier. Keep arguments such as `.headline` with their modifier.
 
+Leave exactly one blank line before and after each `guard` statement and each `if` that exits early with `return`, `throw`, `break` or `continue`. Apply this even at the start or end of a block. Adjacent checks share one blank line.
+
 ## Project structure
 
 Group Swift files by feature first (`Chat` or `Health`), then by responsibility. Keep views, view models, models, services, persistence, repositories and utilities in their respective feature directories where applicable. Keep Xcode groups in sync with the filesystem. Put feature tests in the matching directory under `PrivateRunningCoachTests`.

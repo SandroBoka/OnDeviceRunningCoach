@@ -12,9 +12,11 @@ final class HealthProgressReporter {
     func update(_ stage: HealthProgress.Stage, _ fraction: Double? = nil, counts: HealthQuality? = nil) throws
     {
         try Task.checkCancellation()
+
         guard stage != state.stage || last.duration(to: .now) >= .milliseconds(150) || fraction == 1 else {
             return
         }
+
         last = .now
         state.stage = stage
         state.fraction = fraction

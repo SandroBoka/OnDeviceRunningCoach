@@ -13,7 +13,9 @@ extension ChatViewModel: ModelLifecycle {
     var isLoaded: Bool { loaded != nil }
 
     func unloadIfNeeded() async {
+
         guard isLoaded else { return }
+
         unload()
         await operation?.value
     }

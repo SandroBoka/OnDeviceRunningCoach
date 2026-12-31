@@ -14,7 +14,9 @@ struct HealthImportService: HealthSnapshotSource {
         do {
             xml = try HealthArchive(progress: progress).stage(file, in: scratch)
         } catch {
+
             if error is CancellationError { throw error }
+
             throw HealthFailure.classify(error, fallback: .unavailable)
         }
         let result = try autoreleasepool {

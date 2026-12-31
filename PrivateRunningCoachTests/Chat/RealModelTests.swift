@@ -7,9 +7,11 @@ final class RealModelTests: XCTestCase {
 
     private static func seededFile() async throws -> ModelFile {
         let files = try await ModelStore().discover()
+
         guard let file = files.first(where: { $0.id == "Qwen3.5-4B-Q4_K_M.gguf" }) else {
             throw XCTSkip("No seeded GGUF. Run Scripts/seed-simulator.sh to enable real inference.")
         }
+
         return file
     }
 
@@ -46,7 +48,9 @@ final class RealModelTests: XCTestCase {
         chat.load(file)
         await chat.operation?.value
         XCTAssertNil(chat.errorMessage)
+
         guard chat.loaded?.context == 2048 else { return XCTFail("Could not load real GGUF") }
+
         chat.settings.maximum = 128
 
         func ask(_ prompt: String) async throws -> String {

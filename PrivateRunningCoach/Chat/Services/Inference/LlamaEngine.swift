@@ -27,7 +27,9 @@ actor LlamaEngine: InferenceEngine {
     }
 
     func resize(window: Int) throws -> LoadedModel {
+
         guard let session, let loaded else { throw CoachError.unloaded }
+
         do {
             let size = try session.makeContext(window: window)
             let info = LoadedModel(
@@ -46,12 +48,16 @@ actor LlamaEngine: InferenceEngine {
     }
 
     func count(_ text: String) throws -> Int {
+
         guard let session else { throw CoachError.unloaded }
+
         return try session.tokenizer.encode(text, special: false).count
     }
 
     func generate(_ request: ChatRequest, emit: @Sendable (GenerationEvent) -> Void) throws {
+
         guard let session, let loaded else { throw CoachError.unloaded }
+
         let start = ProcessInfo.processInfo.systemUptime
         var metrics = ResponseMetrics()
         // Never reuse KV or recurrent state, even after cancellation or an error.
@@ -65,7 +71,9 @@ actor LlamaEngine: InferenceEngine {
             if session.context == nil {
                 _ = try session.makeContext(window: request.settings.window)
             }
+
             guard let context = session.context else { throw CoachError.memory }
+
             let builder = ChatPromptBuilder(tokenize: session.tokenizer.encode)
             let prompt = try builder.prepare(
                 request, context: min(Int(llama_n_ctx_seq(context)), loaded.context))
@@ -89,9 +97,11 @@ actor LlamaEngine: InferenceEngine {
         tokenizer: QwenTokenizer, start: TimeInterval, metrics: inout ResponseMetrics,
         emit: @Sendable (GenerationEvent) -> Void
     ) throws {
+
         guard let sampler = llama_sampler_chain_init(llama_sampler_chain_default_params()) else {
             throw CoachError.memory
         }
+
         defer { llama_sampler_free(sampler) }
         if settings.temperature == 0 {
             llama_sampler_chain_add(sampler, llama_sampler_init_greedy())
@@ -113,7 +123,9 @@ actor LlamaEngine: InferenceEngine {
         }
 
         func publish(_ text: String) {
+
             guard !text.isEmpty else { return }
+
             if metrics.firstText == nil { metrics.firstText = ProcessInfo.processInfo.systemUptime - start }
             emit(.text(text))
         }
@@ -122,21 +134,26 @@ actor LlamaEngine: InferenceEngine {
             try Task.checkCancellation()
             let token = llama_sampler_sample(sampler, context, -1)
             try Task.checkCancellation()
+
             guard token >= 0 else { throw CoachError.decode }
+
             if llama_vocab_is_eog(tokenizer.vocabulary, token) {
                 metrics.finish = .end
                 break
             }
+
             let now = ProcessInfo.processInfo.systemUptime
             firstSample = firstSample ?? now
             lastSample = now
             metrics.generated += 1
             let bytes = try tokenizer.bytes(for: token)
             try publish(visible.accept(stream.append(bytes)))
+
             if index + 1 == settings.maximum {
                 metrics.finish = .limit
                 break
             }
+
             try decoder.process([token])
         }
         publish(visible.finish())

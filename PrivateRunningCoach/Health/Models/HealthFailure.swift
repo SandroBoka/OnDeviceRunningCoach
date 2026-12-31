@@ -22,13 +22,17 @@ enum HealthFailure: String, LocalizedError, Sendable {
     var errorDescription: String? { rawValue }
 
     static func classify(_ error: Error, fallback: Self) -> Self {
+
         if let failure = error as? Self { return failure }
+
         let ns = error as NSError
+
         if (ns.domain == NSCocoaErrorDomain && ns.code == NSFileWriteOutOfSpaceError)
             || (ns.domain == NSPOSIXErrorDomain && ns.code == Int(ENOSPC))
         {
             return .space
         }
+
         return fallback
     }
 }

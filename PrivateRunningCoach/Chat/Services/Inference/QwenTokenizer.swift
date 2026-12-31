@@ -13,7 +13,9 @@ struct QwenTokenizer {
         let tokens = try tokenize(text, special: special)
         // parse_special=false still recognizes user-defined tokens in b13368.
         // Split their opening bracket from the rest without changing the text.
+
         guard !special, tokens.contains(where: { $0 >= firstSpecialToken }) else { return tokens }
+
         var result: [Int32] = []
         var run = ""
         for character in text {
@@ -26,21 +28,29 @@ struct QwenTokenizer {
             }
         }
         result += try tokenize(run, special: false)
+
         guard result.allSatisfy({ $0 < firstSpecialToken }) else {
             throw CoachError("This message contains an unsupported control token.")
         }
+
         return result
     }
 
     private func tokenize(_ text: String, special: Bool) throws -> [Int32] {
+
         guard !text.isEmpty else { return [] }
+
         let size = text.utf8.count
+
         guard size <= 1_048_576 else { throw CoachError.tokenizer }
+
         var tokens = [Int32](repeating: 0, count: size)
         let count = text.withCString {
             llama_tokenize(vocabulary, $0, Int32(size), &tokens, Int32(size), false, special)
         }
+
         guard count >= 0 else { throw CoachError.tokenizer }
+
         return Array(tokens.prefix(Int(count)))
     }
 
@@ -51,7 +61,9 @@ struct QwenTokenizer {
             buffer = [CChar](repeating: 0, count: Int(-count))
             count = llama_token_to_piece(vocabulary, token, &buffer, -count, 0, true)
         }
+
         guard count >= 0 else { throw CoachError.decode }
+
         return buffer.prefix(Int(count)).map(UInt8.init(bitPattern:))
     }
 

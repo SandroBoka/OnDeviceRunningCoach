@@ -16,6 +16,8 @@ In SwiftUI, declare `body` first among computed properties. Place all other comp
 
 Separate adjacent functions and sibling SwiftUI components with one blank line, including sections in lists and children of stacks. Start each SwiftUI view modifier on its own line below the view or the previous modifier.
 
+Leave exactly one blank line before and after each `guard` statement and each `if` that exits early with `return`, `throw`, `break` or `continue`. Apply this even at the start or end of a block. Adjacent checks share one blank line.
+
 ## Scope and dependencies
 
 - Name the app and shared scheme PrivateRunningCoach. Provide a standard .xcodeproj that opens directly in Xcode. Target iOS 17 or later if dependencies allow. Use SwiftUI, Swift concurrency and MVVM. Prefer native frameworks. Use a configurable bundle identifier. Leave the signing team unset unless already configured.

@@ -9,7 +9,9 @@ final class TokenDecoder {
     private var position: Int32 = 0
 
     init(context: OpaquePointer) throws {
+
         guard let batch = llama_batch_ext_init(context) else { throw CoachError.memory }
+
         self.batch = batch
         self.context = context
     }
@@ -23,15 +25,19 @@ final class TokenDecoder {
             let end = min(offset + LlamaSession.batchSize, tokens.count)
             for i in offset..<end {
                 let index = llama_batch_ext_add_token(batch, 0, tokens[i])
+
                 guard index >= 0,
                     llama_batch_ext_set_pos(batch, index, &position),
                     llama_batch_ext_set_output_logits(batch, index, i == tokens.count - 1)
                 else { throw CoachError.decode }
+
                 position += 1
             }
             let status = llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch)
             try Task.checkCancellation()
+
             guard status == 0 else { throw CoachError.decode }
+
         }
     }
 

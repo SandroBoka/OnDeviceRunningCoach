@@ -27,12 +27,16 @@ final class HistoryPage<Row: Sendable> {
     }
 
     func newer() {
+
         guard hasNewer else { return }
+
         move(to: max(0, offset - size))
     }
 
     func older() {
+
         guard hasOlder else { return }
+
         move(to: offset + size)
     }
 
@@ -53,10 +57,14 @@ final class HistoryPage<Row: Sendable> {
         }
         do {
             let result = try await fetch(offset)
+
             guard request == requestID, !Task.isCancelled else { return }
+
             rows = result
         } catch {
+
             guard request == requestID, !Task.isCancelled else { return }
+
             failed = true
         }
     }

@@ -98,8 +98,11 @@ struct SettingsView: View {
     }
 
     private var tokenLabel: String {
+
         if chat.facts.isEmpty { return "0" }
+
         guard chat.loaded != nil else { return "Load to count" }
+
         return chat.factTokens.map(String.init) ?? "—"
     }
 

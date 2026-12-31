@@ -12,7 +12,9 @@ final class WorkoutListViewModel {
 
     var sport: String? {
         didSet {
+
             guard sport != oldValue else { return }
+
             let count = sport.map { report.sports[$0, default: 0] } ?? report.workoutCount
             page.reset(total: day?.workoutCount ?? count)
         }
