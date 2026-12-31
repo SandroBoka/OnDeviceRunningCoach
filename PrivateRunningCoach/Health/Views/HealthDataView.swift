@@ -80,24 +80,11 @@ struct HealthDataView: View {
         .interactiveDismissDisabled(health.busy)
     }
 
-    private func confirmationMessage(_ choice: HealthViewModel.Confirmation) -> String {
-        var lines: [String] = []
+}
 
-        if choice == .replace {
-            lines.append(
-                "A successful import will replace all current health summaries. Cancelling or a failed import keeps them."
-            )
-        }
+private extension HealthDataView {
 
-        if health.modelLoaded {
-            lines.append(
-                "After you pick a file, Qwen will unload to free memory. Your conversation will stay available."
-            )
-        }
-        return lines.joined(separator: "\n\n")
-    }
-
-    private var welcome: some View {
+    var welcome: some View {
         Section {
             VStack(alignment: .leading, spacing: 12) {
                 Image(systemName: "heart.text.square.fill")
@@ -120,7 +107,7 @@ struct HealthDataView: View {
         }
     }
 
-    private var importControls: some View {
+    var importControls: some View {
         Section {
             Picker("Period", selection: $health.period) {
                 ForEach(HealthPeriod.allCases, id: \.self) { period in
@@ -144,7 +131,7 @@ struct HealthDataView: View {
         }
     }
 
-    private var importProgress: some View {
+    var importProgress: some View {
         Section {
             let state = health.progress
 
@@ -171,7 +158,24 @@ struct HealthDataView: View {
         }
     }
 
-    @ViewBuilder private func overview(_ report: HealthReport) -> some View {
+    func confirmationMessage(_ choice: HealthViewModel.Confirmation) -> String {
+        var lines: [String] = []
+
+        if choice == .replace {
+            lines.append(
+                "A successful import will replace all current health summaries. Cancelling or a failed import keeps them."
+            )
+        }
+
+        if health.modelLoaded {
+            lines.append(
+                "After you pick a file, Qwen will unload to free memory. Your conversation will stay available."
+            )
+        }
+        return lines.joined(separator: "\n\n")
+    }
+
+    @ViewBuilder func overview(_ report: HealthReport) -> some View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
                 Text(report.period.title)

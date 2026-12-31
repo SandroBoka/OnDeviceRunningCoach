@@ -4,9 +4,10 @@ import llama
 /// The vocabulary pointer is borrowed from the engine's resident model.
 struct QwenTokenizer {
 
-    let vocabulary: OpaquePointer
     // The pinned GGUF's base vocabulary ends immediately before <|endoftext|>.
     private let firstSpecialToken: Int32 = 248_044
+
+    let vocabulary: OpaquePointer
 
     func encode(_ text: String, special: Bool) throws -> [Int32] {
         let tokens = try tokenize(text, special: special)

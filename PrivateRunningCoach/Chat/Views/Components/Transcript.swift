@@ -2,9 +2,11 @@ import SwiftUI
 
 struct Transcript: View {
 
-    let chat: ChatViewModel
     @State private var following = true
+
     private let bottom = "end"
+
+    let chat: ChatViewModel
 
     var body: some View {
         ScrollViewReader { reader in

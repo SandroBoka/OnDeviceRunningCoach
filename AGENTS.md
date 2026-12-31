@@ -6,6 +6,8 @@ Make a local Git commit as each coherent part of the implementation is complete 
 
 In app and test code, leave exactly one blank line immediately inside both braces of every `struct`, `class`, `actor` and `extension`. Keep this spacing when running `swift-format`.
 
+In each Swift struct, declare wrapped properties first, including `@State`, `@Binding`, `@Bindable`, `@FocusState` and `@Environment`. Follow them with unwrapped private properties, then the remaining properties. Apply the order to both `let` and `var`, including computed properties. Leave a blank line between groups.
+
 Leave one blank line between adjacent functions, including short helpers and protocol methods. In SwiftUI, separate sibling sections and components with one blank line in lists, stacks, toolbars and other view builders. Put each view modifier on its own new line directly below the view or preceding modifier. Keep arguments such as `.headline` with their modifier.
 
 ## Project structure

@@ -3,8 +3,9 @@ import SwiftUI
 struct ChatView: View {
 
     @Bindable var chat: ChatViewModel
-    let openHealth: () -> Void
     @FocusState private var composing: Bool
+
+    let openHealth: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -68,7 +69,11 @@ struct ChatView: View {
         }
     }
 
-    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+}
+
+private extension ChatView {
+
+    @ToolbarContentBuilder var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .topBarLeading) {
             Button("New Chat", systemImage: "square.and.pencil") {
                 chat.confirmingReset = true
@@ -118,7 +123,7 @@ struct ChatView: View {
         }
     }
 
-    private var composer: some View {
+    var composer: some View {
         VStack(spacing: 8) {
             if let usage = chat.metrics.usage {
                 Button {

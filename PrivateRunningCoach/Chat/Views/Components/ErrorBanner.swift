@@ -3,6 +3,7 @@ import SwiftUI
 struct ErrorBanner: View {
 
     let chat: ChatViewModel
+
     var body: some View {
         if let message = chat.errorMessage {
             HStack(alignment: .top) {

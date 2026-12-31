@@ -2,8 +2,9 @@ import SwiftUI
 
 struct DiagnosticsView: View {
 
-    let chat: ChatViewModel
     private var metrics: ResponseMetrics { chat.metrics }
+
+    let chat: ChatViewModel
 
     var body: some View {
         List {

@@ -2,8 +2,9 @@ import SwiftUI
 
 struct HealthQualityView: View {
 
-    let report: HealthReport
     private var quality: HealthQuality { report.quality }
+
+    let report: HealthReport
 
     var body: some View {
         List {

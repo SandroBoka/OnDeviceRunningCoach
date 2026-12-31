@@ -4,6 +4,12 @@ struct SettingsView: View {
 
     @Bindable var chat: ChatViewModel
 
+    private var tokenLabel: String {
+        if chat.facts.isEmpty { return "0" }
+        guard chat.loaded != nil else { return "Load to count" }
+        return chat.factTokens.map(String.init) ?? "—"
+    }
+
     var body: some View {
         Form {
             if chat.errorMessage != nil { ErrorBanner(chat: chat) }
@@ -95,12 +101,6 @@ struct SettingsView: View {
         .navigationTitle("Settings")
         .disabled(chat.busy)
         .task(id: chat.loaded == nil ? nil : chat.facts) { await chat.countFacts() }
-    }
-
-    private var tokenLabel: String {
-        if chat.facts.isEmpty { return "0" }
-        guard chat.loaded != nil else { return "Load to count" }
-        return chat.factTokens.map(String.init) ?? "—"
     }
 
 }
