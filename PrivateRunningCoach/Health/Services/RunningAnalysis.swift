@@ -143,7 +143,7 @@ extension AnalysisCalculation {
 
     func compare(_ runs: [HealthWorkout], into result: inout AnalysisResult) {
         result.method =
-            "Latest start vs up to five strictly earlier non-overlapping runs within ±15% and the same indoor category. Target minus weighted pace (rounded seconds/km) or median per-run means."
+            "Latest start vs up to five strictly earlier non-overlapping runs within ±15% across all running environments. Target minus weighted pace (rounded seconds/km) or median per-run means."
 
         guard let target = runs.last else {
             result.unavailable("No recorded runs in this period.")

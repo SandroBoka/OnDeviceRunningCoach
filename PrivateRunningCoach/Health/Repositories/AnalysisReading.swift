@@ -63,7 +63,7 @@ struct AnalysisQuery: Sendable {
             }
     }
 
-    /// Distance and indoor category live in the payload. Decode newest first and stop as soon
+    /// Distance and overlap live in the payload. Decode newest first and stop as soon
     /// as the requested event or baseline is complete. Both readers use this same selection.
     func selectWorkouts<Rows: Sequence>(
         newestFirst rows: Rows, decode: (Rows.Element) throws -> HealthWorkout
@@ -74,7 +74,7 @@ struct AnalysisQuery: Sendable {
             let run = try decode(row)
             if selection == .comparison, let target = selected.first {
 
-                guard run.start < target.start, !run.overlap, run.indoor == target.indoor,
+                guard run.start < target.start, !run.overlap,
                     let km = run.knownKM, target.comparableDistance?.contains(km) == true
                 else { continue }
 

@@ -139,7 +139,31 @@ final class AnalysisTests: XCTestCase {
         XCTAssertTrue(empty.groups.isEmpty)
     }
 
-    func testInclusiveBoundariesIndoorCategoriesAndTiedStarts() async throws {
+    func testEnvironmentLabelsCannotChangeSelectionOrFacts() async throws {
+        let dates = try AnalysisDates(example.snapshot, history: .whole)
+        let range = try XCTUnwrap(dates.actual)
+        let query = AnalysisQuery(
+            request: AnalysisRequest(.compareRun), revision: example.snapshot.revision, dates: dates,
+            range: range)
+        let calculation = AnalysisCalculation(
+            request: AnalysisRequest(.sleepVsRun), dates: dates, range: range)
+        for labels: [Bool?] in [[nil, true, false], [true, nil, false], [false, nil, true]] {
+            var mixed = example.workouts
+            for index in mixed.indices { mixed[index].indoor = labels[index % 3] }
+            let selected = try query.selectWorkouts(newestFirst: mixed.reversed()) { $0 }
+            XCTAssertEqual(selected.map(\.id), Array(1...6))
+            let cohort = try calculation.comparableDays(mixed)
+            XCTAssertEqual(cohort.map(\.id), Array(0...6))
+            for intent in [AnalysisIntent.compareRun, .sleepVsRun] {
+                let expected = try await run(AnalysisRequest(intent))
+                let pooled = try await run(AnalysisRequest(intent), workouts: mixed)
+                XCTAssertEqual(pooled.status, .available)
+                XCTAssertEqual(try pooled.factsJSON(), try expected.factsJSON())
+            }
+        }
+    }
+
+    func testInclusiveBoundariesPooledEnvironmentsAndTiedStarts() async throws {
         var target = workout(7, indoor: nil)
         target.id += 1
         target.power = 220
@@ -151,14 +175,15 @@ final class AnalysisTests: XCTestCase {
         ]
         rows[0].power = 180
         let result = try await run(AnalysisRequest(.compareRun), workouts: rows)
-        XCTAssertEqual(result.evidence.compactMap(\.date), ["2026-03-02", "2026-03-01"])
-        XCTAssertEqual(result.groups[1].fact(.pace)?.observed, 1)
+        XCTAssertEqual(
+            result.evidence.compactMap(\.date), ["2026-03-06", "2026-03-05", "2026-03-02", "2026-03-01"])
+        XCTAssertEqual(result.groups[1].fact(.pace)?.observed, 3)
         XCTAssertEqual(result.groups[1].fact(.power)?.observed, 1)
         XCTAssertEqual(result.groups.last?.fact(.power)?.value, 40)
         let single = try await run(AnalysisRequest(.compareRun), workouts: [rows[0], target])
         XCTAssertEqual(single.evidence.count, 1)
         let different = try await run(AnalysisRequest(.compareRun), workouts: [rows[4], target])
-        XCTAssertEqual(different.status, .insufficient)
+        XCTAssertEqual(different.status, .available)
         let five = try await run(
             AnalysisRequest(.fiveK),
             workouts: [

@@ -4,7 +4,7 @@ extension AnalysisCalculation {
 
     func sleepComparison(_ runs: [HealthWorkout], into result: inout AnalysisResult) throws {
         result.method =
-            "Largest same-indoor group within ±15% of a centre distance, earliest centre on ties. First matching run per date. At or above median preceding sleep minus below, using group medians."
+            "Largest group across all running environments within ±15% of a centre distance, earliest centre on ties. First matching run per date. At or above median preceding sleep minus below, using group medians."
         result.limitations.append(
             "Descriptive and observational only. This comparison cannot establish cause.")
         let eligible = runs.filter { !$0.overlap && $0.timedPace != nil && $0.observed(.priorSleep) != nil }
@@ -55,33 +55,30 @@ extension AnalysisCalculation {
 
     /// Evaluate every centre in O(n log n). As distance increases both bounds move right.
     /// Count distinct local dates in the moving interval, then replay only the winning interval in start order.
-    private func comparableDays(_ runs: [HealthWorkout]) throws -> [HealthWorkout] {
+    func comparableDays(_ runs: [HealthWorkout]) throws -> [HealthWorkout] {
         let localDays = runs.map { dates.calendar.startOfDay(for: $0.start) }
         var best = 0
         var winner = Int.max
-        for category in [nil, false, true] as [Bool?] {
-            let indices = runs.indices.filter { runs[$0].indoor == category }
-                .sorted { runs[$0].knownKM! < runs[$1].knownKM! }
-            var counts: [Date: Int] = [:]
-            var left = 0
-            var right = 0
-            for centre in indices {
-                try Task.checkCancellation()
-                let bounds = runs[centre].comparableDistance!
-                while right < indices.count, runs[indices[right]].knownKM! <= bounds.upperBound {
-                    counts[localDays[indices[right]], default: 0] += 1
-                    right += 1
-                }
-                while left < right, runs[indices[left]].knownKM! < bounds.lowerBound {
-                    let day = localDays[indices[left]]
-                    counts[day]! -= 1
-                    if counts[day] == 0 { counts.removeValue(forKey: day) }
-                    left += 1
-                }
-                if counts.count > best || (counts.count == best && centre < winner) {
-                    best = counts.count
-                    winner = centre
-                }
+        let indices = runs.indices.sorted { runs[$0].knownKM! < runs[$1].knownKM! }
+        var counts: [Date: Int] = [:]
+        var left = 0
+        var right = 0
+        for centre in indices {
+            try Task.checkCancellation()
+            let bounds = runs[centre].comparableDistance!
+            while right < indices.count, runs[indices[right]].knownKM! <= bounds.upperBound {
+                counts[localDays[indices[right]], default: 0] += 1
+                right += 1
+            }
+            while left < right, runs[indices[left]].knownKM! < bounds.lowerBound {
+                let day = localDays[indices[left]]
+                counts[day]! -= 1
+                if counts[day] == 0 { counts.removeValue(forKey: day) }
+                left += 1
+            }
+            if counts.count > best || (counts.count == best && centre < winner) {
+                best = counts.count
+                winner = centre
             }
         }
 
@@ -93,7 +90,7 @@ extension AnalysisCalculation {
         return runs.indices.compactMap { index in
             let run = runs[index]
 
-            guard run.indoor == centre.indoor, bounds.contains(run.knownKM!),
+            guard bounds.contains(run.knownKM!),
                 seen.insert(localDays[index]).inserted
             else { return nil }
 
