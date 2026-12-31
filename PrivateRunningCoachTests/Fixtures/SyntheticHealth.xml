@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HealthData [
+<!ELEMENT HealthData (ExportDate,Me,Record*,Workout*)>
+<!ATTLIST HealthData locale CDATA #REQUIRED>
+<!ELEMENT ExportDate EMPTY>
+<!ATTLIST ExportDate value CDATA #REQUIRED>
+<!ELEMENT Me EMPTY>
+<!ELEMENT Record (MetadataEntry*)>
+<!ATTLIST Record type CDATA #REQUIRED
+                 unit CDATA #IMPLIED
+                 value CDATA #IMPLIED
+                 sourceName CDATA #REQUIRED
+                 device CDATA #IMPLIED
+                 startDate CDATA #REQUIRED
+                 endDate CDATA #REQUIRED>
+<!ELEMENT Workout (MetadataEntry*,WorkoutStatistics*)>
+<!ATTLIST Workout workoutActivityType CDATA #REQUIRED
+                  duration CDATA #IMPLIED
+                  durationUnit CDATA #IMPLIED
+                  sourceName CDATA #REQUIRED
+                  startDate CDATA #REQUIRED
+                  endDate CDATA #REQUIRED>
+<!ELEMENT MetadataEntry EMPTY>
+<!ATTLIST MetadataEntry key CDATA #REQUIRED value CDATA #REQUIRED>
+<!ELEMENT WorkoutStatistics EMPTY>
+<!ATTLIST WorkoutStatistics type CDATA #REQUIRED unit CDATA #REQUIRED
+                            sum CDATA #IMPLIED average CDATA #IMPLIED maximum CDATA #IMPLIED>
+]>
+<HealthData locale="en_US">
+  <ExportDate value="2026-12-30 17:00:00 +0100"/>
+  <Me/>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Synthetic A" value="HKCategoryValueSleepAnalysisAsleepCore" startDate="2026-12-28 23:00:00 +0100" endDate="2026-12-29 06:00:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Synthetic A" device="model:Watch, hardware:1" unit="count/min" value="120" startDate="2026-12-29 05:30:00 +0100" endDate="2026-12-29 05:30:01 +0100"/>
+  <Workout workoutActivityType="HKWorkoutActivityTypeRunning" sourceName="Synthetic A" device="model:Watch, hardware:2" startDate="2026-12-29 05:30:00 +0100" endDate="2026-12-29 06:00:00 +0100" duration="28" durationUnit="min" totalDistance="8" totalDistanceUnit="km">
+    <MetadataEntry key="HKIndoorWorkout" value="0"/>
+    <MetadataEntry key="Other" value="Ignore-this-synthetic-note"/>
+    <WorkoutStatistics type="HKQuantityTypeIdentifierDistanceWalkingRunning" unit="m" sum="4800"/>
+    <WorkoutStatistics type="HKQuantityTypeIdentifierRunningSpeed" unit="m/s" average="3"/>
+    <WorkoutStatistics type="HKQuantityTypeIdentifierActiveEnergyBurned" unit="kJ" sum="418.4"/>
+  </Workout>
+  <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Synthetic B" value="HKCategoryValueSleepAnalysisAsleepREM" startDate="2026-12-29 01:00:00 +0100" endDate="2026-12-29 04:00:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Synthetic A" device="model:Watch, hardware:1" unit="bpm" value="140" startDate="2026-12-29 05:48:00 +0100" endDate="2026-12-29 05:48:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Synthetic A" device="model:Watch, hardware:1" unit="bpm" value="140" startDate="2026-12-29 05:48:00 +0100" endDate="2026-12-29 05:48:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Synthetic A" device="model:Phone, hardware:2" unit="bpm" value="191" startDate="2026-12-29 05:52:00 +0100" endDate="2026-12-29 05:52:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Synthetic A" device="model:Watch, hardware:1" unit="bpm" value="160" startDate="2026-12-29 06:00:00 +0100" endDate="2026-12-29 06:00:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierRunningPower" sourceName="Synthetic A" device="model:Watch, hardware:1" unit="kW" value="0.22" startDate="2026-12-29 05:40:00 +0100" endDate="2026-12-29 05:40:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierRunningSpeed" sourceName="Synthetic A" device="model:Watch, hardware:1" unit="mph" value="5" startDate="2026-12-29 05:40:00 +0100" endDate="2026-12-29 05:40:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Synthetic A" unit="count" value="9000" startDate="2026-12-29 11:00:00 +0100" endDate="2026-12-29 11:05:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Synthetic B" unit="count" value="10" startDate="2026-12-29 11:00:00 +0100" endDate="2026-12-29 11:05:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Synthetic B" unit="count" value="20" startDate="2026-12-29 12:00:00 +0100" endDate="2026-12-29 12:05:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Synthetic B" unit="count" value="25" startDate="2026-12-30 00:00:00 +0100" endDate="2026-12-30 01:00:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Synthetic A" unit="mL/kg*min" value="46" startDate="2026-12-29 11:00:00 +0100" endDate="2026-12-29 11:00:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Synthetic A" unit="mL/(kg·min)" value="42" startDate="2026-12-29 12:00:00 +0100" endDate="2026-12-29 12:00:00 +0100"/>
+  <Record type="HKQuantityTypeIdentifierVO2Max" sourceName="Synthetic A" unit="mL/min" value="2500" startDate="2026-12-29 13:00:00 +0100" endDate="2026-12-29 13:00:00 +0100"/>
+</HealthData>

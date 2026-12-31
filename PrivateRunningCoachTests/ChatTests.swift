@@ -116,6 +116,59 @@ final class ChatTests: XCTestCase {
         XCTAssertEqual(chat.turns.count, 2)
     }
 
+    @MainActor func testHealthImportAndDeletionStayOutsideBothChatModes() async throws {
+        let engine = TestEngine(pauseFirst: false)
+        let chat = try await makeChat(engine)
+        let folder = URL.temporaryDirectory.appending(component: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let health = HealthViewModel(repository: HealthRepository(root: folder), chat: chat)
+        let file = try XCTUnwrap(
+            Bundle(for: ChatTests.self).url(forResource: "SyntheticHealth", withExtension: "zip"))
+        chat.systemPrompt = "Custom"
+        chat.facts = "Manual context"
+        chat.draft = "First"
+        chat.send()
+        await chat.operation?.value
+        let model = try XCTUnwrap(chat.selected)
+        health.requestImport()
+        XCTAssertEqual(health.confirmation, .unload)
+        health.confirmed(.unload)
+        health.picked(.failure(CocoaError(.userCancelled)))
+        XCTAssertNil(health.failure)
+        XCTAssertNotNil(chat.loaded)
+        health.requestImport()
+        health.confirmed(.unload)
+        health.picked(.success(file))
+        await health.task?.value
+        XCTAssertNotNil(health.report)
+        XCTAssertNil(chat.loaded)
+        XCTAssertEqual(chat.turns.map(\.question), ["First"])
+        chat.load(model)
+        await chat.operation?.value
+        chat.draft = "Next"
+        chat.send()
+        await chat.operation?.value
+        chat.changeMode(.benchmark)
+        chat.draft = "Independent"
+        chat.send()
+        await chat.operation?.value
+        let requests = await engine.requests
+        XCTAssertEqual(requests.map(\.question), ["First", "Next", "Independent"])
+        XCTAssertEqual(requests.map(\.facts), ["Manual context", "Manual context", ""])
+        XCTAssertEqual(requests.map(\.system), ["Custom", "Custom", ""])
+        XCTAssertEqual(requests.map { $0.history.map(\.question) }, [[], ["First"], []])
+        health.requestImport()
+        XCTAssertEqual(health.confirmation, .replace)
+        health.confirmation = .delete
+        health.confirmed(.delete)
+        await health.task?.value
+        XCTAssertNil(health.report)
+        XCTAssertNotNil(chat.loaded)
+        XCTAssertEqual(chat.selected, model)
+        XCTAssertEqual(chat.turns.map(\.question), ["Independent"])
+        XCTAssertEqual(chat.facts, "Manual context")
+    }
+
     @MainActor func testModeIsolationNewChatAndChangedFacts() async throws {
         let engine = TestEngine(pauseFirst: false)
         let chat = try await makeChat(engine)

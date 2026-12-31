@@ -119,6 +119,11 @@
 		6E46B5BA761082D16E594FB6 /* HealthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */; };
 		6919698BC01349234268741B /* HealthDataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1361296E6F244A602C3732C5 /* HealthDataView.swift */; };
 		262809A251AE80AB9CCBB526 /* HealthHistoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */; };
+		F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07B212A1A078F08BA412E5D /* HealthImportTests.swift */; };
+		964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */; };
+		247BBEE2A83841A99DF16F90 /* SyntheticHealth.zip in Resources */ = {isa = PBXBuildFile; fileRef = 687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */; };
+		247BBEE2A83841A99DF16F92 /* SyntheticBlocks.zip in Resources */ = {isa = PBXBuildFile; fileRef = 687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */; };
+		247BBEE2A83841A99DF16F91 /* SyntheticHealth.xml in Resources */ = {isa = PBXBuildFile; fileRef = 687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -314,6 +319,11 @@
 		4B9A6D27F38909F3E91962D0 /* HealthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthViewModel.swift; sourceTree = "<group>"; };
 		1361296E6F244A602C3732C5 /* HealthDataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataView.swift; sourceTree = "<group>"; };
 		858282BBEFF26C002BB996B4 /* HealthHistoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHistoryViews.swift; sourceTree = "<group>"; };
+		D07B212A1A078F08BA412E5D /* HealthImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportTests.swift; sourceTree = "<group>"; };
+		3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthCalculationTests.swift; sourceTree = "<group>"; };
+		687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/SyntheticHealth.zip"; sourceTree = "<group>"; };
+		687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/SyntheticBlocks.zip"; sourceTree = "<group>"; };
+		687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/SyntheticHealth.xml"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -399,6 +409,11 @@
 		995303DD09309A869FC1103B /* PrivateRunningCoachTests */ = {
 			isa = PBXGroup;
 			children = (
+				D07B212A1A078F08BA412E5D /* HealthImportTests.swift */,
+				3AD71FDD6BD08C8BC4905FAC /* HealthCalculationTests.swift */,
+				687EAFA7F45D41AC8B4259C0 /* SyntheticHealth.zip */,
+				687EAFA7F45D41AC8B4259C2 /* SyntheticBlocks.zip */,
+				687EAFA7F45D41AC8B4259C1 /* SyntheticHealth.xml */,
 				AF375F978971D898023F45FE /* ChatTests.swift */,
 				6665ADA6F43FCE7B02FDCBA7 /* ModelStoreTests.swift */,
 				C3FF61D8E3AF33584911209E /* PromptTests.swift */,
@@ -475,6 +490,7 @@
 			buildConfigurationList = 17475975EC90FAD75E4F7187 /* PrivateRunningCoachTests configurations */;
 			buildPhases = (
 				AFE267113A60CE81F981D656 /* Test Sources */,
+				A81B2FD71BBE46C5BD76155D /* Test Resources */,
 				13DA84DA552D8BBED2F76AEB /* Test Frameworks */,
 			);
 			buildRules = ();
@@ -520,6 +536,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A81B2FD71BBE46C5BD76155D /* Test Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				247BBEE2A83841A99DF16F90 /* SyntheticHealth.zip in Resources */,
+				247BBEE2A83841A99DF16F92 /* SyntheticBlocks.zip in Resources */,
+				247BBEE2A83841A99DF16F91 /* SyntheticHealth.xml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -561,6 +587,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F5CA23357A411CB21106419D /* HealthImportTests.swift in Sources */,
+				964456D9279B3ABA3D079C84 /* HealthCalculationTests.swift in Sources */,
 				55D8A704D00BE4B0EC7283CA /* ChatTests.swift in Sources */,
 				8BC81FD8AF04916A5AC0D18E /* ModelStoreTests.swift in Sources */,
 				14383F772EF39B91F60366E3 /* PromptTests.swift in Sources */,
