@@ -351,9 +351,11 @@ final class ChatViewModel {
                     try await pipeline.run(
                         turn.question, previous: prior, settings: settings, progress: report)
                 }
+
                 if let revision = reply.revision, !(await reader.isCurrent(revision)) {
                     throw AnalysisError.staleSnapshot
                 }
+
                 try Task.checkCancellation()
 
                 guard self.healthEnabled, self.turns.last?.id == turn.id else { return }

@@ -64,6 +64,7 @@ struct CoachAnswer: Sendable {
 
         var supportingLines: [String] = []
         for section in facts {
+
             if !section.comparisons.isEmpty {
                 let changes = section.comparisons.map { $0.lowercased() }
 

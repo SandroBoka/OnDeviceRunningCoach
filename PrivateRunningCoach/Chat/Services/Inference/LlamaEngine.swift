@@ -104,6 +104,7 @@ actor LlamaEngine: InferenceEngine {
         }
 
         defer { llama_sampler_free(sampler) }
+
         if let grammar {
 
             guard !grammar.isEmpty,
@@ -114,6 +115,7 @@ actor LlamaEngine: InferenceEngine {
             // b13368's llama_sampler_sample applies the chain then accepts once, including grammar.
             llama_sampler_chain_add(sampler, constraint)
         }
+
         if settings.temperature == 0 {
             llama_sampler_chain_add(sampler, llama_sampler_init_greedy())
         } else {

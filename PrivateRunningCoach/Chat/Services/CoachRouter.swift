@@ -145,9 +145,11 @@ struct CoachRouter: Sendable {
         if scopes.count == 2 || !scope.exact.isEmpty { return true }
 
         for rule in Self.rules {
+
             if let route = rule.match(text) {
                 return agrees(route, with: scope.route)
             }
+
         }
 
         // High-confidence constructions with explicit subjects. Ambiguous wording goes to Qwen.
@@ -163,6 +165,7 @@ struct CoachRouter: Sendable {
         case .plan:
             return text.mentions(#"^(?:please )?(?:create|build|design|make|plan|put together|use)\b.*$"#)
         case .lastRun:
+
             if text.mentions(
                 #"^(?:give me|tell me|show|report) (?:my )?(?:heart rate|hr|pace|power|watts|distance|duration)(?: and (?:heart rate|hr|pace|power|watts|distance|duration))? (?:for|on|during) (?:the |my )?(?:run|jog) i (?:did|recorded|logged) most recently$"#
             ) {

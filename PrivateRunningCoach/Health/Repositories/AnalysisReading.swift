@@ -73,6 +73,7 @@ struct AnalysisQuery: Sendable {
         for row in rows {
             try Task.checkCancellation()
             let run = try decode(row)
+
             if selection == .comparison, let target = selected.first {
 
                 guard run.start < target.start, !run.overlap,
@@ -80,6 +81,7 @@ struct AnalysisQuery: Sendable {
                 else { continue }
 
             }
+
             selected.append(run)
 
             if selection == .latest { break }

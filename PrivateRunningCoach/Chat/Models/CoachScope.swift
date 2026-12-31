@@ -95,6 +95,7 @@ struct CoachScope: Sendable {
                 || clause.mentions(#"^(?:analy[sz]e|review|compare|give me|show my|what was my) "#)
             let carry = scopes.isEmpty ? previous : independent ? nil : scopes.last
             var scope = try parse(clause, previous: carry)
+
             if !excluded.isEmpty && scope.route.metrics.isEmpty {
                 let defaults: [RouteMetric] =
                     switch scope.route.intent {
@@ -111,6 +112,7 @@ struct CoachScope: Sendable {
                     route: CoachRoute(scope.route.intent, scope.route.period, allowed),
                     text: scope.text, exact: scope.exact, sport: scope.sport)
             }
+
             if let first = scopes.first, scope.route.intent == first.route.intent,
                 scope.route.period == first.route.period, scope.sport == first.sport,
                 scope.exact == first.exact
