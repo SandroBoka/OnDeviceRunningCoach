@@ -5,7 +5,7 @@ import SwiftData
 /// selects a completed store. No ModelContext or @Model instance crosses actors.
 actor HealthRepository: HealthRepositoryProtocol {
 
-    static let pageSize = 50
+    nonisolated let pageSize = 50
     private let root: URL
     private let files = FileManager.default
     private var activeStore: ModelContainer?
@@ -96,7 +96,7 @@ actor HealthRepository: HealthRepositoryProtocol {
             },
             sortBy: [SortDescriptor(\.start, order: .reverse), SortDescriptor(\.ordinal, order: .reverse)])
         fetch.fetchOffset = offset
-        fetch.fetchLimit = Self.pageSize
+        fetch.fetchLimit = pageSize
         let decoder = JSONDecoder()
         return try ModelContext(store).fetch(fetch)
             .map { try decoder.decode(HealthWorkout.self, from: $0.payload) }
@@ -109,7 +109,7 @@ actor HealthRepository: HealthRepositoryProtocol {
             predicate: #Predicate { row in row.date <= limit },
             sortBy: [SortDescriptor(\.date, order: .reverse)])
         fetch.fetchOffset = offset
-        fetch.fetchLimit = Self.pageSize
+        fetch.fetchLimit = pageSize
         let decoder = JSONDecoder()
         return try ModelContext(store).fetch(fetch)
             .map { try decoder.decode(HealthDay.self, from: $0.payload) }

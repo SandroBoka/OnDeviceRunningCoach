@@ -26,9 +26,16 @@ final class HealthViewModel {
         self.model = model
     }
 
-    var reader: any HealthSummaryReading { repository }
     var busy: Bool { activity != nil }
     var modelLoaded: Bool { model?.isLoaded == true }
+
+    func workoutList(for report: HealthReport) -> WorkoutListViewModel {
+        WorkoutListViewModel(report: report, reader: repository)
+    }
+
+    func dailyList(for report: HealthReport) -> DailyListViewModel {
+        DailyListViewModel(report: report, reader: repository)
+    }
 
     func restore() {
         guard !busy else { return }
@@ -138,43 +145,5 @@ final class HealthViewModel {
             }
         }
     }
-
-}
-
-/// Navigation requests load at most one page of value types. A dismissed view
-/// never retains a SwiftData context or any raw observation.
-@MainActor @Observable
-final class HealthHistoryModel {
-
-    private(set) var workouts: [HealthWorkout] = []
-    private(set) var days: [HealthDay] = []
-    private(set) var loading = false
-    private(set) var failed = false
-    var offset = 0
-    var sport: String? { didSet { offset = 0 } }
-    var date: Date? { didSet { offset = 0 } }
-
-    func load(_ reader: any HealthSummaryReading, daily: Bool) async {
-        loading = true
-        failed = false
-        do {
-            if daily {
-                let rows = try await reader.days(through: date, offset: offset)
-                try Task.checkCancellation()
-                days = rows
-            } else {
-                let rows = try await reader.workouts(sport: sport, on: date, offset: offset)
-                try Task.checkCancellation()
-                workouts = rows
-            }
-        } catch {
-            if Task.isCancelled { return }
-            failed = true
-        }
-        loading = false
-    }
-
-    func earlier() { offset += HealthRepository.pageSize }
-    func later() { offset = max(0, offset - HealthRepository.pageSize) }
 
 }

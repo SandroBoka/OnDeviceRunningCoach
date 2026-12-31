@@ -146,13 +146,13 @@ struct HealthDataView: View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
                 Text(report.period.title).font(.headline).foregroundStyle(.tint)
-                Text(HealthDisplay.date(report.firstDay) + " – " + HealthDisplay.date(report.lastDay))
+                Text(HealthFormatter.date(report.firstDay) + " – " + HealthFormatter.date(report.lastDay))
                     .font(.title3.bold())
                 Text("\(report.days) daily summaries · \(report.timeZone)").font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            LabeledContent("Export date", value: HealthDisplay.date(report.exportDate))
-            LabeledContent("Last import", value: HealthDisplay.date(report.importedAt, time: true))
+            LabeledContent("Export date", value: HealthFormatter.date(report.exportDate))
+            LabeledContent("Last import", value: HealthFormatter.date(report.importedAt, time: true))
         } header: {
             Label("Local snapshot", systemImage: "lock.fill")
         } footer: {
@@ -161,23 +161,24 @@ struct HealthDataView: View {
 
         Section("Explore") {
             NavigationLink {
-                WorkoutList(report: report, reader: health.reader)
+                WorkoutListView(model: health.workoutList(for: report))
             } label: {
                 LabeledContent("Workouts", value: report.workoutCount.formatted())
             }
             NavigationLink {
-                DailyList(report: report, reader: health.reader)
+                DailyListView(model: health.dailyList(for: report))
             } label: {
                 LabeledContent("Daily Metrics", value: report.days.formatted())
             }
-            NavigationLink("Import Quality") { QualityView(report: report) }
+            NavigationLink("Import Quality") { HealthQualityView(report: report) }
         }
         Section {
             LabeledContent("Runs", value: report.runs.formatted())
-            LabeledContent("Running distance", value: HealthDisplay.value(report.runningDistance, "km"))
-            LabeledContent("Weighted pace", value: HealthTime.pace(report.runningPace))
+            LabeledContent("Running distance", value: HealthFormatter.value(report.runningDistance, "km"))
+            LabeledContent("Weighted pace", value: HealthFormatter.pace(report.runningPace))
             LabeledContent(
-                "Days with sleep", value: coverage(report.quality.coverage[.sleep, default: 0], report.days))
+                "Days with sleep",
+                value: HealthFormatter.coverage(report.quality.coverage[.sleep, default: 0], report.days))
         } header: {
             Text("Activity")
         } footer: {
@@ -187,9 +188,13 @@ struct HealthDataView: View {
         }
 
         Section("Running coverage") {
-            LabeledContent("Average heart rate", value: coverage(report.runsWithHR, report.runs))
-            LabeledContent("Non-overlapping distance", value: coverage(report.runsWithDistance, report.runs))
-            LabeledContent("Preceding sleep", value: coverage(report.runsWithSleep, report.runs))
+            LabeledContent(
+                "Average heart rate", value: HealthFormatter.coverage(report.runsWithHR, report.runs))
+            LabeledContent(
+                "Non-overlapping distance",
+                value: HealthFormatter.coverage(report.runsWithDistance, report.runs))
+            LabeledContent(
+                "Preceding sleep", value: HealthFormatter.coverage(report.runsWithSleep, report.runs))
         }
         Section("Workouts by sport") {
             if report.sports.isEmpty { Text("No workouts recorded").foregroundStyle(.secondary) }
@@ -197,61 +202,6 @@ struct HealthDataView: View {
                 LabeledContent(sport, value: report.sports[sport, default: 0].formatted())
             }
         }
-    }
-
-    private func coverage(_ count: Int, _ total: Int) -> String {
-        total == 0 ? "—" : "\(count) of \(total)"
-    }
-
-}
-
-private struct QualityView: View {
-
-    let report: HealthReport
-    private var quality: HealthQuality { report.quality }
-
-    var body: some View {
-        List {
-            Section("Processed") {
-                row("Records read", quality.records)
-                row("Workouts read", quality.workouts)
-                row("Duplicate samples removed", quality.duplicateSamples)
-                row("Duplicate workouts removed", quality.duplicateWorkouts)
-                row("Workouts with overlaps", quality.overlaps)
-                row("Days with multiple sources", quality.multipleSourceDays)
-            }
-            Section("Skipped or incomplete") {
-                row("Unsupported records", quality.unsupportedRecords)
-                row("Outside period", quality.outsidePeriod)
-                row("Invalid dates", quality.invalidDates)
-                row("Invalid or unfinished workouts", quality.invalidWorkouts)
-                row("Invalid active durations", quality.invalidDurations)
-                row("Invalid measurements", quality.invalidValues)
-                row("Other sleep categories", quality.ignoredSleep)
-            }
-            Section("Unsupported units by metric") {
-                if quality.unsupportedUnits.isEmpty { Text("None") }
-                ForEach(quality.unsupportedUnits.keys.sorted(), id: \.self) { key in
-                    row(key, quality.unsupportedUnits[key, default: 0])
-                }
-            }
-            Section("VO₂ max samples") {
-                row("Valid before deduplication", quality.oxygenProcessed)
-                row("Unsupported units", quality.oxygenUnsupported)
-                row("Invalid values", quality.oxygenInvalid)
-            }
-            Section("Days with measurements") {
-                ForEach(HealthMetric.allCases, id: \.self) { metric in
-                    LabeledContent(
-                        metric.title, value: "\(quality.coverage[metric,default:0]) of \(report.days)")
-                }
-            }
-        }
-        .navigationTitle("Import Quality").navigationBarTitleDisplayMode(.inline)
-    }
-
-    private func row(_ title: String, _ count: Int) -> some View {
-        LabeledContent(title, value: count.formatted())
     }
 
 }

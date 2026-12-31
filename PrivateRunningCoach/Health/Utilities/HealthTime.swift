@@ -30,10 +30,4 @@ enum HealthTime {
         }
         return first..<stop
     }
-
-    static func pace(_ seconds: Double?) -> String {
-        guard let seconds, seconds.isFinite, seconds >= 0, seconds < Double(Int32.max) else { return "—" }
-        let rounded = Int(seconds.rounded())
-        return String(format: "%d:%02d/km", rounded / 60, rounded % 60)
-    }
 }

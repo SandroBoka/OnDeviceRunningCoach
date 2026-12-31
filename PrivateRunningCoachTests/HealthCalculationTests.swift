@@ -94,8 +94,8 @@ final class HealthCalculationTests: XCTestCase {
         }
         XCTAssertEqual(quality.oxygenInvalid, 5)
         XCTAssertEqual(HealthUnit.metric(.steps).convert("0", "count", quality: &quality, allowZero: true), 0)
-        XCTAssertEqual(HealthTime.pace(359.6), "6:00/km")
-        XCTAssertEqual(HealthTime.pace(nil), "—")
+        XCTAssertEqual(HealthFormatter.pace(359.6), "6:00/km")
+        XCTAssertEqual(HealthFormatter.pace(nil), "—")
     }
 
     func testSourceTiesUseFirstEncounterPerMetricAndDay() throws {
